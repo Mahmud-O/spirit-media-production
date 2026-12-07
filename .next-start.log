@@ -1,0 +1,12 @@
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3111
+   - Network:      http://192.168.1.15:3111
+
+ ✓ Starting...
+ ✓ Ready in 1092ms
+ ⨯ TypeError: Cannot read properties of undefined (reading 'endsWith')
+    at l (E:\Projects\Freelance\Omar\spirit-media-production\.next\server\chunks\887.js:1:50958)
+    at N (E:\Projects\Freelance\Omar\spirit-media-production\.next\server\app\[lang]\page.js:1:50964)
+ ⨯ TypeError: Cannot read properties of undefined (reading 'endsWith')
+    at l (E:\Projects\Freelance\Omar\spirit-media-production\.next\server\chunks\887.js:1:50958)
+    at N (E:\Projects\Freelance\Omar\spirit-media-production\.next\server\app\[lang]\page.js:1:50964)
