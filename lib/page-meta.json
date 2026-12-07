@@ -1,0 +1,38 @@
+{
+  "home": {
+    "title_en": "Spirit Media Production — Where Stories Become Legacy",
+    "title_ar": "سبريت للإنتاج الفني — حين تتحول القصص إلى إرث",
+    "desc_en": "Independent premium media production. Documentaries, television, commercials, live events and branded content.",
+    "desc_ar": "شركة مستقلة للإنتاج الإعلامي الراقي: أفلام وثائقية، برامج تلفزيونية، إعلانات، فعاليات حية ومحتوى للعلامات التجارية."
+  },
+  "about": {
+    "title_en": "About — Spirit Media Production",
+    "title_ar": "من نحن — سبريت للإنتاج الفني",
+    "desc_en": "Spirit Media Production — an independent premium production company founded in 2014 by Omar Ahmed Khodier in Cairo.",
+    "desc_ar": "سبريت للإنتاج الفني — شركة إنتاج مستقلة راقية أسسها عمر أحمد خضير عام 2014 في القاهرة."
+  },
+  "about-ceo": {
+    "title_en": "Omar Ahmed Khodier — Spirit Media Production",
+    "title_ar": "عمر أحمد خضير — سبريت للإنتاج الفني",
+    "desc_en": "Omar Ahmed Khodier — Egyptian producer, director, editor and filmmaker; founder of Spirit Media Production.",
+    "desc_ar": "عمر أحمد خضير — منتج ومخرج ومونتير وصانع أفلام مصري، ومؤسس سبريت للإنتاج الفني."
+  },
+  "expertise": {
+    "title_en": "Expertise — Spirit Media Production",
+    "title_ar": "خبراتنا — سبريت للإنتاج الفني",
+    "desc_en": "Fully integrated production services across every stage of the creative process.",
+    "desc_ar": "خدمات إنتاج متكاملة تغطي جميع مراحل العملية الإبداعية، من تطوير الفكرة حتى التسليم."
+  },
+  "contact": {
+    "title_en": "Contact — Spirit Media Production",
+    "title_ar": "تواصل معنا — سبريت للإنتاج الفني",
+    "desc_en": "Tell us about your project. Spirit Media Production, Mokattam City, Cairo.",
+    "desc_ar": "حدثنا عن مشروعك. سبريت للإنتاج الفني، مدينة المقطم، القاهرة."
+  },
+  "work": {
+    "title_en": "Our Work — Spirit Media Production",
+    "title_ar": "أعمالنا — سبريت للإنتاج الفني",
+    "desc_en": "Selected documentaries, television programmes and branded productions by Spirit Media Production.",
+    "desc_ar": "مختارات من الأفلام الوثائقية والبرامج التلفزيونية وإنتاجات العلامات التجارية."
+  }
+}
