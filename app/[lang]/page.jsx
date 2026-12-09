@@ -1,10 +1,9 @@
-import Script from 'next/script';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ToTop from '@/components/ToTop';
+import SiteBehavior from '@/components/SiteBehavior';
 import HomeMain, { HomeSprite } from '@/components/pages/Home';
 import meta from '@/lib/page-meta.json';
-import '@/app/styles/home.css';
 
 export async function generateMetadata({ params }) {
   const { lang } = await params;
@@ -24,7 +23,7 @@ export default async function HomePage({ params }) {
       <HomeMain lang={lang} />
       <Footer lang={lang} />
       <ToTop />
-      <Script src="/assets/js/spirit-site.js" strategy="afterInteractive" />
+      <SiteBehavior scope="home" />
     </>
   );
 }

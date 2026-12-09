@@ -2,6 +2,12 @@
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  images: {
+    // AVIF first (~20-30% smaller than WebP for photos), WebP fallback.
+    formats: ['image/avif', 'image/webp'],
+    // Source files keep stable names, so optimized variants can cache long.
+    minimumCacheTTL: 604800,
+  },
   async headers() {
     return [
       {

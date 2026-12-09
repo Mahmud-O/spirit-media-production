@@ -1,489 +1,345 @@
+import Image from 'next/image';
+import { wrap, sec, lab, h2, thin, red, rv, d, tag, hblock, btn, btnIcon } from '@/components/ui';
+
+const expTrack =
+  'relative mt-[clamp(56px,7vw,96px)] grid grid-cols-6 gap-[clamp(12px,1.6vw,24px)] ' +
+  'before:absolute before:inset-x-[calc(100%/12)] before:top-[27px] before:h-0.5 before:origin-left before:scale-x-100 ' +
+  'before:bg-[repeating-linear-gradient(90deg,#C4101D_0_10px,transparent_10px_18px)] before:opacity-75 ' +
+  'before:transition-transform before:duration-[1.8s] before:ease-home before:content-[""] rtl:before:origin-right ' +
+  'max-[1100px]:grid-cols-3 max-[1100px]:gap-y-14 max-[1100px]:before:hidden ' +
+  'max-[620px]:grid-cols-1 max-[620px]:gap-y-10';
+
+const stage =
+  'group relative text-center ' +
+  'max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start';
+
+const num =
+  'relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] ' +
+  'before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink ' +
+  'before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red ' +
+  'max-[620px]:m-0 max-[620px]:[grid-row:1/5]';
+
+const ico =
+  'mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] ' +
+  '[transition:transform_.5s_var(--ease-home),filter_.5s] ' +
+  'group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden';
+
+const stageH4 =
+  'mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] ' +
+  'rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] ' +
+  'max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start';
+
+const stageRule =
+  'mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0';
+
+const stageList = 'grid gap-2 px-1 text-start';
+
+const stageLi =
+  'relative ps-4 text-[.84rem] leading-[1.45] text-mute ' +
+  'before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] ' +
+  'rtl:text-[.95rem] rtl:leading-[1.7]';
+
+const ctaH2 =
+  'max-w-[16ch] font-display text-[clamp(2.4rem,6.2vw,5.6rem)] font-bold uppercase leading-[1.02] [font-stretch:85%] ' +
+  'rtl:font-ar rtl:text-[clamp(2.2rem,5vw,4.4rem)] rtl:leading-[1.35] rtl:normal-case rtl:[font-stretch:normal]';
+
+const ctaRule = 'mb-6 mt-[30px] h-0.5 w-16 bg-red';
+
+const lensRing = 'absolute rounded-full';
+const lensShadow =
+  '[box-shadow:0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]';
+
 export default function ExpertiseMain({ lang }) {
   return (
     <>
       <main id="top">
-<section className="sec relative !py-[var(--sec)] overflow-hidden page-head">
-  <img className="ph-photo" src="/assets/img/home/studio-band.webp" alt="" decoding="async" />
-  <div className="ph-shade" aria-hidden="true">
-  </div>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv in flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
-      <span data-l="en">
-        What We Do
-      </span>
-      <span data-l="ar">
-        ماذا نقدم
-      </span>
-    </div>
-    <div className="hblock rv in d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h1 className="disp h2">
-        <span data-l="en">
-          <span className="thin">
-            Our
-          </span>
-          <span className="red">
-            Expertise
-          </span>
-        </span>
-        <span data-l="ar">
-          <span className="thin">
-            خبراتنا
-          </span>
-          <span className="red">
-            الأساسية
-          </span>
-        </span>
-      </h1>
-      <p className="bts-sub">
-        <span data-l="en">
-          We provide fully integrated production services across every stage of the creative process.
-        </span>
-        <span data-l="ar">
-          نقدم خدمات إنتاج متكاملة تغطي جميع مراحل العملية الإبداعية، بدءًا من تطوير الفكرة وحتى إنتاج وتسليم المحتوى بجودة احترافية.
-        </span>
-      </p>
-    </div>
-  </div>
-</section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden" id="services">
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="exp-track in" id="track">
-      <div className="stage rv in">
-        <div className="num">
-          01
-        </div>
-        <svg className="ico">
-          <use href="#i-bulb" />
-        </svg>
-        <h4>
-          <span data-l="en">
-            Original Content Development
-          </span>
-          <span data-l="ar">
-            تطوير المحتوى الأصلي
-          </span>
-        </h4>
-        <div className="rule">
-        </div>
-        <ul data-l="en">
-          <li>
-            Research 
-            &amp;
-             Development
-          </li>
-          <li>
-            Creative Concepts
-          </li>
-          <li>
-            Documentary Development
-          </li>
-          <li>
-            Scriptwriting
-          </li>
-          <li>
-            Editorial Strategy
-          </li>
-          <li>
-            Historical 
-            &amp;
-             Cultural Research
-          </li>
-        </ul>
-        <ul data-l="ar">
-          <li>
-            البحث والتطوير
-          </li>
-          <li>
-            تطوير الأفكار الإبداعية
-          </li>
-          <li>
-            تطوير الأفلام الوثائقية
-          </li>
-          <li>
-            كتابة السيناريو
-          </li>
-          <li>
-            الاستراتيجية التحريرية
-          </li>
-          <li>
-            البحث التاريخي والثقافي
-          </li>
-        </ul>
-      </div>
-      <div className="stage rv d1 in">
-        <div className="num">
-          02
-        </div>
-        <svg className="ico">
-          <use href="#i-clap" />
-        </svg>
-        <h4>
-          <span data-l="en">
-            Production
-          </span>
-          <span data-l="ar">
-            الإنتاج
-          </span>
-        </h4>
-        <div className="rule">
-        </div>
-        <ul data-l="en">
-          <li>
-            Documentary Films
-          </li>
-          <li>
-            Television Programs
-          </li>
-          <li>
-            Commercials
-          </li>
-          <li>
-            Corporate Films
-          </li>
-          <li>
-            Brand Storytelling
-          </li>
-          <li>
-            Concert 
-            &amp;
-             Live Event Production
-          </li>
-          <li>
-            Short Films
-          </li>
-          <li>
-            Digital Originals
-          </li>
-          <li>
-            Animation 
-            &amp;
-             Motion Graphics
-          </li>
-        </ul>
-        <ul data-l="ar">
-          <li>
-            إنتاج الأفلام الوثائقية
-          </li>
-          <li>
-            إنتاج البرامج التلفزيونية
-          </li>
-          <li>
-            إنتاج الإعلانات التجارية
-          </li>
-          <li>
-            إنتاج الأفلام السينمائية
-          </li>
-          <li>
-            سرد قصص العلامات التجارية
-          </li>
-          <li>
-            إنتاج الحفلات والفعاليات المباشرة
-          </li>
-          <li>
-            إنتاج الأفلام القصيرة
-          </li>
-          <li>
-            إنتاج المحتوى الرقمي الأصلي
-          </li>
-          <li>
-            الرسوم المتحركة والموشن جرافيك
-          </li>
-        </ul>
-      </div>
-      <div className="stage rv d2 in">
-        <div className="num">
-          03
-        </div>
-        <svg className="ico">
-          <use href="#i-gear" />
-        </svg>
-        <h4>
-          <span data-l="en">
-            Production Services
-          </span>
-          <span data-l="ar">
-            خدمات الإنتاج
-          </span>
-        </h4>
-        <div className="rule">
-        </div>
-        <ul data-l="en">
-          <li>
-            Executive Production
-          </li>
-          <li>
-            Line Production
-          </li>
-          <li>
-            Production Management
-          </li>
-          <li>
-            Location Management
-          </li>
-          <li>
-            Casting Coordination
-          </li>
-          <li>
-            Equipment 
-            &amp;
-             Crew Management
-          </li>
-        </ul>
-        <ul data-l="ar">
-          <li>
-            الإنتاج التنفيذي
-          </li>
-          <li>
-            إدارة مواقع التصوير (التصاريح الأمنية والموافقات)
-          </li>
-          <li>
-            تنسيق اختيار المواهب
-          </li>
-          <li>
-            إدارة المعدات وفرق العمل
-          </li>
-        </ul>
-      </div>
-      <div className="stage rv d3 in">
-        <div className="num">
-          04
-        </div>
-        <svg className="ico">
-          <use href="#i-camera" />
-        </svg>
-        <h4>
-          <span data-l="en">
-            Cinematography
-          </span>
-          <span data-l="ar">
-            التصوير السينمائي
-          </span>
-        </h4>
-        <div className="rule">
-        </div>
-        <ul data-l="en">
-          <li>
-            Multi-Camera Production
-          </li>
-          <li>
-            Cinema Camera Systems
-          </li>
-          <li>
-            Drone Cinematography
-          </li>
-          <li>
-            Studio 
-            &amp;
-             Location Production
-          </li>
-          <li>
-            Lighting Design
-          </li>
-          <li>
-            Visual Direction
-          </li>
-        </ul>
-        <ul data-l="ar">
-          <li>
-            الإنتاج متعدد الكاميرات
-          </li>
-          <li>
-            أنظمة كاميرات السينما الاحترافية
-          </li>
-          <li>
-            التصوير السينمائي بالطائرات بدون طيار
-          </li>
-          <li>
-            التصوير داخل الاستوديو وفي مواقع التصوير
-          </li>
-          <li>
-            تصميم الإضاءة
-          </li>
-          <li>
-            الإخراج البصري
-          </li>
-        </ul>
-      </div>
-      <div className="stage rv d4 in">
-        <div className="num">
-          05
-        </div>
-        <svg className="ico">
-          <use href="#i-cut" />
-        </svg>
-        <h4>
-          <span data-l="en">
-            Post Production
-          </span>
-          <span data-l="ar">
-            ما بعد الإنتاج
-          </span>
-        </h4>
-        <div className="rule">
-        </div>
-        <ul data-l="en">
-          <li>
-            Editing
-          </li>
-          <li>
-            Cinematic Color Grading
-          </li>
-          <li>
-            Sound Design
-          </li>
-          <li>
-            Audio Mixing
-          </li>
-          <li>
-            Motion Graphics
-          </li>
-          <li>
-            Visual Effects
-          </li>
-          <li>
-            Mastering 
-            &amp;
-             Delivery
-          </li>
-        </ul>
-        <ul data-l="ar">
-          <li>
-            المونتاج
-          </li>
-          <li>
-            التلوين
-          </li>
-          <li>
-            التصميم الصوتي
-          </li>
-          <li>
-            المكساج الصوتي
-          </li>
-          <li>
-            الموشن جرافيك
-          </li>
-          <li>
-            المؤثرات البصرية
-          </li>
-          <li>
-            الماسترينج والتسليم النهائي
-          </li>
-        </ul>
-      </div>
-      <div className="stage rv d4 in">
-        <div className="num">
-          06
-        </div>
-        <svg className="ico">
-          <use href="#i-globe" />
-        </svg>
-        <h4>
-          <span data-l="en">
-            Distribution
-          </span>
-          <span data-l="ar">
-            التوزيع
-          </span>
-        </h4>
-        <div className="rule">
-        </div>
-        <ul data-l="en">
-          <li>
-            Broadcast Delivery
-          </li>
-          <li>
-            Digital Distribution
-          </li>
-          <li>
-            Festival Submission
-          </li>
-          <li>
-            Archive Management
-          </li>
-          <li>
-            International Content Delivery
-          </li>
-        </ul>
-        <ul data-l="ar">
-          <li>
-            تسليم المحتوى للقنوات والمنصات
-          </li>
-          <li>
-            التوزيع الرقمي
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-<section className="cta" id="cta">
-  <img className="cta-photo" src="/assets/img/home/crew-red.webp" alt="" loading="lazy" decoding="async" />
-  <div className="cta-shade" aria-hidden="true">
-  </div>
-  <div className="smoke smoke--photo" aria-hidden="true">
-  </div>
-  <div className="lens" aria-hidden="true">
-    <i>
-    </i>
-    <i>
-    </i>
-    <i>
-    </i>
-    <i>
-    </i>
-    <i>
-    </i>
-    <i>
-    </i>
-  </div>
-  <div className="grain" aria-hidden="true">
-  </div>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="cta-in">
-      <p className="lab kicker rv">
-        <span data-l="en">
-          Your Story Deserves to Be Told
-        </span>
-        <span data-l="ar">
-          قصتك تستحق أن تُروى
-        </span>
-      </p>
-      <h2 className="rv d1">
-        <span data-l="en">
-          And it deserves to be told the way it truly deserves
-          <em>
-            .
-          </em>
-        </span>
-        <span data-l="ar">
-          وتستحق أن تُحكى بالأسلوب الذي يليق بها حقًا
-          <em>
-            .
-          </em>
-        </span>
-      </h2>
-      <div className="rule rv d2">
-      </div>
-      <p className="body rv d2" data-l="en">
-        We tell stories through a lens that makes a difference, turning ideas into inspiring cinematic and documentary work that leaves a lasting impression on its audience.
-      </p>
-      <p className="body rv d2" data-l="ar">
-        نحن نروي القصص من خلال عدسة تصنع الفارق؛ لنحوّل الأفكار إلى أعمال سينمائية ووثائقية ملهمة تترك أثرًا خالدًا في وجدان الجمهور.
-      </p>
-      <a className="btn rv d3" href={`/${lang}/contact`}>
-        <span data-l="en">
-          Contact Us
-        </span>
-        <span data-l="ar">
-          تواصل معنا
-        </span>
-        <svg viewBox="0 0 24 24">
-          <path d="M4 12h15M13 6l6 6-6 6" />
-        </svg>
-      </a>
-    </div>
-  </div>
-</section>
+        <section className="relative isolate flex min-h-[min(78vh,720px)] items-end overflow-hidden pb-[var(--sec)] pt-[calc(var(--sec)+60px)]">
+          <Image
+            fill
+            priority
+            sizes="100vw"
+            className="-z-[2] object-cover object-right rtl:scale-x-[-1]"
+            src="/assets/img/home/studio-band.webp"
+            alt=""
+          />
+          <div
+            className="absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2)),linear-gradient(0deg,var(--color-ink),transparent_40%)] rtl:scale-x-[-1]"
+            aria-hidden="true"
+          />
+          <div className={wrap}>
+            <div className={`${tag} ${lab} ${rv} mb-7`} data-rv data-in>
+              <span data-l="en">What We Do</span>
+              <span data-l="ar">ماذا نقدم</span>
+            </div>
+            <div className={`${hblock} ${rv} ${d[1]}`} data-rv data-in>
+              <h1 className={h2}>
+                <span data-l="en">
+                  <span className={`${thin} block`}>Our</span>
+                  <span className={`${red} block`}>Expertise</span>
+                </span>
+                <span data-l="ar">
+                  <span className={`${thin} block`}>خبراتنا</span>
+                  <span className={`${red} block`}>الأساسية</span>
+                </span>
+              </h1>
+              <p className="mt-[18px] font-display text-[clamp(1rem,1.7vw,1.4rem)] font-medium uppercase tracking-[.14em] text-red-tx [font-stretch:118%] rtl:font-ar rtl:text-[clamp(1.15rem,2vw,1.6rem)] rtl:tracking-normal">
+                <span data-l="en">
+                  We provide fully integrated production services across every stage of the creative process.
+                </span>
+                <span data-l="ar">
+                  نقدم خدمات إنتاج متكاملة تغطي جميع مراحل العملية الإبداعية، بدءًا من تطوير الفكرة وحتى إنتاج وتسليم المحتوى بجودة احترافية.
+                </span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${sec} border-t border-line`} id="services">
+          <div className={wrap}>
+            <div className={expTrack} id="track">
+              <div className={`${stage} ${rv}`} data-rv data-in>
+                <div className={num}>01</div>
+                <svg className={ico}>
+                  <use href="#i-bulb" />
+                </svg>
+                <h4 className={stageH4}>
+                  <span data-l="en">Original Content Development</span>
+                  <span data-l="ar">تطوير المحتوى الأصلي</span>
+                </h4>
+                <div className={stageRule} />
+                <ul className={stageList} data-l="en">
+                  <li className={stageLi}>Research &amp; Development</li>
+                  <li className={stageLi}>Creative Concepts</li>
+                  <li className={stageLi}>Documentary Development</li>
+                  <li className={stageLi}>Scriptwriting</li>
+                  <li className={stageLi}>Editorial Strategy</li>
+                  <li className={stageLi}>Historical &amp; Cultural Research</li>
+                </ul>
+                <ul className={stageList} data-l="ar">
+                  <li className={stageLi}>البحث والتطوير</li>
+                  <li className={stageLi}>تطوير الأفكار الإبداعية</li>
+                  <li className={stageLi}>تطوير الأفلام الوثائقية</li>
+                  <li className={stageLi}>كتابة السيناريو</li>
+                  <li className={stageLi}>الاستراتيجية التحريرية</li>
+                  <li className={stageLi}>البحث التاريخي والثقافي</li>
+                </ul>
+              </div>
+
+              <div className={`${stage} ${rv} ${d[1]}`} data-rv data-in>
+                <div className={num}>02</div>
+                <svg className={ico}>
+                  <use href="#i-clap" />
+                </svg>
+                <h4 className={stageH4}>
+                  <span data-l="en">Production</span>
+                  <span data-l="ar">الإنتاج</span>
+                </h4>
+                <div className={stageRule} />
+                <ul className={stageList} data-l="en">
+                  <li className={stageLi}>Documentary Films</li>
+                  <li className={stageLi}>Television Programs</li>
+                  <li className={stageLi}>Commercials</li>
+                  <li className={stageLi}>Corporate Films</li>
+                  <li className={stageLi}>Brand Storytelling</li>
+                  <li className={stageLi}>Concert &amp; Live Event Production</li>
+                  <li className={stageLi}>Short Films</li>
+                  <li className={stageLi}>Digital Originals</li>
+                  <li className={stageLi}>Animation &amp; Motion Graphics</li>
+                </ul>
+                <ul className={stageList} data-l="ar">
+                  <li className={stageLi}>إنتاج الأفلام الوثائقية</li>
+                  <li className={stageLi}>إنتاج البرامج التلفزيونية</li>
+                  <li className={stageLi}>إنتاج الإعلانات التجارية</li>
+                  <li className={stageLi}>إنتاج الأفلام السينمائية</li>
+                  <li className={stageLi}>سرد قصص العلامات التجارية</li>
+                  <li className={stageLi}>إنتاج الحفلات والفعاليات المباشرة</li>
+                  <li className={stageLi}>إنتاج الأفلام القصيرة</li>
+                  <li className={stageLi}>إنتاج المحتوى الرقمي الأصلي</li>
+                  <li className={stageLi}>الرسوم المتحركة والموشن جرافيك</li>
+                </ul>
+              </div>
+
+              <div className={`${stage} ${rv} ${d[2]}`} data-rv data-in>
+                <div className={num}>03</div>
+                <svg className={ico}>
+                  <use href="#i-gear" />
+                </svg>
+                <h4 className={stageH4}>
+                  <span data-l="en">Production Services</span>
+                  <span data-l="ar">خدمات الإنتاج</span>
+                </h4>
+                <div className={stageRule} />
+                <ul className={stageList} data-l="en">
+                  <li className={stageLi}>Executive Production</li>
+                  <li className={stageLi}>Line Production</li>
+                  <li className={stageLi}>Production Management</li>
+                  <li className={stageLi}>Location Management</li>
+                  <li className={stageLi}>Casting Coordination</li>
+                  <li className={stageLi}>Equipment &amp; Crew Management</li>
+                </ul>
+                <ul className={stageList} data-l="ar">
+                  <li className={stageLi}>الإنتاج التنفيذي</li>
+                  <li className={stageLi}>إدارة مواقع التصوير (التصاريح الأمنية والموافقات)</li>
+                  <li className={stageLi}>تنسيق اختيار المواهب</li>
+                  <li className={stageLi}>إدارة المعدات وفرق العمل</li>
+                </ul>
+              </div>
+
+              <div className={`${stage} ${rv} ${d[3]}`} data-rv data-in>
+                <div className={num}>04</div>
+                <svg className={ico}>
+                  <use href="#i-camera" />
+                </svg>
+                <h4 className={stageH4}>
+                  <span data-l="en">Cinematography</span>
+                  <span data-l="ar">التصوير السينمائي</span>
+                </h4>
+                <div className={stageRule} />
+                <ul className={stageList} data-l="en">
+                  <li className={stageLi}>Multi-Camera Production</li>
+                  <li className={stageLi}>Cinema Camera Systems</li>
+                  <li className={stageLi}>Drone Cinematography</li>
+                  <li className={stageLi}>Studio &amp; Location Production</li>
+                  <li className={stageLi}>Lighting Design</li>
+                  <li className={stageLi}>Visual Direction</li>
+                </ul>
+                <ul className={stageList} data-l="ar">
+                  <li className={stageLi}>الإنتاج متعدد الكاميرات</li>
+                  <li className={stageLi}>أنظمة كاميرات السينما الاحترافية</li>
+                  <li className={stageLi}>التصوير السينمائي بالطائرات بدون طيار</li>
+                  <li className={stageLi}>التصوير داخل الاستوديو وفي مواقع التصوير</li>
+                  <li className={stageLi}>تصميم الإضاءة</li>
+                  <li className={stageLi}>الإخراج البصري</li>
+                </ul>
+              </div>
+
+              <div className={`${stage} ${rv} ${d[4]}`} data-rv data-in>
+                <div className={num}>05</div>
+                <svg className={ico}>
+                  <use href="#i-cut" />
+                </svg>
+                <h4 className={stageH4}>
+                  <span data-l="en">Post Production</span>
+                  <span data-l="ar">ما بعد الإنتاج</span>
+                </h4>
+                <div className={stageRule} />
+                <ul className={stageList} data-l="en">
+                  <li className={stageLi}>Editing</li>
+                  <li className={stageLi}>Cinematic Color Grading</li>
+                  <li className={stageLi}>Sound Design</li>
+                  <li className={stageLi}>Audio Mixing</li>
+                  <li className={stageLi}>Motion Graphics</li>
+                  <li className={stageLi}>Visual Effects</li>
+                  <li className={stageLi}>Mastering &amp; Delivery</li>
+                </ul>
+                <ul className={stageList} data-l="ar">
+                  <li className={stageLi}>المونتاج</li>
+                  <li className={stageLi}>التلوين</li>
+                  <li className={stageLi}>التصميم الصوتي</li>
+                  <li className={stageLi}>المكساج الصوتي</li>
+                  <li className={stageLi}>الموشن جرافيك</li>
+                  <li className={stageLi}>المؤثرات البصرية</li>
+                  <li className={stageLi}>الماسترينج والتسليم النهائي</li>
+                </ul>
+              </div>
+
+              <div className={`${stage} ${rv} ${d[4]}`} data-rv data-in>
+                <div className={num}>06</div>
+                <svg className={ico}>
+                  <use href="#i-globe" />
+                </svg>
+                <h4 className={stageH4}>
+                  <span data-l="en">Distribution</span>
+                  <span data-l="ar">التوزيع</span>
+                </h4>
+                <div className={stageRule} />
+                <ul className={stageList} data-l="en">
+                  <li className={stageLi}>Broadcast Delivery</li>
+                  <li className={stageLi}>Digital Distribution</li>
+                  <li className={stageLi}>Festival Submission</li>
+                  <li className={stageLi}>Archive Management</li>
+                  <li className={stageLi}>International Content Delivery</li>
+                </ul>
+                <ul className={stageList} data-l="ar">
+                  <li className={stageLi}>تسليم المحتوى للقنوات والمنصات</li>
+                  <li className={stageLi}>التوزيع الرقمي</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          className="relative isolate flex min-h-[min(92vh,860px)] items-center overflow-hidden border-t border-line bg-[#0a0204]"
+          id="cta"
+        >
+          <Image
+            fill
+            sizes="100vw"
+            className="-z-[3] object-cover object-right rtl:scale-x-[-1]"
+            src="/assets/img/home/crew-red.webp"
+            alt=""
+          />
+          <div
+            className="absolute inset-0 -z-[2] [background:linear-gradient(90deg,rgba(8,1,3,.95)_0%,rgba(8,1,3,.82)_38%,rgba(8,1,3,.25)_70%,rgba(8,1,3,.15))] rtl:scale-x-[-1] max-[900px]:scale-x-100! max-[900px]:[background:linear-gradient(180deg,rgba(8,1,3,.55),rgba(8,1,3,.9)_60%)]"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute inset-0 -z-[2] animate-haze-slow [background:radial-gradient(45%_55%_at_80%_35%,rgba(196,16,29,.35),transparent_70%),radial-gradient(60%_50%_at_70%_100%,rgba(155,10,17,.35),transparent_70%)] rtl:scale-x-[-1]"
+            aria-hidden="true"
+          />
+          <div
+            className="absolute start-0 top-1/2 -z-[1] aspect-square w-[min(78vh,720px)] animate-focus [transform:translate(-58%,-50%)] rtl:animate-focus-r rtl:[transform:translate(58%,-50%)] max-[900px]:opacity-[.45]"
+            aria-hidden="true"
+          >
+            <i className={`${lensRing} inset-0 border-2 [border-color:rgba(226,69,79,.55)] ${lensShadow}`} />
+            <i className={`${lensRing} inset-[8%] border [border-color:rgba(226,69,79,.35)] ${lensShadow}`} />
+            <i className={`${lensRing} inset-[17%] border-[3px] [border-color:rgba(196,16,29,.7)] ${lensShadow}`} />
+            <i className={`${lensRing} inset-[27%] border-2 [border-color:rgba(226,69,79,.25)] ${lensShadow}`} />
+            <i
+              className={`${lensRing} inset-[36%] border-2 [border-color:rgba(255,120,120,.4)] [background:radial-gradient(circle,rgba(196,16,29,.9),rgba(155,10,17,.45)_45%,rgba(0,0,0,.9)_70%)] ${lensShadow}`}
+            />
+            <i
+              className={`${lensRing} inset-[45%] border-0 [background:radial-gradient(circle_at_40%_40%,rgba(255,180,170,.6),transparent_55%)] [box-shadow:none]`}
+            />
+          </div>
+          <div
+            className="pointer-events-none absolute inset-[-50%] z-[1] animate-grain opacity-[.06] [background-image:var(--grain-soft)]"
+            aria-hidden="true"
+          />
+          <div className={wrap}>
+            <div className="relative py-[var(--sec)] ps-[clamp(0px,14vw,240px)] max-[900px]:ps-0">
+              <p className={`${lab} mb-[22px] text-red-tx ${rv}`} data-rv>
+                <span data-l="en">Your Story Deserves to Be Told</span>
+                <span data-l="ar">قصتك تستحق أن تُروى</span>
+              </p>
+              <h2 className={`${ctaH2} ${rv} ${d[1]}`} data-rv>
+                <span data-l="en">
+                  And it deserves to be told the way it truly deserves
+                  <em className="not-italic text-red">.</em>
+                </span>
+                <span data-l="ar">
+                  وتستحق أن تُحكى بالأسلوب الذي يليق بها حقًا
+                  <em className="not-italic text-red">.</em>
+                </span>
+              </h2>
+              <div className={`${ctaRule} ${rv} ${d[2]}`} data-rv />
+              <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] ${rv} ${d[2]}`} data-l="en" data-rv>
+                We tell stories through a lens that makes a difference, turning ideas into inspiring cinematic and documentary work that leaves a lasting impression on its audience.
+              </p>
+              <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] ${rv} ${d[2]}`} data-l="ar" data-rv>
+                نحن نروي القصص من خلال عدسة تصنع الفارق؛ لنحوّل الأفكار إلى أعمال سينمائية ووثائقية ملهمة تترك أثرًا خالدًا في وجدان الجمهور.
+              </p>
+              <a className={`${btn} [font-stretch:112%] ${rv} ${d[3]}`} href={`/${lang}/contact`} data-rv>
+                <span data-l="en">Contact Us</span>
+                <span data-l="ar">تواصل معنا</span>
+                <svg className={btnIcon} viewBox="0 0 24 24">
+                  <path d="M4 12h15M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );

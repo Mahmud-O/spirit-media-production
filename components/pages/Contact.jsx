@@ -1,262 +1,147 @@
-export default function ContactMain({ lang }) {
+import Image from 'next/image';
+import ContactForm from '@/components/ContactForm';
+import { wrap, lab, disp, h2, thin, red, rv, d } from '@/components/ui';
+
+const cueLine =
+  "relative h-14 w-px overflow-hidden bg-[rgba(244,241,234,.18)] after:absolute after:inset-x-0 after:top-[-40%] after:h-[40%] after:bg-red after:content-[''] after:animate-fall";
+
+export default function ContactMain() {
   return (
     <>
       <main id="top">
-<section className="sec relative !py-[var(--sec)] overflow-hidden page-head has-cue">
-  <img className="ph-photo" src="/assets/img/home/crew-red.webp" alt="" decoding="async" />
-  <div className="ph-shade" aria-hidden="true">
-  </div>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv in flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
-      <span data-l="en">
-        Contact
-      </span>
-      <span data-l="ar">
-        تواصل معنا
-      </span>
-    </div>
-    <div className="hblock rv in d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h1 className="disp h2">
-        <span data-l="en">
-          <span className="thin">
-            Your Story
-          </span>
-          <span className="red">
-            Deserves to Be Told
-          </span>
-        </span>
-        <span data-l="ar">
-          <span className="thin">
-            قصتك
-          </span>
-          <span className="red">
-            تستحق أن تُروى
-          </span>
-        </span>
-      </h1>
-      <p className="lead intro !mt-[22px]" data-l="en">
-        We tell stories through a lens that makes a difference, turning ideas into inspiring cinematic and documentary work that leaves a lasting impression on its audience.
-      </p>
-      <p className="lead intro !mt-[22px]" data-l="ar">
-        نحن نروي القصص من خلال عدسة تصنع الفارق؛ لنحوّل الأفكار إلى أعمال سينمائية ووثائقية ملهمة تترك أثرًا خالدًا في وجدان الجمهور.
-      </p>
-    </div>
-  </div>
-  <button className="cue" type="button" data-scroll="#contactForm" aria-label="Go to the message form">
-    <span className="lab">
-      <span data-l="en">
-        Scroll
-      </span>
-      <span data-l="ar">
-        انزل
-      </span>
-    </span>
-    <span className="line" aria-hidden="true">
-    </span>
-  </button>
-</section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden" id="reach">
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="channels">
-      <a className="ch rv" href="mailto:Omar@spiritmediaproduction.com">
-        <span className="lab">
-          <span data-l="en">
-            Omar Khodier
-          </span>
-          <span data-l="ar">
-            عمر خضير
-          </span>
-        </span>
-        <span className="v" dir="ltr">
-          Omar@spiritmediaproduction.com
-        </span>
-      </a>
-      <a className="ch rv d1" href="mailto:info@spiritmediaproduction.com">
-        <span className="lab">
-          <span data-l="en">
-            General
-          </span>
-          <span data-l="ar">
-            الاستفسارات العامة
-          </span>
-        </span>
-        <span className="v" dir="ltr">
-          info@spiritmediaproduction.com
-        </span>
-      </a>
-      <a className="ch rv d2" href="https://www.instagram.com/spirit_media_productions/" target="_blank" rel="noopener">
-        <span className="lab">
-          Instagram
-        </span>
-        <span className="v" dir="ltr">
-          @spirit_media_productions
-        </span>
-      </a>
-      <a className="ch rv d3" href="https://www.facebook.com/share/1EG768brUH/" target="_blank" rel="noopener">
-        <span className="lab">
-          Facebook
-        </span>
-        <span className="v" dir="ltr">
-          Spirit Media Production
-        </span>
-      </a>
-      <a className="ch rv d4" href="https://www.linkedin.com/in/omar-khodier-05b22079" target="_blank" rel="noopener">
-        <span className="lab">
-          LinkedIn
-        </span>
-        <span className="v" dir="ltr">
-          Omar Khodier
-        </span>
-      </a>
-    </div>
-    <div className="c-split">
-      <div className="rv">
-        <div className="sub-h" style={{marginTop: '0'}}>
-          <h3 className="disp">
-            <span data-l="en">
-              <span className="thin">
-                Our 
+        <section className="relative isolate flex min-h-[min(78vh,720px)] items-end overflow-hidden pb-[calc(var(--sec)+96px)] pt-[calc(var(--sec)+60px)]">
+          <Image
+            fill
+            priority
+            sizes="100vw"
+            className="-z-[2] object-cover object-right rtl:scale-x-[-1]"
+            src="/assets/img/home/crew-red.webp"
+            alt=""
+          />
+          <div
+            className="absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2))] rtl:scale-x-[-1]"
+            aria-hidden="true"
+          />
+          <div className={wrap}>
+            <div
+              className="mb-7 flex items-center gap-[14px] text-red-tx before:h-0.5 before:w-[34px] before:shrink-0 before:bg-red before:content-['']"
+              data-rv
+              data-in
+            >
+              <span className={lab}>
+                <span data-l="en">Contact</span>
+                <span data-l="ar">تواصل معنا</span>
               </span>
-              <span className="red">
-                Studio
-              </span>
-            </span>
-            <span data-l="ar">
-              <span className="red">
-                المقر
-              </span>
-            </span>
-          </h3>
-        </div>
-        <p className="lead">
-          <span data-l="en">
-            Mokattam City
-            <br />
-            Cairo, Egypt
-          </span>
-          <span data-l="ar">
-            مدينة المقطم
-            <br />
-            القاهرة، مصر
-          </span>
-        </p>
-        <div className="mt-7 aspect-[4/3] border border-[var(--line)] [filter:grayscale(1)_invert(.92)_contrast(.9)]">
-          <iframe className="block h-full w-full border-0" title="Map — Mokattam City, Cairo" src="https://maps.google.com/maps?q=Mokattam%20City%2C%20Cairo%2C%20Egypt&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade">
-          </iframe>
-        </div>
-      </div>
-      <form className="form rv d1" id="contactForm" action="/api/contact" method="post" noValidate>
-        <div className="sub-h" style={{marginTop: '0'}}>
-          <h3 className="disp">
-            <span data-l="en">
-              <span className="thin">
-                Send a 
-              </span>
-              <span className="red">
-                Message
-              </span>
-            </span>
-            <span data-l="ar">
-              <span className="red">
-                أرسل رسالة
-              </span>
-            </span>
-          </h3>
-        </div>
-        <div className="frow">
-          <div className="f">
-            <label className="lab" htmlFor="f-name">
-              <span data-l="en">
-                Name
-              </span>
-              <span data-l="ar">
-                الاسم
-              </span>
-            </label>
-            <input id="f-name" name="name" type="text" required autoComplete="name" />
-          </div>
-          <div className="f">
-            <label className="lab" htmlFor="f-email">
-              <span data-l="en">
-                Email
-              </span>
-              <span data-l="ar">
-                البريد الإلكتروني
-              </span>
-            </label>
-            <input id="f-email" name="email" type="email" required autoComplete="email" />
-          </div>
-        </div>
-        <div className="f">
-          <span className="lab">
-            <span data-l="en">
-              Inquiry type
-            </span>
-            <span data-l="ar">
-              نوع الطلب
-            </span>
-          </span>
-          <div className="picks">
-            <label className="pick">
-              <input type="radio" name="issue" value="general" checked />
-              <span>
+            </div>
+            <div className={`relative ps-[clamp(18px,2vw,28px)] ${rv}`} data-rv data-in>
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-[.12em] start-0 w-1 bg-gradient-to-b from-red to-red-deep [clip-path:polygon(0_0,100%_6px,100%_100%,0_calc(100%-6px))]"
+              />
+              <h1 className={`${disp} ${h2}`}>
                 <span data-l="en">
-                  General
+                  <span className={`${thin} block`}>Your Story</span>
+                  <span className={`${red} block`}>Deserves to Be Told</span>
                 </span>
                 <span data-l="ar">
-                  استفسار عام
+                  <span className={`${thin} block`}>قصتك</span>
+                  <span className={`${red} block`}>تستحق أن تُروى</span>
                 </span>
-              </span>
-            </label>
-            <label className="pick">
-              <input type="radio" name="issue" value="feedback" />
-              <span>
-                <span data-l="en">
-                  Feedback
-                </span>
-                <span data-l="ar">
-                  ملاحظات
-                </span>
-              </span>
-            </label>
+              </h1>
+              <p className="mt-[22px] max-w-[60ch] text-lead text-paper rtl:leading-[2]" data-l="en">
+                We tell stories through a lens that makes a difference, turning ideas into inspiring
+                cinematic and documentary work that leaves a lasting impression on its audience.
+              </p>
+              <p className="mt-[22px] max-w-[60ch] text-lead text-paper rtl:leading-[2]" data-l="ar">
+                نحن نروي القصص من خلال عدسة تصنع الفارق؛ لنحوّل الأفكار إلى أعمال سينمائية ووثائقية
+                ملهمة تترك أثرًا خالدًا في وجدان الجمهور.
+              </p>
+            </div>
           </div>
-        </div>
-        <div className="f">
-          <label className="lab" htmlFor="f-msg">
-            <span data-l="en">
-              Message
+          <button
+            className="absolute bottom-[clamp(20px,4vh,40px)] left-1/2 z-[3] flex -translate-x-1/2 flex-col items-center gap-3 text-mute"
+            type="button"
+            data-scroll="#contactForm"
+            aria-label="Go to the message form"
+          >
+            <span className={`${lab} animate-cue`}>
+              <span data-l="en">Scroll</span>
+              <span data-l="ar">انزل</span>
             </span>
-            <span data-l="ar">
-              الرسالة
-            </span>
-          </label>
-          <textarea id="f-msg" name="message" rows="5" required>
-          </textarea>
-        </div>
-        <div className="hp" aria-hidden="true">
-          <label htmlFor="f-company">
-            Company
-          </label>
-          <input id="f-company" name="company" type="text" tabIndex="-1" autoComplete="off" />
-        </div>
-        <input type="hidden" name="ts" id="f-ts" value="1792614284101" />
-        <div className="fmsg" role="status" aria-live="polite">
-        </div>
-        <button className="btn" type="submit">
-          <span data-l="en">
-            Send Message
-          </span>
-          <span data-l="ar">
-            إرسال الرسالة
-          </span>
-          <svg viewBox="0 0 24 24">
-            <path d="M4 12h15M13 6l6 6-6 6" />
-          </svg>
-        </button>
-      </form>
-    </div>
-  </div>
-</section>
+            <span className={cueLine} aria-hidden="true" />
+          </button>
+        </section>
+
+        <section className="relative overflow-hidden border-t border-line py-[clamp(88px,12vw,168px)]" id="reach">
+          <div className={wrap}>
+            <div className="grid grid-cols-[1.35fr_1.45fr_1.2fr_1fr_1fr] border-y border-line max-[1100px]:grid-cols-2 max-[620px]:grid-cols-1">
+              {[
+                { href: 'mailto:Omar@spiritmediaproduction.com', label: ['Omar Khodier', 'عمر خضير'], value: 'Omar@spiritmediaproduction.com', delay: '' },
+                { href: 'mailto:info@spiritmediaproduction.com', label: ['General', 'الاستفسارات العامة'], value: 'info@spiritmediaproduction.com', delay: d[1] },
+                { href: 'https://www.instagram.com/spirit_media_productions/', label: ['Instagram', null], value: '@spirit_media_productions', delay: d[2], ext: true },
+                { href: 'https://www.facebook.com/share/1EG768brUH/', label: ['Facebook', null], value: 'Spirit Media Production', delay: d[3], ext: true },
+                { href: 'https://www.linkedin.com/in/omar-khodier-05b22079', label: ['LinkedIn', null], value: 'Omar Khodier', delay: d[4], ext: true },
+              ].map((item) => (
+                <a
+                  key={item.value}
+                  className={`relative flex flex-col gap-3 px-5 py-7 transition-[background] duration-400 hover:[background:linear-gradient(180deg,transparent,rgba(196,16,29,.1))] [&+&]:border-s [&+&]:border-line max-[1100px]:border-b max-[1100px]:border-line max-[1100px]:[&:nth-child(odd)]:border-s-0 max-[620px]:[&+&]:border-s-0 ${rv} ${item.delay}`}
+                  href={item.href}
+                  {...(item.ext ? { target: '_blank', rel: 'noopener' } : {})}
+                  data-rv
+                >
+                  <span className={`${lab} text-red-tx`}>
+                    <span data-l="en">{item.label[0]}</span>
+                    {item.label[1] && <span data-l="ar">{item.label[1]}</span>}
+                  </span>
+                  <span className="text-[.9rem] text-paper [overflow-wrap:anywhere] [unicode-bidi:isolate] rtl:text-right" dir="ltr">
+                    {item.value}
+                  </span>
+                </a>
+              ))}
+            </div>
+
+            <div className="mt-[clamp(64px,8vw,112px)] grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-[clamp(40px,6vw,96px)] max-[900px]:grid-cols-1">
+              <div className={rv} data-rv>
+                <div className="mb-[clamp(28px,3vw,40px)] flex items-center gap-5 after:h-px after:flex-1 after:bg-gradient-to-r after:from-red after:to-transparent after:content-[''] rtl:after:bg-gradient-to-l">
+                  <h3 className={`${disp} whitespace-nowrap text-[clamp(1.4rem,2.4vw,2.2rem)]`}>
+                    <span data-l="en">
+                      <span className={thin}>Our </span>
+                      <span className={red}>Studio</span>
+                    </span>
+                    <span data-l="ar">
+                      <span className={red}>المقر</span>
+                    </span>
+                  </h3>
+                </div>
+                <p className="max-w-[60ch] text-lead text-paper rtl:leading-[2]">
+                  <span data-l="en">
+                    Mokattam City
+                    <br />
+                    Cairo, Egypt
+                  </span>
+                  <span data-l="ar">
+                    مدينة المقطم
+                    <br />
+                    القاهرة، مصر
+                  </span>
+                </p>
+                <div className="mt-7 aspect-[4/3] border border-line [filter:grayscale(1)_invert(.92)_contrast(.9)]">
+                  <iframe
+                    className="block h-full w-full border-0"
+                    title="Map — Mokattam City, Cairo"
+                    src="https://maps.google.com/maps?q=Mokattam%20City%2C%20Cairo%2C%20Egypt&output=embed"
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
+              </div>
+
+              <div className={`${rv} ${d[1]}`} data-rv>
+                <ContactForm />
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );

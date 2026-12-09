@@ -1,16 +1,252 @@
+import Image from 'next/image';
+import {
+  wrap,
+  sec,
+  lab,
+  disp,
+  h1,
+  h2,
+  h2bts,
+  thin,
+  red,
+  lead,
+  body,
+  rv,
+  d,
+  tag,
+  hblock,
+  btn,
+  btnIcon,
+} from '@/components/ui';
+
+/* SVG + decorative recipes lifted from app/styles/home.css */
+const ico =
+  'shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_.5s_var(--ease-home),filter_.5s]';
+
+const rule =
+  'my-4 mb-3.5 h-0.5 w-7 bg-red [transition:width_.5s_var(--ease-home)]';
+
+const cornerImg =
+  'absolute end-0 top-0 z-0 m-0 aspect-[21/9] w-[min(54%,820px)] ' +
+  '[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)] [mask-image:linear-gradient(to_left,#000_55%,transparent)] [-webkit-mask-image:linear-gradient(to_left,#000_55%,transparent)] ' +
+  'rtl:[clip-path:polygon(0_0,82%_0,100%_100%,0_100%)] rtl:[mask-image:linear-gradient(to_right,#000_55%,transparent)] rtl:[-webkit-mask-image:linear-gradient(to_right,#000_55%,transparent)] ' +
+  'max-[900px]:relative max-[900px]:mt-[calc(-1*var(--sec))] max-[900px]:-mb-[10%] max-[900px]:w-full max-[900px]:[clip-path:none] max-[900px]:[mask-image:linear-gradient(to_bottom,#000_60%,transparent)] max-[900px]:[-webkit-mask-image:linear-gradient(to_bottom,#000_60%,transparent)] ' +
+  "after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(0deg,var(--color-ink)_0%,transparent_45%)] [&>img]:h-full [&>img]:w-full [&>img]:object-cover [&>img]:opacity-90";
+
+const slashBase =
+  'pointer-events-none absolute aspect-square w-[clamp(120px,16vw,240px)] max-[900px]:w-[clamp(64px,18vw,84px)] ' +
+  "before:absolute before:inset-0 before:bg-[linear-gradient(135deg,var(--color-red)_0%,var(--color-red-deep)_60%,transparent_61%)] before:[clip-path:polygon(100%_0,100%_34%,30%_100%,0_100%)] before:content-[''] " +
+  "after:absolute after:inset-0 after:bg-[linear-gradient(135deg,rgba(227,162,74,0),rgba(227,162,74,.55))] after:[clip-path:polygon(100%_38%,100%_41%,36%_100%,33%_100%)] after:content-['']";
+
+const valBase =
+  'group relative px-[clamp(14px,1.6vw,26px)] py-2 text-center ' +
+  "[&+&]:before:absolute [&+&]:before:start-0 [&+&]:before:top-[10%] [&+&]:before:bottom-[10%] [&+&]:before:w-px [&+&]:before:bg-[linear-gradient(transparent,var(--color-red),transparent)] [&+&]:before:content-[''] " +
+  'max-[1100px]:[&:nth-child(4)]:before:hidden ' +
+  'max-[620px]:[&:nth-child(odd)]:before:hidden max-[620px]:[&:nth-child(4)]:before:block max-[620px]:last:col-span-full max-[620px]:last:before:hidden ' +
+  'max-[700px]:px-[10px]';
+
+const whyBase =
+  'group relative px-[clamp(16px,2vw,32px)] text-center ' +
+  "[&:not(:nth-child(4n+1))]:before:absolute [&:not(:nth-child(4n+1))]:before:start-0 [&:not(:nth-child(4n+1))]:before:inset-y-0 [&:not(:nth-child(4n+1))]:before:w-px [&:not(:nth-child(4n+1))]:before:bg-[linear-gradient(transparent,rgba(196,16,29,.7),transparent)] [&:not(:nth-child(4n+1))]:before:content-[''] " +
+  'max-[1100px]:[&:not(:nth-child(4n+1))]:before:hidden max-[1100px]:[&:nth-child(2n)]:before:block ' +
+  'max-[620px]:[&:nth-child(n)]:before:hidden max-[620px]:border-b max-[620px]:border-line max-[620px]:pb-8';
+
+const indBase =
+  'group relative border-b border-line px-4 py-[clamp(28px,3vw,44px)] text-center transition-[background] duration-500 ' +
+  'hover:[background:linear-gradient(180deg,transparent,rgba(196,16,29,.08))] ' +
+  "before:absolute before:inset-x-[30%] before:-bottom-px before:h-0.5 before:bg-red before:[transform:scaleX(0)] before:[transition:transform_.5s_var(--ease-home)] before:content-[''] hover:before:[transform:scaleX(1)] " +
+  "[&:not(:nth-child(5n))]:after:absolute [&:not(:nth-child(5n))]:after:end-0 [&:not(:nth-child(5n))]:after:top-[22%] [&:not(:nth-child(5n))]:after:bottom-[22%] [&:not(:nth-child(5n))]:after:w-px [&:not(:nth-child(5n))]:after:bg-line [&:not(:nth-child(5n))]:after:content-[''] " +
+  'max-[1100px]:[&:not(:nth-child(5n))]:after:hidden';
+
+
+const dnaHead =
+  'grid grid-cols-[minmax(0,1fr)_auto] items-end gap-10 max-[900px]:grid-cols-1';
+
+const emblem =
+  'relative z-[1] aspect-square w-[clamp(130px,16vw,210px)] rounded-full ' +
+  '[background:radial-gradient(circle,rgba(11,11,12,.85)_55%,transparent_72%)] ' +
+  '[&_svg]:h-full [&_svg]:w-full [&_svg]:overflow-visible max-[900px]:order-[-1] max-[900px]:w-[120px]';
+
+const vmGrid =
+  'mt-[clamp(56px,7vw,96px)] grid grid-cols-2 border-y border-line max-[900px]:grid-cols-1';
+
+const vmItem =
+  'grid grid-cols-[auto_1fr] gap-[clamp(20px,2.4vw,36px)] px-[clamp(0px,2vw,40px)] py-[clamp(32px,4vw,56px)] ' +
+  'first:ps-0 first:border-e first:border-line last:pe-0 ' +
+  'max-[900px]:px-0 max-[900px]:first:border-e-0 max-[900px]:first:border-b';
+
+const vmIco =
+  ico + ' aspect-square h-auto w-[clamp(72px,7vw,96px)] group-hover:translate-y-[-4px] group-hover:[filter:drop-shadow(0_6px_20px_rgba(196,16,29,.45))]';
+
+const vmH3 =
+  disp + ' mb-[14px] text-[clamp(1.3rem,2vw,1.8rem)] [&_b]:font-extrabold [&_b]:text-red';
+
+const subH =
+  'my-[clamp(56px,7vw,88px)_clamp(28px,3vw,40px)] flex items-center gap-5 ' +
+  "after:h-px after:flex-1 after:bg-[linear-gradient(90deg,var(--color-red),transparent)] after:content-[''] " +
+  'rtl:after:bg-[linear-gradient(-90deg,var(--color-red),transparent)]';
+
+const subHH3 = disp + ' whitespace-nowrap text-[clamp(1.4rem,2.4vw,2.2rem)]';
+
+const valuesGrid =
+  'grid grid-cols-5 max-[1100px]:grid-cols-3 max-[1100px]:gap-y-12 max-[700px]:grid-cols-2';
+
+const valIco =
+  ico + ' mx-auto h-16 w-16 group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))]';
+
+const valH4 =
+  'mt-[18px] font-display text-[.92rem] font-bold uppercase tracking-[.14em] [font-stretch:120%] ' +
+  'rtl:font-ar rtl:text-[1.15rem] rtl:tracking-normal ' +
+  'max-[700px]:text-[clamp(.66rem,3.3vw,.86rem)] max-[700px]:tracking-[.07em] max-[700px]:[font-stretch:108%] max-[700px]:[overflow-wrap:anywhere]';
+
+const valP = 'text-[.92rem] leading-[1.6] text-mute max-[700px]:text-[clamp(.82rem,3.6vw,.92rem)]';
+
+const valRule = rule + ' mx-auto group-hover:w-14';
+
+const commitBox =
+  'relative mt-[clamp(64px,8vw,104px)] grid grid-cols-[auto_1fr] items-start gap-[clamp(24px,4vw,56px)] overflow-hidden ' +
+  'bg-[linear-gradient(100deg,var(--color-ink-3),var(--color-ink-2))] px-[clamp(24px,5vw,80px)] py-[clamp(40px,5vw,72px)] ' +
+  'max-[900px]:grid-cols-1 max-[900px]:pt-[clamp(56px,14vw,72px)] max-[900px]:pb-[clamp(84px,22vw,104px)]';
+
+const commitIco =
+  ico + ' aspect-square h-auto w-[clamp(76px,8vw,110px)] max-[900px]:relative max-[900px]:z-[1]';
+
+const commitH3 = disp + ' mb-[18px] text-[clamp(1.4rem,2.4vw,2.2rem)]';
+
+const commitP = 'max-w-[72ch] text-mute';
+const commitP2 = commitP + ' mt-[10px]';
+
+const signP =
+  'mt-[22px] font-display text-[.95rem] font-semibold uppercase tracking-[.08em] text-paper [font-stretch:115%] ' +
+  '[&>span]:text-gold rtl:font-ar rtl:text-[1.15rem] rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal]';
+
+const slashTr = 'end-0 top-0 [transform:scaleY(-1)] rtl:[transform:scale(-1,-1)]';
+const slashBl = 'bottom-0 start-0 [transform:scaleX(-1)] rtl:[transform:none]';
+
+const cornerCut =
+  'absolute bottom-0 end-0 z-[1] h-[46%] w-[34%] rtl:[transform:scaleX(-1)] ' +
+  '[background:linear-gradient(135deg,transparent_49.4%,var(--color-red)_49.5%,var(--color-red-deep)_63%,transparent_63.1%)]';
+
+const indGrid =
+  'mt-[clamp(48px,6vw,80px)] grid grid-cols-5 border-t border-line max-[1100px]:grid-cols-3 max-[700px]:grid-cols-2';
+
+const indIco =
+  ico + ' mx-auto h-[68px] w-[68px] group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))]';
+
+const indP =
+  'mt-[18px] font-display text-[.78rem] font-semibold uppercase leading-[1.5] tracking-[.14em] [font-stretch:112%] ' +
+  'rtl:font-ar rtl:text-[1.02rem] rtl:normal-case rtl:tracking-normal ' +
+  'max-[620px]:text-[.7rem] max-[620px]:tracking-[.1em]';
+
+const bandBox =
+  'relative m-0 mt-[clamp(48px,6vw,80px)] aspect-[32/9] overflow-hidden ' +
+  "[clip-path:polygon(4%_0,100%_0,96%_100%,0_100%)] after:absolute after:inset-0 after:content-[''] " +
+  'after:[background:linear-gradient(90deg,rgba(11,11,12,.55),transparent_30%,transparent_70%,rgba(11,11,12,.55))] ' +
+  'max-[900px]:aspect-[21/9] [&>img]:h-full [&>img]:w-full [&>img]:object-cover';
+
+const bandCutL =
+  'absolute start-0 top-0 z-[1] h-full w-[18%] [background:linear-gradient(115deg,var(--color-red)_0_22%,transparent_22.4%)]';
+const bandCutR =
+  'absolute end-0 top-0 z-[1] h-full w-[18%] [background:linear-gradient(115deg,transparent_77.6%,var(--color-red)_78%)]';
+
+const whyGrid =
+  'mt-[clamp(48px,6vw,80px)] grid grid-cols-4 gap-y-[clamp(40px,5vw,64px)] max-[1100px]:grid-cols-2 max-[620px]:grid-cols-1';
+
+const whyN = 'mb-4 block font-display text-[.7rem] tracking-[.2em] text-dim [font-stretch:125%]';
+
+const whyIco =
+  ico + ' mx-auto h-[62px] w-[62px] group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))]';
+
+const whyRule = rule + ' mx-auto group-hover:w-14';
+
+const whyP =
+  'mx-auto max-w-[26ch] text-[.98rem] leading-[1.55] text-paper rtl:text-[1.04rem] rtl:leading-[1.85]';
+
+const expTrackHome =
+  'relative mt-[clamp(56px,7vw,96px)] grid grid-cols-6 gap-[clamp(12px,1.6vw,24px)] ' +
+  'before:absolute before:inset-x-[calc(100%/12)] before:top-[27px] before:h-0.5 before:origin-left before:scale-x-0 data-[in]:before:scale-x-100 ' +
+  'before:bg-[repeating-linear-gradient(90deg,#C4101D_0_10px,transparent_10px_18px)] before:opacity-75 ' +
+  'before:transition-transform before:duration-[1800ms] before:ease-home before:content-[""] rtl:before:origin-right ' +
+  'max-[1100px]:grid-cols-3 max-[1100px]:gap-y-14 max-[1100px]:before:hidden ' +
+  'max-[620px]:grid-cols-1 max-[620px]:gap-y-10';
+
+const stageHome =
+  'group relative text-center ' +
+  'max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start';
+
+const numHome =
+  'relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] ' +
+  'before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink ' +
+  'before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red ' +
+  'max-[620px]:m-0 max-[620px]:[grid-row:1/5]';
+
+const stageIcoHome =
+  'mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] ' +
+  '[transition:transform_.5s_var(--ease-home),filter_.5s] ' +
+  'group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden';
+
+const stageH4Home =
+  'mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] ' +
+  'rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] ' +
+  'max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start';
+
+const stageRuleHome =
+  'mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0';
+
+const stageListHome = 'grid gap-2 px-1 text-start';
+
+const stageLiHome =
+  'relative ps-4 text-[.84rem] leading-[1.45] text-mute ' +
+  'before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] ' +
+  'rtl:text-[.95rem] rtl:leading-[1.7]';
+
+const ctaSection =
+  'relative isolate flex min-h-[min(92vh,860px)] items-center overflow-hidden border-t border-line bg-[#0a0204]';
+
+const ctaPhoto =
+  'absolute inset-0 -z-[3] h-full w-full object-cover object-[right_center] rtl:scale-x-[-1]';
+
+const ctaShade =
+  'absolute inset-0 -z-[2] [background:linear-gradient(90deg,rgba(8,1,3,.95)_0%,rgba(8,1,3,.82)_38%,rgba(8,1,3,.25)_70%,rgba(8,1,3,.15))] ' +
+  'rtl:scale-x-[-1] max-[900px]:scale-x-100! max-[900px]:[background:linear-gradient(180deg,rgba(8,1,3,.55),rgba(8,1,3,.9)_60%)]';
+
+const smokePhoto =
+  'absolute inset-0 -z-[2] animate-haze-slow rtl:scale-x-[-1] ' +
+  '[background:radial-gradient(45%_55%_at_80%_35%,rgba(196,16,29,.35),transparent_70%),radial-gradient(60%_50%_at_70%_100%,rgba(155,10,17,.35),transparent_70%)]';
+
+const lensBox =
+  'absolute start-0 top-1/2 -z-[1] aspect-square w-[min(78vh,720px)] animate-focus ' +
+  '[transform:translate(-58%,-50%)] rtl:animate-focus-r rtl:[transform:translate(58%,-50%)] max-[900px]:opacity-[.45]';
+
+const lensRingHome = 'absolute rounded-full';
+const lensShadowHome =
+  '[box-shadow:0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]';
+
+const grainHome =
+  'pointer-events-none absolute inset-[-50%] z-[1] animate-grain opacity-[.06] [background-image:var(--grain)]';
+
+const ctaIn = 'relative py-[var(--sec)] ps-[clamp(0px,14vw,240px)] max-[900px]:ps-0';
+
+const ctaH2Home =
+  'max-w-[16ch] font-display text-[clamp(2.4rem,6.2vw,5.6rem)] font-bold uppercase leading-[1.02] [font-stretch:85%] ' +
+  '[&_em]:not-italic [&_em]:text-red ' +
+  'rtl:font-ar rtl:text-[clamp(2.2rem,5vw,4.4rem)] rtl:leading-[1.35] rtl:normal-case rtl:[font-stretch:normal]';
+
+const ctaRuleHome = 'mb-6 mt-[30px] h-0.5 w-16 bg-red';
+
 export default function HomeMain({ lang }) {
   return (
     <>
       <main id="top">
-<section className="hero">
-  <div className="hero-bg" aria-hidden="true">
+<section className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-[#070708]">
+  <div className="absolute inset-0 -z-[2]" aria-hidden="true">
     {/* The looping hero film was never delivered; until it is, the approved
         poster stands in as the still (no 404s for missing video files). */}
-    <img className="hero-still" src="/assets/img/home/hero-poster.webp" alt="" fetchPriority="high" decoding="async" />
+    <Image fill priority sizes="100vw" className="bg-[#070708] object-cover" src="/assets/img/home/hero-poster.webp" alt="" />
   </div>
-  <div className="scrim" aria-hidden="true">
+  <div className="pointer-events-none absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(7,7,8,.55),rgba(7,7,8,.25)_55%,rgba(7,7,8,.35)),linear-gradient(180deg,rgba(7,7,8,.45),transparent_30%,transparent_70%,rgba(7,7,8,.85))]" aria-hidden="true">
   </div>
-  <svg className="hero-lines" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <svg className="pointer-events-none absolute inset-0 z-0 h-full w-full" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
       <linearGradient id="gR2" x1="1" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#C4101D" />
@@ -23,28 +259,28 @@ export default function HomeMain({ lang }) {
         <stop offset="1" stopColor="#E3A24A" stopOpacity="0" />
       </linearGradient>
     </defs>
-    <polygon className="blade b3" points="-60,-40 360,-40 -60,250" fill="url(#gR2)" opacity=".55" />
-    <polygon className="blade b2" points="1660,690 1660,940 1300,940" fill="url(#gR2)" opacity=".6" />
-    <polyline className="edge" points="-60,258 368,-40" fill="none" stroke="url(#gG)" strokeWidth="1.4" />
-    <polyline className="edge" points="1660,682 1292,940" fill="none" stroke="url(#gG)" strokeWidth="1.4" />
+    <polygon className="[transform-box:fill-box] origin-center animate-drift3" points="-60,-40 360,-40 -60,250" fill="url(#gR2)" opacity=".55" />
+    <polygon className="[transform-box:fill-box] origin-center animate-drift2" points="1660,690 1660,940 1300,940" fill="url(#gR2)" opacity=".6" />
+    <polyline className="[stroke-dasharray:1400] [stroke-dashoffset:1400] [animation:draw_3.2s_.3s_var(--ease-home)_forwards,shimmer_6s_3.5s_ease-in-out_infinite]" points="-60,258 368,-40" fill="none" stroke="url(#gG)" strokeWidth="1.4" />
+    <polyline className="[stroke-dasharray:1400] [stroke-dashoffset:1400] [animation:draw_3.2s_.3s_var(--ease-home)_forwards,shimmer_6s_3.5s_ease-in-out_infinite]" points="1660,682 1292,940" fill="none" stroke="url(#gG)" strokeWidth="1.4" />
   </svg>
-  <div className="vig" aria-hidden="true">
+  <div className="pointer-events-none absolute inset-0 z-0 [background:radial-gradient(120%_90%_at_50%_45%,transparent_45%,rgba(0,0,0,.75))]" aria-hidden="true">
   </div>
-  <div className="grain" aria-hidden="true">
+  <div className="pointer-events-none absolute inset-[-50%] z-[1] opacity-[.06] [background-image:var(--grain)] animate-grain" aria-hidden="true">
   </div>
-  <div className="frame">
-    <span className="corner c-tr">
+  <div className="relative z-[2] w-[min(980px,calc(100%-32px))] border border-[rgba(244,241,234,.22)] px-[clamp(22px,5vw,72px)] py-[clamp(36px,6vw,76px)] text-center backdrop-blur-[2px] [background:linear-gradient(180deg,rgba(11,11,12,.22),rgba(11,11,12,.38))] before:absolute before:-start-0.5 before:-top-0.5 before:h-11 before:w-11 before:border-s-2 before:border-t-2 before:border-red before:content-[''] after:absolute after:-bottom-0.5 after:-end-0.5 after:h-11 after:w-11 after:border-b-2 after:border-e-2 after:border-red after:content-[''] max-[620px]:before:h-7 max-[620px]:before:w-7 max-[620px]:after:h-7 max-[620px]:after:w-7">
+    <span className="absolute -end-px -top-px h-3 w-3 bg-red [clip-path:polygon(0_0,100%_0,0_100%)] [transform:scaleX(-1)] rtl:[transform:none]">
     </span>
-    <span className="corner c-bl">
+    <span className="absolute -bottom-px -start-px h-3 w-3 bg-red [clip-path:polygon(0_0,100%_0,0_100%)] [transform:scaleY(-1)] rtl:[transform:scale(-1,-1)]">
     </span>
-    <div className="frame-meta lab">
+    <div className={`${lab} mb-[clamp(20px,3vw,32px)] flex items-center justify-center gap-[14px] text-mute opacity-0 [transform:translateY(18px)] animate-up delay-[.5s]`}>
       <span data-l="en">
         Est. 2014
       </span>
       <span data-l="ar">
         تأسست 2014
       </span>
-      <i>
+      <i className="h-1.5 w-1.5 rotate-45 bg-red">
       </i>
       <span data-l="en">
         Cairo, Egypt
@@ -53,12 +289,12 @@ export default function HomeMain({ lang }) {
         القاهرة، مصر
       </span>
     </div>
-    <h1 className="disp h1">
+    <h1 className={`${h1} [&_span]:block opacity-0 [transform:translateY(18px)] animate-up delay-[.7s]`}>
       <span data-l="en">
         <span>
           Spirit Media
         </span>
-        <span className="ln2">
+        <span className={thin}>
           Production
         </span>
       </span>
@@ -66,14 +302,14 @@ export default function HomeMain({ lang }) {
         <span>
           سبريت
         </span>
-        <span className="ln2">
+        <span className={thin}>
           للإنتاج الفني
         </span>
       </span>
     </h1>
-    <div className="frame-rule">
+    <div className="mx-auto my-[clamp(22px,3vw,32px)] h-0.5 w-[72px] bg-[linear-gradient(90deg,transparent,var(--color-red),transparent)] opacity-0 [transform:translateY(18px)] animate-up delay-[1s]">
     </div>
-    <p className="tagline">
+    <p className="font-display font-light uppercase tracking-[.18em] text-gold [font-stretch:100%] text-tagline opacity-0 [transform:translateY(18px)] animate-up delay-[1.15s] rtl:font-normal rtl:tracking-normal">
       <span data-l="en">
         Where Stories Become Legacy
       </span>
@@ -82,8 +318,8 @@ export default function HomeMain({ lang }) {
       </span>
     </p>
   </div>
-  <button className="cue" type="button" data-scroll="#about" aria-label="Scroll down">
-    <span className="lab">
+  <button className="absolute bottom-[clamp(20px,4vh,40px)] left-1/2 z-[3] flex -translate-x-1/2 flex-col items-center gap-3 text-mute" type="button" data-scroll="#about" aria-label="Scroll down">
+    <span className={`${lab} animate-cue`}>
       <span data-l="en">
         Scroll
       </span>
@@ -91,13 +327,13 @@ export default function HomeMain({ lang }) {
         انزل
       </span>
     </span>
-    <span className="line" aria-hidden="true">
+    <span className="relative h-14 w-px overflow-hidden bg-[rgba(244,241,234,.18)] after:absolute after:inset-x-0 after:top-[-40%] after:h-[40%] after:animate-fall after:bg-red after:content-['']" aria-hidden="true">
     </span>
   </button>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden" id="about">
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+<section className={sec} id="about">
+  <div className={wrap}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         01 — About
       </span>
@@ -105,13 +341,13 @@ export default function HomeMain({ lang }) {
         ٠١ — من نحن
       </span>
     </div>
-    <div className="bts-head hblock rv d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h2 className="disp h2">
+    <div className={`${hblock} ${rv} ${d[1]}`} data-rv>
+      <h2 className={`${h2bts} [&_[data-l]>span]:block`}>
         <span data-l="en">
           <span>
             Beyond
           </span>
-          <span className="thin">
+          <span className={thin}>
             the Story
           </span>
         </span>
@@ -119,12 +355,12 @@ export default function HomeMain({ lang }) {
           <span>
             ما وراء
           </span>
-          <span className="thin">
+          <span className={thin}>
             القصة
           </span>
         </span>
       </h2>
-      <p className="bts-sub">
+      <p className="mt-[18px] font-display font-medium uppercase tracking-[.14em] text-red-tx [font-stretch:118%] text-[clamp(1rem,1.7vw,1.4rem)] rtl:tracking-normal rtl:text-[clamp(1.15rem,2vw,1.6rem)]">
         <span data-l="en">
           Crafting Stories. Preserving Legacy.
         </span>
@@ -133,60 +369,60 @@ export default function HomeMain({ lang }) {
         </span>
       </p>
     </div>
-    <div className="bts-grid">
-      <div className="bts-text">
+    <div className="mt-[clamp(48px,6vw,80px)] grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-[clamp(32px,5vw,80px)] max-[900px]:grid-cols-1">
+      <div>
         <div data-l="en">
-          <p className="lead rv">
+          <p className={`${rv} max-w-[60ch] text-paper text-[clamp(1.22rem,1.75vw,1.52rem)] leading-[1.65] rtl:text-[clamp(1.28rem,1.85vw,1.6rem)] rtl:leading-[1.95]`} data-rv>
             Founded in 2014 by producer and director 
-            <a href={`/${lang}/about-ceo`}>
+            <a className="border-b border-current text-red-tx" href={`/${lang}/about-ceo`}>
               Omar Ahmed Khodier
             </a>
             , Spirit Media Production is an independent premium media production company dedicated to developing and producing world-class visual content that resonates across cultures and generations.
           </p>
-          <p className="body rv d1">
+          <p className={`${rv} ${d[1]} mt-[18px] max-w-[64ch] text-mute text-[clamp(1.08rem,1.3vw,1.22rem)] leading-[1.8] rtl:text-[clamp(1.14rem,1.4vw,1.3rem)] rtl:leading-[2]`} data-rv>
             Driven by a passion for authentic storytelling and cinematic excellence, the company has established itself as a trusted creative partner for broadcasters, cultural institutions, government entities, and international organizations seeking compelling, high-impact productions.
           </p>
-          <p className="body rv d2">
+          <p className={`${rv} ${d[2]} mt-[18px] max-w-[64ch] text-mute text-[clamp(1.08rem,1.3vw,1.22rem)] leading-[1.8] rtl:text-[clamp(1.14rem,1.4vw,1.3rem)] rtl:leading-[2]`} data-rv>
             For more than a decade, Spirit Media Production has transformed complex ideas, historical narratives, and human experiences into visually captivating productions that combine artistic vision with the highest international production standards. Every project is approached with meticulous research, cinematic craftsmanship, and an unwavering commitment to authenticity.
           </p>
-          <p className="body rv d3">
+          <p className={`${rv} ${d[3]} mt-[18px] max-w-[64ch] text-mute text-[clamp(1.08rem,1.3vw,1.22rem)] leading-[1.8] rtl:text-[clamp(1.14rem,1.4vw,1.3rem)] rtl:leading-[2]`} data-rv>
             From award-caliber documentaries and television productions to commercial campaigns, live events, branded content, and digital media, our work is distinguished by exceptional storytelling, technical precision, and powerful visual identity.
           </p>
         </div>
         <div data-l="ar">
-          <p className="lead rv">
+          <p className={`${rv} max-w-[60ch] text-paper text-[clamp(1.22rem,1.75vw,1.52rem)] leading-[1.65] rtl:text-[clamp(1.28rem,1.85vw,1.6rem)] rtl:leading-[1.95]`} data-rv>
             تأسست Spirit Media Production عام 2014 على يد المنتج والمخرج 
-            <a href={`/${lang}/about-ceo`}>
+            <a className="border-b border-current text-red-tx" href={`/${lang}/about-ceo`}>
               عمر أحمد خضير
             </a>
             ، وهي شركة مستقلة متخصصة في الإنتاج الإعلامي الراقي، تُعنى بتطوير وإنتاج محتوى بصري بمستوى عالمي، يتجاوز الحدود الثقافية والجغرافية، ويترك أثرًا لدى مختلف الثقافات والأجيال.
           </p>
-          <p className="body rv d1">
+          <p className={`${rv} ${d[1]} mt-[18px] max-w-[64ch] text-mute text-[clamp(1.08rem,1.3vw,1.22rem)] leading-[1.8] rtl:text-[clamp(1.14rem,1.4vw,1.3rem)] rtl:leading-[2]`} data-rv>
             وانطلاقًا من شغفها بسرد القصص الأصيلة والتميز السينمائي، رسخت الشركة مكانتها كشريك إبداعي موثوق به لشبكات البث، والمؤسسات الثقافية، والجهات الحكومية، والمنظمات الدولية، التي تبحث عن إنتاجات مؤثرة، آسرة، وذات قيمة استثنائية.
           </p>
-          <p className="body rv d2">
+          <p className={`${rv} ${d[2]} mt-[18px] max-w-[64ch] text-mute text-[clamp(1.08rem,1.3vw,1.22rem)] leading-[1.8] rtl:text-[clamp(1.14rem,1.4vw,1.3rem)] rtl:leading-[2]`} data-rv>
             وعلى مدار أكثر من عقد، نجحت Spirit Media Production في تحويل الأفكار المعقدة، والسرديات التاريخية، والتجارب الإنسانية إلى أعمال بصرية آسرة، تجمع بين الرؤية الفنية وأعلى معايير الإنتاج العالمية. ونتعامل مع كل مشروع من خلال بحث دقيق، وحرفية سينمائية رفيعة، والتزام راسخ بالأصالة والمصداقية.
           </p>
-          <p className="body rv d3">
+          <p className={`${rv} ${d[3]} mt-[18px] max-w-[64ch] text-mute text-[clamp(1.08rem,1.3vw,1.22rem)] leading-[1.8] rtl:text-[clamp(1.14rem,1.4vw,1.3rem)] rtl:leading-[2]`} data-rv>
             ومن الأفلام الوثائقية والإنتاجات التلفزيونية ذات المستوى الرفيع، إلى الحملات الإعلانية، والفعاليات الحية، والمحتوى المخصص للعلامات التجارية، والإعلام الرقمي؛ تتميز أعمالنا بسرد استثنائي للقصص، ودقة تقنية عالية، وهوية بصرية قوية ومؤثرة.
           </p>
         </div>
       </div>
-      <div className="reel rv d2">
-        <div className="reel-frame is-drive playing" role="button" tabIndex="0" aria-label="Play the showreel">
-          <img src="/assets/img/home/reel-collage.webp" width="623" height="350" alt="" />
-          <span className="edge-tl">
+      <div className={`${rv} ${d[2]} sticky top-[110px] max-[900px]:relative max-[900px]:top-0 max-[900px]:order-[-1]`} data-rv>
+        <div className="reel-frame group relative aspect-video cursor-pointer overflow-hidden bg-black max-[900px]:aspect-[5/4]" role="button" tabIndex="0" aria-label="Play the showreel" data-embed="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/preview">
+          <Image fill sizes="(max-width: 900px) 100vw, 45vw" className="object-cover [transition:transform_1.4s_var(--ease-home)] group-hover:[transform:scale(1.035)]" src="/assets/img/home/reel-collage.webp" alt="" />
+          <span className="absolute start-0 top-0 z-[2] h-1 w-16 bg-red">
           </span>
-          <span className="edge-tl2">
+          <span className="absolute start-0 top-0 z-[2] h-16 w-1 bg-red">
           </span>
-          <span className="play" aria-hidden="true">
-            <span className="play-ring">
+          <span className="absolute inset-0 z-[2] m-auto grid aspect-square w-[clamp(72px,9vw,108px)] place-items-center [.playing_&]:hidden" aria-hidden="true">
+            <span className="absolute inset-0 border-[1.5px] border-[rgba(244,241,234,.85)] [transform:rotate(45deg)] [transition:transform_.6s_var(--ease-home),border-color_.4s] before:absolute before:-inset-[14px] before:animate-halo before:border before:border-[rgba(196,16,29,.6)] before:content-[''] group-hover:border-red group-hover:[transform:rotate(225deg)]">
             </span>
-            <svg viewBox="0 0 24 24">
+            <svg className="w-[26%] fill-paper ms-[6%] rtl:ms-0 rtl:me-[6%] rtl:[transform:scaleX(-1)]" viewBox="0 0 24 24">
               <path d="M7 4v16l13-8z" />
             </svg>
           </span>
-          <span className="reel-cap lab">
+          <span className={`${lab} absolute bottom-4 start-5 z-[2] text-paper [.playing_&]:hidden`}>
             <span data-l="en">
               Showreel
             </span>
@@ -194,11 +430,9 @@ export default function HomeMain({ lang }) {
               الشوريل
             </span>
           </span>
-          <iframe src="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/preview" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen title="Spirit Media Production — Showreel" loading="eager" style={{ opacity: 1 }}>
-          </iframe>
         </div>
-        <div className="reel-meta">
-          <span className="lab">
+        <div className="mt-4 flex items-center justify-between gap-4 text-mute">
+          <span className={`${lab} text-paper`}>
             <span data-l="en">
               Spirit Media Production — Showreel
             </span>
@@ -206,7 +440,7 @@ export default function HomeMain({ lang }) {
               سبريت للإنتاج الفني — الشوريل
             </span>
           </span>
-          <a className="lab reel-open" href="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/view?usp=sharing" target="_blank" rel="noopener">
+          <a className={`${lab} text-mute transition-colors duration-300 hover:text-red-tx`} href="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/view?usp=sharing" target="_blank" rel="noopener">
             <span data-l="en">
               Open in new tab ↗
             </span>
@@ -219,14 +453,14 @@ export default function HomeMain({ lang }) {
     </div>
   </div>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden has-corner" id="dna">
-  <figure className="corner-img" aria-hidden="true">
-    <img src="/assets/img/home/dna.webp" alt="" loading="lazy" decoding="async" />
-    <span className="cut">
+<section className={`${sec} relative overflow-hidden border-t border-line`} id="dna">
+  <figure className={cornerImg} aria-hidden="true">
+    <Image fill sizes="(max-width: 900px) 100vw, 54vw" src="/assets/img/home/dna.webp" alt="" />
+    <span className={cornerCut}>
     </span>
   </figure>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+  <div className={`${wrap} relative z-[1]`}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         02 — Our Creative DNA
       </span>
@@ -234,34 +468,34 @@ export default function HomeMain({ lang }) {
         ٠٢ — جوهرنا الإبداعي
       </span>
     </div>
-    <div className="dna-head">
-      <div className="hblock rv d1 relative !ps-[clamp(18px,2vw,28px)]">
-        <h2 className="disp h2">
+    <div className={dnaHead}>
+      <div className={`${hblock} ${rv} ${d[1]}`} data-rv>
+        <h2 className={`${h2} [&_[data-l]>span]:block`}>
           <span data-l="en">
-            <span className="thin">
+            <span className={thin}>
               Our Creative
             </span>
-            <span className="red">
+            <span className={red}>
               DNA
             </span>
           </span>
           <span data-l="ar">
-            <span className="thin">
+            <span className={thin}>
               جوهرنا
             </span>
-            <span className="red">
+            <span className={red}>
               الإبداعي
             </span>
           </span>
         </h2>
-        <p className="lead intro !mt-[22px]" data-l="en">
+        <p className={`${lead} mt-[22px]`} data-l="en">
           We believe every story has value worth telling — which is why we turn ideas into visual work that touches emotions, preserves history, and inspires the future.
         </p>
-        <p className="lead intro !mt-[22px]" data-l="ar">
+        <p className={`${lead} mt-[22px]`} data-l="ar">
           نؤمن بأن لكل قصة قيمة تستحق أن تُروى، ولهذا نحوّل الأفكار إلى أعمال بصرية تلامس المشاعر، وتحفظ التاريخ، وتُلهم المستقبل.
         </p>
       </div>
-      <div className="emblem rv d2" aria-hidden="true">
+      <div className={`${emblem} ${rv} ${d[2]}`} data-rv aria-hidden="true">
         <svg viewBox="0 0 200 200">
           <g fill="none" stroke="#F4F1EA" strokeWidth="1.2" opacity=".9">
             <circle cx="100" cy="100" r="92" strokeDasharray="2 6" />
@@ -275,15 +509,15 @@ export default function HomeMain({ lang }) {
         </svg>
       </div>
     </div>
-    <div className="vm">
-      <div className="vm-item rv">
-        <svg className="ico">
+    <div className={vmGrid}>
+      <div className={`${vmItem} ${rv}`} data-rv>
+        <svg className={vmIco}>
           <use href="#i-eye" />
         </svg>
         <div>
-          <h3 className="disp">
+          <h3 className={vmH3}>
             <span data-l="en">
-              <span className="thin">
+              <span className={thin}>
                 Our 
               </span>
               <b>
@@ -296,22 +530,22 @@ export default function HomeMain({ lang }) {
               </b>
             </span>
           </h3>
-          <p className="body" data-l="en">
+          <p className={body} data-l="en">
             To become one of the Middle East's most respected independent production companies, recognized globally for producing cinematic content that celebrates culture, preserves heritage, and elevates Arab storytelling to international audiences.
           </p>
-          <p className="body" data-l="ar">
+          <p className={body} data-l="ar">
             أن نصبح واحدة من أكثر شركات الإنتاج المستقلة احترامًا في الشرق الأوسط، وأن نحظى باعتراف عالمي بإنتاج محتوى سينمائي يحتفي بالثقافة، ويحافظ على التراث، ويرتقي بسرد القصص العربية إلى الجماهير العالمية.
           </p>
         </div>
       </div>
-      <div className="vm-item rv d1">
-        <svg className="ico">
+      <div className={`${vmItem} ${rv} ${d[1]}`} data-rv>
+        <svg className={vmIco}>
           <use href="#i-target" />
         </svg>
         <div>
-          <h3 className="disp">
+          <h3 className={vmH3}>
             <span data-l="en">
-              <span className="thin">
+              <span className={thin}>
                 Our 
               </span>
               <b>
@@ -324,38 +558,38 @@ export default function HomeMain({ lang }) {
               </b>
             </span>
           </h3>
-          <p className="body" data-l="en">
+          <p className={body} data-l="en">
             To create exceptional visual experiences through innovative filmmaking, strategic creativity, and uncompromising production quality while building meaningful partnerships with broadcasters, platforms, institutions, and brands around the world.
           </p>
-          <p className="body" data-l="ar">
+          <p className={body} data-l="ar">
             تقديم تجارب بصرية استثنائية من خلال صناعة أفلام مبتكرة، وإبداع استراتيجي، وجودة إنتاجية لا تقبل التنازل، مع بناء شراكات مؤثرة مع شركات البث والمنصات والمؤسسات والعلامات التجارية حول العالم.
           </p>
         </div>
       </div>
     </div>
-    <div className="sub-h rv">
-      <h3 className="disp">
+    <div className={`${subH} ${rv}`} data-rv>
+      <h3 className={subHH3}>
         <span data-l="en">
-          <span className="thin">
+          <span className={thin}>
             Our 
           </span>
-          <span className="red">
+          <span className={red}>
             Values
           </span>
         </span>
         <span data-l="ar">
-          <span className="red">
+          <span className={red}>
             قيمنا
           </span>
         </span>
       </h3>
     </div>
-    <div className="values">
-      <div className="val rv">
-        <svg className="ico">
+    <div className={valuesGrid}>
+      <div className={`${valBase} ${rv}`} data-rv>
+        <svg className={valIco}>
           <use href="#i-mountain" />
         </svg>
-        <h4>
+        <h4 className={valH4}>
           <span data-l="en">
             Authenticity
           </span>
@@ -363,20 +597,20 @@ export default function HomeMain({ lang }) {
             الأصالة
           </span>
         </h4>
-        <div className="rule">
+        <div className={valRule}>
         </div>
-        <p data-l="en">
+        <p className={valP} data-l="en">
           We tell genuine stories with honesty, integrity, and cultural respect.
         </p>
-        <p data-l="ar">
+        <p className={valP} data-l="ar">
           نروي قصصًا حقيقية بصدق ونزاهة واحترام للثقافة.
         </p>
       </div>
-      <div className="val rv d1">
-        <svg className="ico">
+      <div className={`${valBase} ${rv} ${d[1]}`} data-rv>
+        <svg className={valIco}>
           <use href="#i-star" />
         </svg>
-        <h4>
+        <h4 className={valH4}>
           <span data-l="en">
             Excellence
           </span>
@@ -384,20 +618,20 @@ export default function HomeMain({ lang }) {
             التميز
           </span>
         </h4>
-        <div className="rule">
+        <div className={valRule}>
         </div>
-        <p data-l="en">
+        <p className={valP} data-l="en">
           Every frame reflects our commitment to the highest creative and technical standards.
         </p>
-        <p data-l="ar">
+        <p className={valP} data-l="ar">
           تعكس كل لقطة التزامنا بأعلى المعايير الإبداعية والتقنية.
         </p>
       </div>
-      <div className="val rv d2">
-        <svg className="ico">
+      <div className={`${valBase} ${rv} ${d[2]}`} data-rv>
+        <svg className={valIco}>
           <use href="#i-bulb" />
         </svg>
-        <h4>
+        <h4 className={valH4}>
           <span data-l="en">
             Innovation
           </span>
@@ -405,20 +639,20 @@ export default function HomeMain({ lang }) {
             الابتكار
           </span>
         </h4>
-        <div className="rule">
+        <div className={valRule}>
         </div>
-        <p data-l="en">
+        <p className={valP} data-l="en">
           We embrace new technologies and modern production methodologies without compromising artistic integrity.
         </p>
-        <p data-l="ar">
+        <p className={valP} data-l="ar">
           نتبنى أحدث التقنيات ومنهجيات الإنتاج الحديثة دون المساس بالنزاهة الفنية.
         </p>
       </div>
-      <div className="val rv d3">
-        <svg className="ico">
+      <div className={`${valBase} ${rv} ${d[3]}`} data-rv>
+        <svg className={valIco}>
           <use href="#i-people" />
         </svg>
-        <h4>
+        <h4 className={valH4}>
           <span data-l="en">
             Collaboration
           </span>
@@ -426,20 +660,20 @@ export default function HomeMain({ lang }) {
             التعاون
           </span>
         </h4>
-        <div className="rule">
+        <div className={valRule}>
         </div>
-        <p data-l="en">
+        <p className={valP} data-l="en">
           We believe remarkable productions are created through strong partnerships and multidisciplinary teamwork.
         </p>
-        <p data-l="ar">
+        <p className={valP} data-l="ar">
           نؤمن بأن الإنتاجات الاستثنائية تُصنع من خلال شراكات قوية وعمل جماعي يجمع مختلف التخصصات.
         </p>
       </div>
-      <div className="val rv d4">
-        <svg className="ico">
+      <div className={`${valBase} ${rv} ${d[4]}`} data-rv>
+        <svg className={valIco}>
           <use href="#i-leaf" />
         </svg>
-        <h4>
+        <h4 className={valH4}>
           <span data-l="en">
             Impact
           </span>
@@ -447,51 +681,51 @@ export default function HomeMain({ lang }) {
             التأثير
           </span>
         </h4>
-        <div className="rule">
+        <div className={valRule}>
         </div>
-        <p data-l="en">
+        <p className={valP} data-l="en">
           We create films that inform, inspire, educate, and leave a lasting legacy.
         </p>
-        <p data-l="ar">
+        <p className={valP} data-l="ar">
           نصنع أفلامًا تُثري المعرفة، وتُلهم، وتُثقف، وتترك إرثًا مستدامًا.
         </p>
       </div>
     </div>
-    <div className="commit rv">
-      <span className="slash slash--tr" aria-hidden="true">
+    <div className={`${commitBox} ${rv}`} data-rv>
+      <span className={`${slashBase} ${slashTr}`} aria-hidden="true">
       </span>
-      <span className="slash slash--bl" aria-hidden="true">
+      <span className={`${slashBase} ${slashBl}`} aria-hidden="true">
       </span>
-      <svg className="ico">
+      <svg className={commitIco}>
         <use href="#i-hand" />
       </svg>
-      <div>
-        <h3 className="disp">
+      <div className="max-[900px]:relative max-[900px]:z-[1]">
+        <h3 className={commitH3}>
           <span data-l="en">
-            <span className="thin">
+            <span className={thin}>
               Our 
             </span>
-            <span className="red">
+            <span className={red}>
               Commitment
             </span>
           </span>
           <span data-l="ar">
-            <span className="red">
+            <span className={red}>
               التزامنا
             </span>
           </span>
         </h3>
         <div data-l="en">
-          <p>
+          <p className={commitP}>
             At Spirit Media Production, we are committed to creating films that transcend entertainment.
           </p>
-          <p>
+          <p className={commitP2}>
             We produce stories that preserve heritage, amplify voices, celebrate creativity, and connect audiences through the universal language of cinema.
           </p>
-          <p>
+          <p className={commitP2}>
             Every project reflects our belief that exceptional filmmaking has the power to inspire dialogue, shape perspectives, and become part of cultural history.
           </p>
-          <p className="sign">
+          <p className={signP}>
             Spirit Media Production — 
             <span>
               Crafting Stories. Creating Impact. Preserving Legacy.
@@ -499,16 +733,16 @@ export default function HomeMain({ lang }) {
           </p>
         </div>
         <div data-l="ar">
-          <p>
+          <p className={commitP}>
             في سبريت للإنتاج الفني، نلتزم بصناعة أفلام تتجاوز حدود الترفيه.
           </p>
-          <p>
+          <p className={commitP2}>
             ننتج قصصًا تحافظ على التراث، وتمنح الأصوات مساحة للتعبير، وتحتفي بالإبداع، وتربط الجماهير من خلال اللغة العالمية للسينما.
           </p>
-          <p>
+          <p className={commitP2}>
             يعكس كل مشروع إيماننا بأن صناعة الأفلام الاستثنائية قادرة على إلهام الحوار، وتشكيل وجهات النظر، وأن تصبح جزءًا من التاريخ الثقافي.
           </p>
-          <p className="sign">
+          <p className={signP}>
             سبريت للإنتاج الفني — 
             <span>
               نصوغ القصص. نصنع التأثير. نحافظ على الإرث.
@@ -519,14 +753,14 @@ export default function HomeMain({ lang }) {
     </div>
   </div>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden has-corner" id="industries">
-  <figure className="corner-img" aria-hidden="true">
-    <img src="/assets/img/home/industries.webp" alt="" loading="lazy" decoding="async" />
-    <span className="cut">
+<section className={`${sec} relative overflow-hidden border-t border-line`} id="industries">
+  <figure className={cornerImg} aria-hidden="true">
+    <Image fill sizes="(max-width: 900px) 100vw, 54vw" src="/assets/img/home/industries.webp" alt="" />
+    <span className={cornerCut}>
     </span>
   </figure>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+  <div className={`${wrap} relative z-[1]`}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         03 — Industries
       </span>
@@ -534,13 +768,13 @@ export default function HomeMain({ lang }) {
         ٠٣ — القطاعات
       </span>
     </div>
-    <div className="hblock rv d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h2 className="disp h2">
+    <div className={`${hblock} ${rv} ${d[1]}`} data-rv>
+      <h2 className={`${h2} [&_[data-l]>span]:block`}>
         <span data-l="en">
           <span>
             Industries
           </span>
-          <span className="red">
+          <span className={red}>
             We Serve
           </span>
         </span>
@@ -548,24 +782,24 @@ export default function HomeMain({ lang }) {
           <span>
             القطاعات
           </span>
-          <span className="red">
+          <span className={red}>
             التي نخدمها
           </span>
         </span>
       </h2>
-      <p className="lead intro !mt-[22px]" data-l="en">
+      <p className={`${lead} mt-[22px]`} data-l="en">
         We partner with a diverse range of industries, bringing powerful stories to the world through the universal language of cinema.
       </p>
-      <p className="lead intro !mt-[22px]" data-l="ar">
+      <p className={`${lead} mt-[22px]`} data-l="ar">
         نتعاون مع مجموعة متنوعة من القطاعات، لنقدّم قصصًا مؤثرة إلى العالم من خلال اللغة العالمية للسينما.
       </p>
     </div>
-    <div className="ind-grid">
-      <div className="ind rv">
-        <svg className="ico">
+    <div className={indGrid}>
+      <div className={`${indBase} ${rv}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-tv" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Television Networks
           </span>
@@ -574,11 +808,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv d1">
-        <svg className="ico">
+      <div className={`${indBase} ${rv} ${d[1]}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-cloud" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Streaming Platforms
           </span>
@@ -587,11 +821,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv d2">
-        <svg className="ico">
+      <div className={`${indBase} ${rv} ${d[2]}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-gov" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Government Institutions
           </span>
@@ -600,11 +834,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv d3">
-        <svg className="ico">
+      <div className={`${indBase} ${rv} ${d[3]}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-culture" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Ministries of Culture 
             &amp;
@@ -615,11 +849,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv d4">
-        <svg className="ico">
+      <div className={`${indBase} ${rv} ${d[4]}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-museum" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Museums 
             &amp;
@@ -630,11 +864,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv">
-        <svg className="ico">
+      <div className={`${indBase} ${rv}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-ngo" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             International NGOs
           </span>
@@ -643,11 +877,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv d1">
-        <svg className="ico">
+      <div className={`${indBase} ${rv} ${d[1]}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-corp" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Corporate Brands
           </span>
@@ -656,11 +890,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv d2">
-        <svg className="ico">
+      <div className={`${indBase} ${rv} ${d[2]}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-mega" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Advertising Agencies
           </span>
@@ -669,11 +903,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv d3">
-        <svg className="ico">
+      <div className={`${indBase} ${rv} ${d[3]}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-cap" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Educational Institutions
           </span>
@@ -682,11 +916,11 @@ export default function HomeMain({ lang }) {
           </span>
         </p>
       </div>
-      <div className="ind rv d4">
-        <svg className="ico">
+      <div className={`${indBase} ${rv} ${d[4]}`} data-rv>
+        <svg className={indIco}>
           <use href="#i-music" />
         </svg>
-        <p>
+        <p className={indP}>
           <span data-l="en">
             Music 
             &amp;
@@ -698,23 +932,23 @@ export default function HomeMain({ lang }) {
         </p>
       </div>
     </div>
-    <figure className="band rv" aria-hidden="true">
-      <img src="/assets/img/home/studio-band.webp" alt="" loading="lazy" decoding="async" />
-      <span className="cut cut--l">
+    <figure className={`${bandBox} ${rv}`} data-rv aria-hidden="true">
+      <Image fill sizes="(max-width: 900px) 92vw, 90vw" src="/assets/img/home/studio-band.webp" alt="" />
+      <span className={bandCutL}>
       </span>
-      <span className="cut cut--r">
+      <span className={bandCutR}>
       </span>
     </figure>
   </div>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden has-corner" id="why">
-  <figure className="corner-img" aria-hidden="true">
-    <img src="/assets/img/home/why.webp" alt="" loading="lazy" decoding="async" />
-    <span className="cut">
+<section className={`${sec} relative overflow-hidden border-t border-line`} id="why">
+  <figure className={cornerImg} aria-hidden="true">
+    <Image fill sizes="(max-width: 900px) 100vw, 54vw" className="[object-position:center_75%]" src="/assets/img/home/why.webp" alt="" />
+    <span className={cornerCut}>
     </span>
   </figure>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+  <div className={`${wrap} relative z-[1]`}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         04 — Why Us
       </span>
@@ -722,161 +956,161 @@ export default function HomeMain({ lang }) {
         ٠٤ — لماذا نحن
       </span>
     </div>
-    <div className="hblock rv d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h2 className="disp h2">
+    <div className={`${hblock} ${rv} ${d[1]}`} data-rv>
+      <h2 className={`${h2} [&_[data-l]>span]:block`}>
         <span data-l="en">
-          <span className="thin">
+          <span className={thin}>
             Why
           </span>
-          <span className="red">
+          <span className={red}>
             Spirit Media Production
           </span>
         </span>
         <span data-l="ar">
-          <span className="thin">
+          <span className={thin}>
             لماذا
           </span>
-          <span className="red">
+          <span className={red}>
             سبريت للإنتاج الفني؟
           </span>
         </span>
       </h2>
     </div>
-    <div className="why-grid">
-      <div className="why rv">
-        <span className="n">
+    <div className={whyGrid}>
+      <div className={`${whyBase} ${rv}`} data-rv>
+        <span className={whyN}>
           01
         </span>
-        <svg className="ico">
+        <svg className={whyIco}>
           <use href="#i-calendar" />
         </svg>
-        <div className="rule">
+        <div className={whyRule}>
         </div>
-        <p data-l="en">
+        <p className={whyP} data-l="en">
           More than a decade of production excellence.
         </p>
-        <p data-l="ar">
+        <p className={whyP} data-l="ar">
           أكثر من عقد من الخبرة والتميز في مجال الإنتاج.
         </p>
       </div>
-      <div className="why rv d1">
-        <span className="n">
+      <div className={`${whyBase} ${rv} ${d[1]}`} data-rv>
+        <span className={whyN}>
           02
         </span>
-        <svg className="ico">
+        <svg className={whyIco}>
           <use href="#i-clap" />
         </svg>
-        <div className="rule">
+        <div className={whyRule}>
         </div>
-        <p data-l="en">
+        <p className={whyP} data-l="en">
           International-standard cinematic workflows.
         </p>
-        <p data-l="ar">
+        <p className={whyP} data-l="ar">
           اعتماد أساليب عمل سينمائية وفق أعلى المعايير الدولية.
         </p>
       </div>
-      <div className="why rv d2">
-        <span className="n">
+      <div className={`${whyBase} ${rv} ${d[2]}`} data-rv>
+        <span className={whyN}>
           03
         </span>
-        <svg className="ico">
+        <svg className={whyIco}>
           <use href="#i-docu" />
         </svg>
-        <div className="rule">
+        <div className={whyRule}>
         </div>
-        <p data-l="en">
+        <p className={whyP} data-l="en">
           Specialized expertise in documentary filmmaking and cultural storytelling.
         </p>
-        <p data-l="ar">
+        <p className={whyP} data-l="ar">
           خبرة متخصصة في صناعة الأفلام الوثائقية وسرد القصص الثقافية.
         </p>
       </div>
-      <div className="why rv d3">
-        <span className="n">
+      <div className={`${whyBase} ${rv} ${d[3]}`} data-rv>
+        <span className={whyN}>
           04
         </span>
-        <svg className="ico">
+        <svg className={whyIco}>
           <use href="#i-target" />
         </svg>
-        <div className="rule">
+        <div className={whyRule}>
         </div>
-        <p data-l="en">
+        <p className={whyP} data-l="en">
           End-to-end production capabilities from concept to global delivery.
         </p>
-        <p data-l="ar">
+        <p className={whyP} data-l="ar">
           قدرات إنتاجية متكاملة تمتد من تطوير الفكرة وحتى التسليم العالمي.
         </p>
       </div>
-      <div className="why rv">
-        <span className="n">
+      <div className={`${whyBase} ${rv}`} data-rv>
+        <span className={whyN}>
           05
         </span>
-        <svg className="ico">
+        <svg className={whyIco}>
           <use href="#i-people" />
         </svg>
-        <div className="rule">
+        <div className={whyRule}>
         </div>
-        <p data-l="en">
+        <p className={whyP} data-l="en">
           Experienced creative and technical professionals.
         </p>
-        <p data-l="ar">
+        <p className={whyP} data-l="ar">
           فريق من الكفاءات الإبداعية والتقنية ذات الخبرة.
         </p>
       </div>
-      <div className="why rv d1">
-        <span className="n">
+      <div className={`${whyBase} ${rv} ${d[1]}`} data-rv>
+        <span className={whyN}>
           06
         </span>
-        <svg className="ico">
+        <svg className={whyIco}>
           <use href="#i-post" />
         </svg>
-        <div className="rule">
+        <div className={whyRule}>
         </div>
-        <p data-l="en">
+        <p className={whyP} data-l="en">
           Premium post-production and cinematic finishing.
         </p>
-        <p data-l="ar">
+        <p className={whyP} data-l="ar">
           خدمات متقدمة في مرحلة ما بعد الإنتاج وإنهاء الأعمال بجودة سينمائية.
         </p>
       </div>
-      <div className="why rv d2">
-        <span className="n">
+      <div className={`${whyBase} ${rv} ${d[2]}`} data-rv>
+        <span className={whyN}>
           07
         </span>
-        <svg className="ico">
+        <svg className={whyIco}>
           <use href="#i-hand" />
         </svg>
-        <div className="rule">
+        <div className={whyRule}>
         </div>
-        <p data-l="en">
+        <p className={whyP} data-l="en">
           Reliable execution for international broadcasters and institutional partners.
         </p>
-        <p data-l="ar">
+        <p className={whyP} data-l="ar">
           تنفيذ احترافي وموثوق للمشروعات لصالح شركات البث الدولية والشركاء من المؤسسات.
         </p>
       </div>
-      <div className="why rv d3">
-        <span className="n">
+      <div className={`${whyBase} ${rv} ${d[3]}`} data-rv>
+        <span className={whyN}>
           08
         </span>
-        <svg className="ico">
+        <svg className={whyIco}>
           <use href="#i-badge" />
         </svg>
-        <div className="rule">
+        <div className={whyRule}>
         </div>
-        <p data-l="en">
+        <p className={whyP} data-l="en">
           A proven commitment to quality, authenticity, and visual excellence.
         </p>
-        <p data-l="ar">
+        <p className={whyP} data-l="ar">
           التزام راسخ بالجودة والأصالة والتميز البصري.
         </p>
       </div>
     </div>
   </div>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden" id="expertise">
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+<section className={`${sec} relative overflow-hidden border-t border-line`} id="expertise">
+  <div className={`${wrap} relative z-[1]`}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         05 — Expertise
       </span>
@@ -884,41 +1118,41 @@ export default function HomeMain({ lang }) {
         ٠٥ — خبراتنا
       </span>
     </div>
-    <div className="hblock rv d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h2 className="disp h2">
+    <div className={`${hblock} ${rv} ${d[1]}`} data-rv>
+      <h2 className={`${h2} [&_[data-l]>span]:block`}>
         <span data-l="en">
-          <span className="thin">
+          <span className={thin}>
             Our
           </span>
-          <span className="red">
+          <span className={red}>
             Expertise
           </span>
         </span>
         <span data-l="ar">
-          <span className="thin">
+          <span className={thin}>
             خبراتنا
           </span>
-          <span className="red">
+          <span className={red}>
             الأساسية
           </span>
         </span>
       </h2>
-      <p className="lead intro !mt-[22px]" data-l="en">
+      <p className={`${lead} mt-[22px]`} data-l="en">
         We provide fully integrated production services across every stage of the creative process.
       </p>
-      <p className="lead intro !mt-[22px]" data-l="ar">
+      <p className={`${lead} mt-[22px]`} data-l="ar">
         نقدم خدمات إنتاج متكاملة تغطي جميع مراحل العملية الإبداعية، بدءًا من تطوير الفكرة وحتى إنتاج وتسليم المحتوى بجودة احترافية.
       </p>
     </div>
-    <div className="exp-track" id="track">
-      <div className="stage rv">
-        <div className="num">
+    <div className={expTrackHome} data-rv id="track">
+      <div className={`${stageHome} ${rv}`} data-rv>
+        <div className={numHome}>
           01
         </div>
-        <svg className="ico">
+        <svg className={stageIcoHome}>
           <use href="#i-bulb" />
         </svg>
-        <h4>
+        <h4 className={stageH4Home}>
           <span data-l="en">
             Original Content Development
           </span>
@@ -926,61 +1160,61 @@ export default function HomeMain({ lang }) {
             تطوير المحتوى الأصلي
           </span>
         </h4>
-        <div className="rule">
+        <div className={stageRuleHome}>
         </div>
-        <ul data-l="en">
-          <li>
+        <ul className={stageListHome} data-l="en">
+          <li className={stageLiHome}>
             Research 
             &amp;
              Development
           </li>
-          <li>
+          <li className={stageLiHome}>
             Creative Concepts
           </li>
-          <li>
+          <li className={stageLiHome}>
             Documentary Development
           </li>
-          <li>
+          <li className={stageLiHome}>
             Scriptwriting
           </li>
-          <li>
+          <li className={stageLiHome}>
             Editorial Strategy
           </li>
-          <li>
+          <li className={stageLiHome}>
             Historical 
             &amp;
              Cultural Research
           </li>
         </ul>
-        <ul data-l="ar">
-          <li>
+        <ul className={stageListHome} data-l="ar">
+          <li className={stageLiHome}>
             البحث والتطوير
           </li>
-          <li>
+          <li className={stageLiHome}>
             تطوير الأفكار الإبداعية
           </li>
-          <li>
+          <li className={stageLiHome}>
             تطوير الأفلام الوثائقية
           </li>
-          <li>
+          <li className={stageLiHome}>
             كتابة السيناريو
           </li>
-          <li>
+          <li className={stageLiHome}>
             الاستراتيجية التحريرية
           </li>
-          <li>
+          <li className={stageLiHome}>
             البحث التاريخي والثقافي
           </li>
         </ul>
       </div>
-      <div className="stage rv d1">
-        <div className="num">
+      <div className={`${stageHome} ${rv} ${d[1]}`} data-rv>
+        <div className={numHome}>
           02
         </div>
-        <svg className="ico">
+        <svg className={stageIcoHome}>
           <use href="#i-clap" />
         </svg>
-        <h4>
+        <h4 className={stageH4Home}>
           <span data-l="en">
             Production
           </span>
@@ -988,79 +1222,79 @@ export default function HomeMain({ lang }) {
             الإنتاج
           </span>
         </h4>
-        <div className="rule">
+        <div className={stageRuleHome}>
         </div>
-        <ul data-l="en">
-          <li>
+        <ul className={stageListHome} data-l="en">
+          <li className={stageLiHome}>
             Documentary Films
           </li>
-          <li>
+          <li className={stageLiHome}>
             Television Programs
           </li>
-          <li>
+          <li className={stageLiHome}>
             Commercials
           </li>
-          <li>
+          <li className={stageLiHome}>
             Corporate Films
           </li>
-          <li>
+          <li className={stageLiHome}>
             Brand Storytelling
           </li>
-          <li>
+          <li className={stageLiHome}>
             Concert 
             &amp;
              Live Event Production
           </li>
-          <li>
+          <li className={stageLiHome}>
             Short Films
           </li>
-          <li>
+          <li className={stageLiHome}>
             Digital Originals
           </li>
-          <li>
+          <li className={stageLiHome}>
             Animation 
             &amp;
              Motion Graphics
           </li>
         </ul>
-        <ul data-l="ar">
-          <li>
+        <ul className={stageListHome} data-l="ar">
+          <li className={stageLiHome}>
             إنتاج الأفلام الوثائقية
           </li>
-          <li>
+          <li className={stageLiHome}>
             إنتاج البرامج التلفزيونية
           </li>
-          <li>
+          <li className={stageLiHome}>
             إنتاج الإعلانات التجارية
           </li>
-          <li>
+          <li className={stageLiHome}>
             إنتاج الأفلام السينمائية
           </li>
-          <li>
+          <li className={stageLiHome}>
             سرد قصص العلامات التجارية
           </li>
-          <li>
+          <li className={stageLiHome}>
             إنتاج الحفلات والفعاليات المباشرة
           </li>
-          <li>
+          <li className={stageLiHome}>
             إنتاج الأفلام القصيرة
           </li>
-          <li>
+          <li className={stageLiHome}>
             إنتاج المحتوى الرقمي الأصلي
           </li>
-          <li>
+          <li className={stageLiHome}>
             الرسوم المتحركة والموشن جرافيك
           </li>
         </ul>
       </div>
-      <div className="stage rv d2">
-        <div className="num">
+      <div className={`${stageHome} ${rv} ${d[2]}`} data-rv>
+        <div className={numHome}>
           03
         </div>
-        <svg className="ico">
+        <svg className={stageIcoHome}>
           <use href="#i-gear" />
         </svg>
-        <h4>
+        <h4 className={stageH4Home}>
           <span data-l="en">
             Production Services
           </span>
@@ -1068,53 +1302,53 @@ export default function HomeMain({ lang }) {
             خدمات الإنتاج
           </span>
         </h4>
-        <div className="rule">
+        <div className={stageRuleHome}>
         </div>
-        <ul data-l="en">
-          <li>
+        <ul className={stageListHome} data-l="en">
+          <li className={stageLiHome}>
             Executive Production
           </li>
-          <li>
+          <li className={stageLiHome}>
             Line Production
           </li>
-          <li>
+          <li className={stageLiHome}>
             Production Management
           </li>
-          <li>
+          <li className={stageLiHome}>
             Location Management
           </li>
-          <li>
+          <li className={stageLiHome}>
             Casting Coordination
           </li>
-          <li>
+          <li className={stageLiHome}>
             Equipment 
             &amp;
              Crew Management
           </li>
         </ul>
-        <ul data-l="ar">
-          <li>
+        <ul className={stageListHome} data-l="ar">
+          <li className={stageLiHome}>
             الإنتاج التنفيذي
           </li>
-          <li>
+          <li className={stageLiHome}>
             إدارة مواقع التصوير (التصاريح الأمنية والموافقات)
           </li>
-          <li>
+          <li className={stageLiHome}>
             تنسيق اختيار المواهب
           </li>
-          <li>
+          <li className={stageLiHome}>
             إدارة المعدات وفرق العمل
           </li>
         </ul>
       </div>
-      <div className="stage rv d3">
-        <div className="num">
+      <div className={`${stageHome} ${rv} ${d[3]}`} data-rv>
+        <div className={numHome}>
           04
         </div>
-        <svg className="ico">
+        <svg className={stageIcoHome}>
           <use href="#i-camera" />
         </svg>
-        <h4>
+        <h4 className={stageH4Home}>
           <span data-l="en">
             Cinematography
           </span>
@@ -1122,59 +1356,59 @@ export default function HomeMain({ lang }) {
             التصوير السينمائي
           </span>
         </h4>
-        <div className="rule">
+        <div className={stageRuleHome}>
         </div>
-        <ul data-l="en">
-          <li>
+        <ul className={stageListHome} data-l="en">
+          <li className={stageLiHome}>
             Multi-Camera Production
           </li>
-          <li>
+          <li className={stageLiHome}>
             Cinema Camera Systems
           </li>
-          <li>
+          <li className={stageLiHome}>
             Drone Cinematography
           </li>
-          <li>
+          <li className={stageLiHome}>
             Studio 
             &amp;
              Location Production
           </li>
-          <li>
+          <li className={stageLiHome}>
             Lighting Design
           </li>
-          <li>
+          <li className={stageLiHome}>
             Visual Direction
           </li>
         </ul>
-        <ul data-l="ar">
-          <li>
+        <ul className={stageListHome} data-l="ar">
+          <li className={stageLiHome}>
             الإنتاج متعدد الكاميرات
           </li>
-          <li>
+          <li className={stageLiHome}>
             أنظمة كاميرات السينما الاحترافية
           </li>
-          <li>
+          <li className={stageLiHome}>
             التصوير السينمائي بالطائرات بدون طيار
           </li>
-          <li>
+          <li className={stageLiHome}>
             التصوير داخل الاستوديو وفي مواقع التصوير
           </li>
-          <li>
+          <li className={stageLiHome}>
             تصميم الإضاءة
           </li>
-          <li>
+          <li className={stageLiHome}>
             الإخراج البصري
           </li>
         </ul>
       </div>
-      <div className="stage rv d4">
-        <div className="num">
+      <div className={`${stageHome} ${rv} ${d[4]}`} data-rv>
+        <div className={numHome}>
           05
         </div>
-        <svg className="ico">
+        <svg className={stageIcoHome}>
           <use href="#i-cut" />
         </svg>
-        <h4>
+        <h4 className={stageH4Home}>
           <span data-l="en">
             Post Production
           </span>
@@ -1182,65 +1416,65 @@ export default function HomeMain({ lang }) {
             ما بعد الإنتاج
           </span>
         </h4>
-        <div className="rule">
+        <div className={stageRuleHome}>
         </div>
-        <ul data-l="en">
-          <li>
+        <ul className={stageListHome} data-l="en">
+          <li className={stageLiHome}>
             Editing
           </li>
-          <li>
+          <li className={stageLiHome}>
             Cinematic Color Grading
           </li>
-          <li>
+          <li className={stageLiHome}>
             Sound Design
           </li>
-          <li>
+          <li className={stageLiHome}>
             Audio Mixing
           </li>
-          <li>
+          <li className={stageLiHome}>
             Motion Graphics
           </li>
-          <li>
+          <li className={stageLiHome}>
             Visual Effects
           </li>
-          <li>
+          <li className={stageLiHome}>
             Mastering 
             &amp;
              Delivery
           </li>
         </ul>
-        <ul data-l="ar">
-          <li>
+        <ul className={stageListHome} data-l="ar">
+          <li className={stageLiHome}>
             المونتاج
           </li>
-          <li>
+          <li className={stageLiHome}>
             التلوين
           </li>
-          <li>
+          <li className={stageLiHome}>
             التصميم الصوتي
           </li>
-          <li>
+          <li className={stageLiHome}>
             المكساج الصوتي
           </li>
-          <li>
+          <li className={stageLiHome}>
             الموشن جرافيك
           </li>
-          <li>
+          <li className={stageLiHome}>
             المؤثرات البصرية
           </li>
-          <li>
+          <li className={stageLiHome}>
             الماسترينج والتسليم النهائي
           </li>
         </ul>
       </div>
-      <div className="stage rv d4">
-        <div className="num">
+      <div className={`${stageHome} ${rv} ${d[4]}`} data-rv>
+        <div className={numHome}>
           06
         </div>
-        <svg className="ico">
+        <svg className={stageIcoHome}>
           <use href="#i-globe" />
         </svg>
-        <h4>
+        <h4 className={stageH4Home}>
           <span data-l="en">
             Distribution
           </span>
@@ -1248,30 +1482,30 @@ export default function HomeMain({ lang }) {
             التوزيع
           </span>
         </h4>
-        <div className="rule">
+        <div className={stageRuleHome}>
         </div>
-        <ul data-l="en">
-          <li>
+        <ul className={stageListHome} data-l="en">
+          <li className={stageLiHome}>
             Broadcast Delivery
           </li>
-          <li>
+          <li className={stageLiHome}>
             Digital Distribution
           </li>
-          <li>
+          <li className={stageLiHome}>
             Festival Submission
           </li>
-          <li>
+          <li className={stageLiHome}>
             Archive Management
           </li>
-          <li>
+          <li className={stageLiHome}>
             International Content Delivery
           </li>
         </ul>
-        <ul data-l="ar">
-          <li>
+        <ul className={stageListHome} data-l="ar">
+          <li className={stageLiHome}>
             تسليم المحتوى للقنوات والمنصات
           </li>
-          <li>
+          <li className={stageLiHome}>
             التوزيع الرقمي
           </li>
         </ul>
@@ -1279,31 +1513,31 @@ export default function HomeMain({ lang }) {
     </div>
   </div>
 </section>
-<section className="cta" id="contact">
-  <img className="cta-photo" src="/assets/img/home/crew-red.webp" alt="" loading="lazy" decoding="async" />
-  <div className="cta-shade" aria-hidden="true">
+<section className={ctaSection} id="contact">
+  <Image fill sizes="100vw" className={ctaPhoto} src="/assets/img/home/crew-red.webp" alt="" />
+  <div className={ctaShade} aria-hidden="true">
   </div>
-  <div className="smoke smoke--photo" aria-hidden="true">
+  <div className={smokePhoto} aria-hidden="true">
   </div>
-  <div className="lens" aria-hidden="true">
-    <i>
+  <div className={lensBox} aria-hidden="true">
+    <i className={`${lensRingHome} inset-0 border-2 [border-color:rgba(226,69,79,.55)] ${lensShadowHome}`}>
     </i>
-    <i>
+    <i className={`${lensRingHome} inset-[8%] border [border-color:rgba(226,69,79,.35)] ${lensShadowHome}`}>
     </i>
-    <i>
+    <i className={`${lensRingHome} inset-[17%] border-[3px] [border-color:rgba(196,16,29,.7)] ${lensShadowHome}`}>
     </i>
-    <i>
+    <i className={`${lensRingHome} inset-[27%] border-2 [border-color:rgba(226,69,79,.25)] ${lensShadowHome}`}>
     </i>
-    <i>
+    <i className={`${lensRingHome} inset-[36%] border-2 [border-color:rgba(255,120,120,.4)] [background:radial-gradient(circle,rgba(196,16,29,.9),rgba(155,10,17,.45)_45%,rgba(0,0,0,.9)_70%)] ${lensShadowHome}`}>
     </i>
-    <i>
+    <i className={`${lensRingHome} inset-[45%] border-0 [background:radial-gradient(circle_at_40%_40%,rgba(255,180,170,.6),transparent_55%)] [box-shadow:none]`}>
     </i>
   </div>
-  <div className="grain" aria-hidden="true">
+  <div className={grainHome} aria-hidden="true">
   </div>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="cta-in">
-      <p className="lab kicker rv">
+  <div className={wrap}>
+    <div className={ctaIn}>
+      <p className={`${lab} mb-[22px] text-red-tx ${rv}`} data-rv>
         <span data-l="en">
           Your Story Deserves to Be Told
         </span>
@@ -1311,7 +1545,7 @@ export default function HomeMain({ lang }) {
           قصتك تستحق أن تُروى
         </span>
       </p>
-      <h2 className="rv d1">
+      <h2 className={`${ctaH2Home} ${rv} ${d[1]}`} data-rv>
         <span data-l="en">
           And it deserves to be told the way it truly deserves
           <em>
@@ -1325,22 +1559,22 @@ export default function HomeMain({ lang }) {
           </em>
         </span>
       </h2>
-      <div className="rule rv d2">
+      <div className={`${ctaRuleHome} ${rv} ${d[2]}`} data-rv>
       </div>
-      <p className="body rv d2" data-l="en">
+      <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] ${rv} ${d[2]}`} data-rv data-l="en">
         We tell stories through a lens that makes a difference, turning ideas into inspiring cinematic and documentary work that leaves a lasting impression on its audience.
       </p>
-      <p className="body rv d2" data-l="ar">
+      <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] ${rv} ${d[2]}`} data-rv data-l="ar">
         نحن نروي القصص من خلال عدسة تصنع الفارق؛ لنحوّل الأفكار إلى أعمال سينمائية ووثائقية ملهمة تترك أثرًا خالدًا في وجدان الجمهور.
       </p>
-      <a className="btn rv d3" href={`/${lang}/contact`}>
+      <a className={`${btn} ${rv} ${d[3]}`} data-rv href={`/${lang}/contact`}>
         <span data-l="en">
           Contact Us
         </span>
         <span data-l="ar">
           تواصل معنا
         </span>
-        <svg viewBox="0 0 24 24">
+        <svg className={btnIcon} viewBox="0 0 24 24">
           <path d="M4 12h15M13 6l6 6-6 6" />
         </svg>
       </a>

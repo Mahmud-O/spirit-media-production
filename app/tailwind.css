@@ -1,3 +1,417 @@
-@layer theme, base, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
+@import "tailwindcss";
+
+/* ===========================================================================
+   Spirit Media Production — design tokens (Tailwind CSS v4)
+   Values are taken 1:1 from the original stylesheets so the UI is unchanged.
+   Arabic overrides live on html[lang="ar"]; every utility reads the same tokens.
+   =========================================================================== */
+@theme {
+  /* palette */
+  --color-ink: #0b0b0c;
+  --color-ink-2: #111114;
+  --color-ink-3: #17171b;
+  --color-paper: #f4f1ea;
+  --color-mute: rgba(244, 241, 234, 0.66);
+  --color-dim: rgba(244, 241, 234, 0.42);
+  --color-line: rgba(244, 241, 234, 0.12);
+  --color-t-70: rgba(244, 241, 234, 0.7);
+  --color-t-46: rgba(244, 241, 234, 0.46);
+  --color-t-28: rgba(244, 241, 234, 0.28);
+  --color-hair: rgba(244, 241, 234, 0.14);
+  --color-hair-soft: rgba(244, 241, 234, 0.08);
+  --color-steel: #8e9096;
+  --color-red: #c4101d;
+  --color-red-tx: #e2454f;
+  --color-red-deep: #9b0a11;
+  --color-gold: #e3a24a;
+
+  /* type */
+  --font-display: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ar: "Cairo", "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+  --font-ar-body: "IBM Plex Sans Arabic", "Cairo", "Tajawal", system-ui, sans-serif;
+
+  /* home scale */
+  --text-h1: clamp(1.9rem, 5.6vw, 5rem);
+  --text-h1--line-height: 0.96;
+  --text-h2: clamp(2.6rem, 6.4vw, 6.4rem);
+  --text-h2--line-height: 0.96;
+  --text-h2-bts: clamp(3rem, 9vw, 9.2rem);
+  --text-h2-bts--line-height: 0.96;
+  --text-h2-cta: clamp(2.4rem, 6.2vw, 5.6rem);
+  --text-h2-cta--line-height: 1.02;
+  --text-tagline: clamp(1rem, 1.8vw, 1.35rem);
+  --text-tagline--line-height: 1.4;
+  --text-lead: clamp(1.08rem, 1.4vw, 1.28rem);
+  --text-lead--line-height: 1.7;
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-lab: 0.72rem;
+  --text-lab--line-height: 1.4;
+  --text-btn: 0.78rem;
+  --text-btn--line-height: 1.4;
+
+  /* work / detail scale (style.css + bridge.css) */
+  --text-d1: clamp(2.3rem, 7.4vw, 6.6rem);
+  --text-d1--line-height: 0.98;
+  --text-d2: clamp(1.9rem, 4.6vw, 3.9rem);
+  --text-d2--line-height: 1.02;
+  --text-d3: clamp(1.4rem, 2.5vw, 2.15rem);
+  --text-d3--line-height: 1.12;
+  --text-d4: clamp(1.18rem, 1.8vw, 1.6rem);
+  --text-d4--line-height: 1.25;
+
+  /* motion */
+  --ease-e: cubic-bezier(0.19, 1, 0.22, 1);
+  --ease-e2: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-home: cubic-bezier(0.2, 0.7, 0.1, 1);
+
+  --animate-kb: kb 36s ease-in-out infinite alternate;
+  --animate-haze: haze 16s ease-in-out infinite alternate;
+  --animate-haze-slow: haze 18s ease-in-out infinite alternate;
+  --animate-drift1: drift1 18s ease-in-out infinite alternate;
+  --animate-drift2: drift2 22s ease-in-out infinite alternate;
+  --animate-drift3: drift3 20s ease-in-out infinite alternate;
+  --animate-breathe: breathe 9s ease-in-out infinite;
+  --animate-sweep: sweep 7.5s 2s ease-in-out infinite;
+  --animate-grain: grain 1.2s steps(6) infinite;
+  --animate-up: up 1.2s var(--ease-home) forwards;
+  --animate-cue: cue-prompt 2.2s var(--ease-home) infinite;
+  --animate-fall: fall 2.2s var(--ease-home) infinite;
+  --animate-halo: halo 2.6s ease-out infinite;
+  --animate-focus: focus 10s ease-in-out infinite alternate;
+  --animate-focus-r: focusR 10s ease-in-out infinite alternate;
+  --animate-flicker: flicker 4s ease-in-out infinite;
+  --animate-ring: ring 3.4s var(--ease-e2) infinite;
+  --animate-reelspin: reelspin 0.9s linear infinite;
+  --animate-drop: drop 2.6s var(--ease-e2) infinite;
+  --animate-hero-enter: project-hero-enter 1.2s var(--ease-e) both;
+}
+
+/* ------------------------------------------------------------------ base -- */
+@layer base {
+  :root {
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    --grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 76px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-ui);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 400;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "kern" 1;
+  }
+
+  :root {
+    --pad: clamp(16px, 4vw, 56px);
+    --max: 1320px;
+    --sec: clamp(88px, 12vw, 168px);
+    --nav: 84px;
+    --gap: 24px;
+  }
+
+  img,
+  svg,
+  video,
+  iframe {
+    display: block;
+    max-width: 100%;
+  }
+  img {
+    height: auto;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-weight: 400;
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  ::selection {
+    background: var(--color-red);
+    color: #fff;
+  }
+  :focus-visible {
+    outline: 1px solid var(--color-gold);
+    outline-offset: 4px;
+  }
+
+  /* the two-language markup is switched by the document language */
+  html[lang="en"] [data-l="ar"],
+  html[lang="ar"] [data-l="en"] {
+    display: none !important;
+  }
+
+  /* Arabic type system */
+  html[lang="ar"] {
+    --font-display: var(--font-ar);
+    --font-ui: var(--font-ar-body);
+
+    --text-h1: clamp(2.6rem, 7.4vw, 6.4rem);
+    --text-h1--line-height: 1.2;
+    --text-h2: clamp(2.4rem, 5.4vw, 5.2rem);
+    --text-h2--line-height: 1.3;
+    --text-h2-bts: clamp(3rem, 8vw, 7.6rem);
+    --text-h2-bts--line-height: 1.3;
+    --text-h2-cta: clamp(2.2rem, 5vw, 4.4rem);
+    --text-h2-cta--line-height: 1.35;
+    --text-tagline: clamp(1.15rem, 2vw, 1.55rem);
+    --text-tagline--line-height: 1.7;
+    --text-lead: clamp(1.14rem, 1.5vw, 1.34rem);
+    --text-lead--line-height: 2;
+    --text-body--line-height: 1.9;
+    --text-lab: 0.88rem;
+    --text-btn: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    html {
+      --text-h2: min(2.6rem, 10.8vw);
+      --text-h2-bts: min(3rem, 12vw);
+    }
+    html[lang="ar"] {
+      --text-h2: min(2.4rem, 10vw);
+      --text-h2-bts: min(3rem, 11vw);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Work / film pages: the legacy editorial palette is one shade cooler. */
+@layer base {
+  .theme-work {
+    --color-ink-2: #100f11;
+    --color-ink-3: #17161a;
+    --color-mute: rgba(244, 241, 234, 0.7);
+    --color-dim: rgba(244, 241, 234, 0.46);
+    --pad: clamp(20px, 5vw, 80px);
+    --max: 1560px;
+    --sec: clamp(84px, 13vh, 190px);
+    --nav: 76px;
+    --gap: clamp(28px, 5vw, 90px);
+
+    --text-body: clamp(1rem, 1.05vw, 1.09rem);
+    --text-body--line-height: 1.78;
+    --text-d1: clamp(2.3rem, 7.4vw, 6.6rem);
+    --text-d1--line-height: 0.98;
+    --text-d2: clamp(1.9rem, 4.6vw, 3.9rem);
+    --text-d2--line-height: 1.02;
+    --text-d3: clamp(1.4rem, 2.5vw, 2.15rem);
+    --text-d3--line-height: 1.12;
+    --text-d4: clamp(1.18rem, 1.8vw, 1.6rem);
+    --text-d4--line-height: 1.25;
+  }
+
+  html[lang="ar"] .theme-work {
+    --text-d1: clamp(2.2rem, 7vw, 6.2rem);
+    --text-d1--line-height: 1.22;
+    --text-d2: clamp(1.8rem, 4.4vw, 3.7rem);
+    --text-d2--line-height: 1.3;
+    --text-d3: clamp(1.42rem, 2.7vw, 2.3rem);
+    --text-d3--line-height: 1.42;
+    --text-d4: clamp(1.1rem, 1.7vw, 1.42rem);
+    --text-d4--line-height: 1.5;
+    --text-body--line-height: 2;
+    font-family: var(--font-ar);
+  }
+}
+
+/* ------------------------------------------------------------- keyframes -- */
+@keyframes kb {
+  from {
+    transform: scale(1.005);
+  }
+  to {
+    transform: scale(1.08);
+  }
+}
+@keyframes haze {
+  to {
+    transform: translate3d(-3%, 2%, 0) scale(1.06);
+  }
+}
+@keyframes drift1 {
+  to {
+    transform: translate(-40px, 22px) rotate(-1.5deg);
+  }
+}
+@keyframes drift2 {
+  to {
+    transform: translate(36px, -18px) rotate(1.2deg);
+  }
+}
+@keyframes drift3 {
+  to {
+    transform: translate(-24px, -30px) rotate(2deg);
+  }
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes shimmer {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes breathe {
+  50% {
+    transform: scale(1.04);
+    opacity: 0.75;
+  }
+}
+@keyframes sweep {
+  0% {
+    inset-inline-start: -30%;
+  }
+  55%,
+  100% {
+    inset-inline-start: 130%;
+  }
+}
+@keyframes grain {
+  20% {
+    transform: translate(-4%, 3%);
+  }
+  40% {
+    transform: translate(3%, -2%);
+  }
+  60% {
+    transform: translate(-2%, -4%);
+  }
+  80% {
+    transform: translate(4%, 2%);
+  }
+}
+@keyframes up {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes cue-prompt {
+  0%,
+  100% {
+    transform: translateY(-2px);
+  }
+  50% {
+    transform: translateY(3px);
+  }
+}
+@keyframes fall {
+  to {
+    top: 100%;
+  }
+}
+@keyframes halo {
+  0% {
+    opacity: 1;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+@keyframes focus {
+  to {
+    transform: translate(-56%, -50%) rotate(14deg);
+  }
+}
+@keyframes focusR {
+  to {
+    transform: translate(56%, -50%) rotate(-14deg);
+  }
+}
+@keyframes flicker {
+  50% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+}
+@keyframes ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  75%,
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+@keyframes reelspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes drop {
+  0% {
+    top: -18px;
+  }
+  60%,
+  100% {
+    top: 56px;
+  }
+}
+@keyframes project-hero-enter {
+  from {
+    transform: scale(1.035);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

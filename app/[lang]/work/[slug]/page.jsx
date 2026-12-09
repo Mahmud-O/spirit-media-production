@@ -1,11 +1,9 @@
-import Script from 'next/script';
 import { notFound } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import SiteBehavior from '@/components/SiteBehavior';
 import ProjectDetails from '@/components/pages/ProjectDetails';
 import { SPIRIT_WORKS } from '@/content/work-data';
-import '@/app/styles/style.css';
-import '@/app/styles/bridge.css';
 
 // Every project is a real static route (/en/work/<slug>) instead of a query
 // string on the list page. That keeps /work static and gives each film its own
@@ -37,12 +35,12 @@ export default async function WorkProjectPage({ params }) {
   if (!project) notFound();
 
   return (
-    <>
-      <a className="skip" href="#main"><span data-l="en">Skip to content</span><span data-l="ar">تخطَّ إلى المحتوى</span></a>
+    <div className="theme-work">
+      <a className="absolute -top-[70px] start-[var(--pad)] z-[300] bg-paper px-[1.4em] py-[.8em] text-ink transition-[top] duration-300 focus:top-0" href="#main"><span data-l="en">Skip to content</span><span data-l="ar">تخطَّ إلى المحتوى</span></a>
       <Header lang={lang} current="work" solid />
       <ProjectDetails lang={lang} project={project} />
       <Footer lang={lang} layout="work" />
-      <Script src="/assets/js/spirit-work.js" strategy="afterInteractive" />
-    </>
+      <SiteBehavior scope="work" />
+    </div>
   );
 }

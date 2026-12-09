@@ -823,19 +823,8 @@ export const SPIRIT_DIVISIONS = [
     image: 'assets/img/div/01-full.webp'
   },
   {
-    id: 'post',
-    n:  '02',
-    title: { en: 'Post Production & Creative Solutions', ar: 'ما بعد الإنتاج والحلول الإبداعية' },
-    lead:  { en: 'From Raw Footage to Powerful Stories.', ar: 'من المادة الخام إلى قصص مؤثرة.' },
-    desc: {
-      en: 'The creative process doesn’t end when filming wraps. We manage every stage of post-production and creative development — editing, colour, motion graphics, visual effects, sound design and final mastering — turning raw footage into polished content ready for delivery across platforms.',
-      ar: 'لا تتوقف عملية صناعة المحتوى بانتهاء التصوير. ندير جميع مراحل ما بعد الإنتاج والحلول الإبداعية — المونتاج، وتصحيح الألوان، والرسوم المتحركة، والمؤثرات البصرية، وتصميم ومزج الصوت، والمعالجة النهائية — لتحويل المادة المصورة إلى محتوى متكامل جاهز للعرض على مختلف المنصات.'
-    },
-    image: 'assets/img/div/02-post.webp'
-  },
-  {
     id: 'support',
-    n:  '03',
+    n:  '02',
     title: { en: 'Production Support & Logistics', ar: 'المشاركة في التنفيذ والخدمات اللوجستية' },
     lead:  { en: 'Seamless Support. Efficient Execution.', ar: 'دعم سلس وتنفيذ فعّال.' },
     desc: {
@@ -843,5 +832,16 @@ export const SPIRIT_DIVISIONS = [
       ar: 'نوفر دعمًا إنتاجيًا ولوجستيًا متكاملًا وفقًا لاحتياجات كل مشروع، بدءًا من توفير الطواقم والمعدات والمواقع، وصولًا إلى التصاريح والنقل والتنسيق والخدمات الميدانية، لضمان تنفيذ سلس واحترافي وفق الجدول الزمني المحدد.'
     },
     image: 'assets/img/div/03-support.webp'
+  },
+  {
+    id: 'post',
+    n:  '03',
+    title: { en: 'Post Production & Creative Solutions', ar: 'ما بعد الإنتاج والحلول الإبداعية' },
+    lead:  { en: 'From Raw Footage to Powerful Stories.', ar: 'من المادة الخام إلى قصص مؤثرة.' },
+    desc: {
+      en: 'The creative process doesn’t end when filming wraps. We manage every stage of post-production and creative development — editing, colour, motion graphics, visual effects, sound design and final mastering — turning raw footage into polished content ready for delivery across platforms.',
+      ar: 'لا تتوقف عملية صناعة المحتوى بانتهاء التصوير. ندير جميع مراحل ما بعد الإنتاج والحلول الإبداعية — المونتاج، وتصحيح الألوان، والرسوم المتحركة، والمؤثرات البصرية، وتصميم ومزج الصوت، والمعالجة النهائية — لتحويل المادة المصورة إلى محتوى متكامل جاهز للعرض على مختلف المنصات.'
+    },
+    image: 'assets/img/div/02-post.webp'
   }
 ];

@@ -1,13 +1,31 @@
+import Image from 'next/image';
+import { wrap, sec, lab, h2, thin, red, body, rv, d, tag, hblock, btn, btnIcon } from '../ui';
+
+/* About-page additions, mirrored 1:1 from app/styles/home.css */
+const btsLead =
+  'text-paper text-[clamp(1.22rem,1.75vw,1.52rem)] leading-[1.65] max-w-[60ch] ' +
+  '[&_a]:border-b [&_a]:border-current [&_a]:text-red-tx ' +
+  'rtl:text-[clamp(1.28rem,1.85vw,1.6rem)] rtl:leading-[1.95]';
+const btsBody =
+  'mt-4 text-mute text-[clamp(1.08rem,1.3vw,1.22rem)] leading-[1.8] max-w-[64ch] ' +
+  'rtl:text-[clamp(1.14rem,1.4vw,1.3rem)] rtl:leading-[2]';
+const partner =
+  'relative border-b border-line px-5 py-[clamp(28px,3vw,44px)] font-display text-[clamp(.95rem,1.3vw,1.15rem)] font-semibold uppercase tracking-[.04em] [font-stretch:118%] transition-colors duration-[400ms] ' +
+  'rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[clamp(1.05rem,1.5vw,1.3rem)] rtl:[font-stretch:normal] ' +
+  'before:absolute before:start-5 before:top-0 before:h-0.5 before:w-6 before:bg-red before:transition-[width] before:duration-500 before:ease-home before:content-[""] hover:before:w-14 ' +
+  'after:absolute after:end-0 after:top-1/4 after:bottom-1/4 after:w-px after:bg-line after:content-[""] [&:nth-child(4n)]:after:hidden max-[1100px]:after:hidden ' +
+  'max-[700px]:px-3 max-[700px]:text-[clamp(.78rem,3.6vw,.95rem)] max-[700px]:[hyphens:auto] max-[700px]:[overflow-wrap:anywhere]';
+
 export default function AboutMain({ lang }) {
   return (
     <>
       <main id="top">
-<section className="sec relative !py-[var(--sec)] overflow-hidden page-head">
-  <img className="ph-photo" src="/assets/img/home/hero-poster.webp" alt="" decoding="async" />
-  <div className="ph-shade" aria-hidden="true">
+<section className={`${sec} flex min-h-[min(78vh,720px)] items-end isolate`}>
+  <Image fill priority sizes="100vw" className="-z-[2] object-cover object-[right_center] rtl:[transform:scaleX(-1)]" src="/assets/img/home/hero-poster.webp" alt="" />
+  <div className="absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2)),linear-gradient(0deg,var(--color-ink),transparent_40%)] rtl:[transform:scaleX(-1)]" aria-hidden="true">
   </div>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv in flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+  <div className={wrap}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv data-in>
       <span data-l="en">
         About Us
       </span>
@@ -15,13 +33,13 @@ export default function AboutMain({ lang }) {
         من نحن
       </span>
     </div>
-    <div className="hblock rv in d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h1 className="disp h2">
+    <div className={`${hblock} ${rv} ${d[1]}`} data-rv data-in>
+      <h1 className={`${h2} [&_[data-l]>span]:block`}>
         <span data-l="en">
           <span>
             Beyond
           </span>
-          <span className="thin">
+          <span className={thin}>
             the Story
           </span>
         </span>
@@ -29,12 +47,12 @@ export default function AboutMain({ lang }) {
           <span>
             ما وراء
           </span>
-          <span className="thin">
+          <span className={thin}>
             القصة
           </span>
         </span>
       </h1>
-      <p className="bts-sub">
+      <p className="mt-[18px] font-display text-[clamp(1rem,1.7vw,1.4rem)] font-medium uppercase tracking-[.14em] [font-stretch:118%] text-red-tx rtl:text-[clamp(1.15rem,2vw,1.6rem)] rtl:tracking-normal rtl:[font-stretch:normal]">
         <span data-l="en">
           Crafting Stories. Preserving Legacy.
         </span>
@@ -45,9 +63,9 @@ export default function AboutMain({ lang }) {
     </div>
   </div>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden" id="who">
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv in flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+<section className={`${sec} border-t border-line`} id="who">
+  <div className={wrap}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         01 — Who We Are
       </span>
@@ -55,60 +73,60 @@ export default function AboutMain({ lang }) {
         ٠١ — من نحن
       </span>
     </div>
-    <div className="bts-grid">
-      <div className="bts-text">
+    <div className="mt-[clamp(48px,6vw,80px)] grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-[clamp(32px,5vw,80px)] max-[900px]:grid-cols-1">
+      <div>
         <div data-l="en">
-          <p className="lead rv">
+          <p className={`${btsLead} ${rv}`} data-rv>
             Founded in 2014 by producer and director 
             <a href={`/${lang}/about-ceo`}>
               Omar Ahmed Khodier
             </a>
             , Spirit Media Production is an independent premium media production company dedicated to developing and producing world-class visual content that resonates across cultures and generations.
           </p>
-          <p className="body rv d1">
+          <p className={`${btsBody} ${rv} ${d[1]}`} data-rv>
             Driven by a passion for authentic storytelling and cinematic excellence, the company has established itself as a trusted creative partner for broadcasters, cultural institutions, government entities, and international organizations seeking compelling, high-impact productions.
           </p>
-          <p className="body rv d2">
+          <p className={`${btsBody} ${rv} ${d[2]}`} data-rv>
             For more than a decade, Spirit Media Production has transformed complex ideas, historical narratives, and human experiences into visually captivating productions that combine artistic vision with the highest international production standards. Every project is approached with meticulous research, cinematic craftsmanship, and an unwavering commitment to authenticity.
           </p>
-          <p className="body rv d3">
+          <p className={`${btsBody} ${rv} ${d[3]}`} data-rv>
             From award-caliber documentaries and television productions to commercial campaigns, live events, branded content, and digital media, our work is distinguished by exceptional storytelling, technical precision, and powerful visual identity.
           </p>
         </div>
         <div data-l="ar">
-          <p className="lead rv">
+          <p className={`${btsLead} ${rv}`} data-rv>
             تأسست Spirit Media Production عام 2014 على يد المنتج والمخرج 
             <a href={`/${lang}/about-ceo`}>
               عمر أحمد خضير
             </a>
             ، وهي شركة مستقلة متخصصة في الإنتاج الإعلامي الراقي، تُعنى بتطوير وإنتاج محتوى بصري بمستوى عالمي، يتجاوز الحدود الثقافية والجغرافية، ويترك أثرًا لدى مختلف الثقافات والأجيال.
           </p>
-          <p className="body rv d1">
+          <p className={`${btsBody} ${rv} ${d[1]}`} data-rv>
             وانطلاقًا من شغفها بسرد القصص الأصيلة والتميز السينمائي، رسخت الشركة مكانتها كشريك إبداعي موثوق به لشبكات البث، والمؤسسات الثقافية، والجهات الحكومية، والمنظمات الدولية، التي تبحث عن إنتاجات مؤثرة، آسرة، وذات قيمة استثنائية.
           </p>
-          <p className="body rv d2">
+          <p className={`${btsBody} ${rv} ${d[2]}`} data-rv>
             وعلى مدار أكثر من عقد، نجحت Spirit Media Production في تحويل الأفكار المعقدة، والسرديات التاريخية، والتجارب الإنسانية إلى أعمال بصرية آسرة، تجمع بين الرؤية الفنية وأعلى معايير الإنتاج العالمية. ونتعامل مع كل مشروع من خلال بحث دقيق، وحرفية سينمائية رفيعة، والتزام راسخ بالأصالة والمصداقية.
           </p>
-          <p className="body rv d3">
+          <p className={`${btsBody} ${rv} ${d[3]}`} data-rv>
             ومن الأفلام الوثائقية والإنتاجات التلفزيونية ذات المستوى الرفيع، إلى الحملات الإعلانية، والفعاليات الحية، والمحتوى المخصص للعلامات التجارية، والإعلام الرقمي؛ تتميز أعمالنا بسرد استثنائي للقصص، ودقة تقنية عالية، وهوية بصرية قوية ومؤثرة.
           </p>
         </div>
       </div>
-      <div className="reel rv d2">
-        <div className="reel-frame is-drive playing" role="button" tabIndex="0" aria-label="Play the showreel">
-          <img src="/assets/img/home/reel-collage.webp" width="623" height="350" alt="" />
-          <span className="edge-tl">
+      <div className={`sticky top-[110px] max-[900px]:relative max-[900px]:top-0 max-[900px]:order-[-1] ${rv} ${d[2]}`} data-rv>
+        <div className="reel-frame is-drive group relative aspect-[16/9] cursor-pointer overflow-hidden bg-black after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(180deg,rgba(0,0,0,0)_50%,rgba(0,0,0,.65))] max-[900px]:aspect-[5/4]" role="button" tabIndex="0" aria-label="Play the showreel" data-embed="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/preview">
+          <Image fill sizes="(max-width: 900px) 100vw, 45vw" className="object-cover transition-transform duration-[1400ms] ease-home" src="/assets/img/home/reel-collage.webp" alt="" />
+          <span className="absolute start-0 top-0 z-[2] h-1 w-16 bg-red">
           </span>
-          <span className="edge-tl2">
+          <span className="absolute start-0 top-0 z-[2] h-16 w-1 bg-red">
           </span>
-          <span className="play" aria-hidden="true">
-            <span className="play-ring">
+          <span className="absolute inset-0 z-[2] m-auto grid aspect-square w-[clamp(72px,9vw,108px)] place-items-center [.playing_&]:hidden" aria-hidden="true">
+            <span className="absolute inset-0 rotate-45 border-[1.5px] border-[rgba(244,241,234,.85)] transition-[transform,border-color] duration-[600ms] ease-home before:absolute before:inset-[-14px] before:border before:border-[rgba(196,16,29,.6)] before:content-[''] before:animate-halo group-hover:rotate-[225deg] group-hover:border-red">
             </span>
-            <svg viewBox="0 0 24 24">
+            <svg className="w-[26%] fill-paper ms-[6%] rtl:ms-0 rtl:me-[6%] rtl:[transform:scaleX(-1)]" viewBox="0 0 24 24">
               <path d="M7 4v16l13-8z" />
             </svg>
           </span>
-          <span className="reel-cap lab">
+          <span className={`absolute start-5 bottom-4 z-[2] text-paper [.playing_&]:hidden ${lab}`}>
             <span data-l="en">
               Showreel
             </span>
@@ -116,11 +134,9 @@ export default function AboutMain({ lang }) {
               الشوريل
             </span>
           </span>
-          <iframe src="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/preview" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowFullScreen title="Spirit Media Production — Showreel" loading="eager" style={{opacity: 1}}>
-          </iframe>
         </div>
-        <div className="reel-meta">
-          <span className="lab">
+        <div className="mt-4 flex items-center justify-between gap-4 text-mute">
+          <span className={`${lab} text-paper`}>
             <span data-l="en">
               Spirit Media Production — Showreel
             </span>
@@ -128,7 +144,7 @@ export default function AboutMain({ lang }) {
               سبريت للإنتاج الفني — الشوريل
             </span>
           </span>
-          <a className="lab reel-open" href="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/view?usp=sharing" target="_blank" rel="noopener">
+          <a className={`${lab} text-mute transition-colors duration-300 hover:text-red-tx`} href="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/view?usp=sharing" target="_blank" rel="noopener">
             <span data-l="en">
               Open in new tab ↗
             </span>
@@ -141,14 +157,14 @@ export default function AboutMain({ lang }) {
     </div>
   </div>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden has-corner" id="what">
-  <figure className="corner-img" aria-hidden="true">
-    <img src="/assets/img/home/studio-band.webp" alt="" loading="lazy" decoding="async" />
-    <span className="cut">
+<section className={`${sec} border-t border-line`} id="what">
+  <figure className="absolute end-0 top-0 z-0 m-0 aspect-[21/9] w-[min(54%,820px)] [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)] [mask-image:linear-gradient(to_left,#000_55%,transparent)] [-webkit-mask-image:linear-gradient(to_left,#000_55%,transparent)] after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(0deg,var(--color-ink)_0%,transparent_45%)] rtl:[clip-path:polygon(0_0,82%_0,100%_100%,0_100%)] rtl:[mask-image:linear-gradient(to_right,#000_55%,transparent)] rtl:[-webkit-mask-image:linear-gradient(to_right,#000_55%,transparent)] max-[900px]:relative max-[900px]:mt-[calc(-1*var(--sec))] max-[900px]:mb-[-10%] max-[900px]:w-full max-[900px]:[clip-path:none]! max-[900px]:[mask-image:linear-gradient(to_bottom,#000_60%,transparent)]! max-[900px]:[-webkit-mask-image:linear-gradient(to_bottom,#000_60%,transparent)]!" aria-hidden="true">
+    <Image fill sizes="(max-width: 900px) 100vw, 54vw" className="object-cover opacity-90" src="/assets/img/home/studio-band.webp" alt="" />
+    <span className="absolute end-0 bottom-0 z-[1] h-[46%] w-[34%] [background:linear-gradient(135deg,transparent_49.4%,var(--color-red)_49.5%,var(--color-red-deep)_63%,transparent_63.1%)] rtl:[transform:scaleX(-1)]">
     </span>
   </figure>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+  <div className={`${wrap} relative z-[1]`}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         02 — What We Do
       </span>
@@ -156,35 +172,35 @@ export default function AboutMain({ lang }) {
         ٠٢ — ماذا نقدم
       </span>
     </div>
-    <div className="hblock rv d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h2 className="disp h2">
+    <div className={`${hblock} ${rv} ${d[1]}`} data-rv>
+      <h2 className={`${h2} [&_[data-l]>span]:block`}>
         <span data-l="en">
-          <span className="thin">
+          <span className={thin}>
             Three
           </span>
-          <span className="red">
+          <span className={red}>
             Practices
           </span>
         </span>
         <span data-l="ar">
-          <span className="thin">
+          <span className={thin}>
             ثلاثة
           </span>
-          <span className="red">
+          <span className={red}>
             مجالات عمل
           </span>
         </span>
       </h2>
     </div>
-    <div className="practices">
-      <a className="practice rv" href={`/${lang}/work#band-full`}>
-        <figure>
-          <img src="/assets/img/div/01-full.webp" alt="" loading="lazy" decoding="async" />
+    <div className="mt-[clamp(48px,6vw,80px)] grid grid-cols-3 gap-[clamp(20px,2.4vw,36px)] max-[1100px]:grid-cols-2 max-[620px]:grid-cols-1">
+      <a className={`group relative flex flex-col gap-3 border-b border-line pb-7 after:absolute after:start-0 after:-bottom-px after:h-0.5 after:w-0 after:bg-red after:transition-[width] after:duration-[600ms] after:ease-home after:content-[''] hover:after:w-full ${rv}`} href={`/${lang}/work#band-full`} data-rv>
+        <figure className="relative m-0 mb-2.5 aspect-[16/10] overflow-hidden bg-ink-3 [clip-path:polygon(0_0,100%_0,100%_86%,88%_100%,0_100%)]">
+          <Image fill sizes="(max-width: 1100px) 50vw, 33vw" className="object-cover transition-transform duration-[1200ms] ease-home group-hover:scale-[1.04]" src="/assets/img/div/01-full.webp" alt="" />
         </figure>
-        <span className="pn">
+        <span className="font-[Archivo,system-ui,sans-serif] text-[.9rem] font-bold tracking-[.12em] text-red [font-stretch:125%]">
           01
         </span>
-        <h3>
+        <h3 className="font-display text-[clamp(1.15rem,1.6vw,1.4rem)] font-bold leading-[1.25] [font-stretch:112%] rtl:font-ar rtl:text-[clamp(1.25rem,1.8vw,1.5rem)] rtl:leading-[1.5] rtl:[font-stretch:normal]">
           <span data-l="en">
             Full Production 
             &amp;
@@ -194,7 +210,7 @@ export default function AboutMain({ lang }) {
             الإنتاج والتنفيذ الكامل
           </span>
         </h3>
-        <p className="plead">
+        <p className="text-gold text-[.95rem]">
           <span data-l="en">
             End-to-End Production Services
           </span>
@@ -202,32 +218,34 @@ export default function AboutMain({ lang }) {
             إنتاج وتنفيذ متكامل
           </span>
         </p>
-        <p className="body" data-l="en">
-          We manage the entire project from concept to final delivery, including planning, pre-production, filming, crew and equipment management, and full supervision across every stage of production.
+        <p className={`${body}`}>
+          <span data-l="en">
+            We manage the entire project from concept to final delivery, including planning, pre-production, filming, crew and equipment management, and full supervision across every stage of production.
+          </span>
+          <span data-l="ar">
+            نتولى المشروع بالكامل من الفكرة وحتى التسليم النهائي، بما يشمل التخطيط، والـPre-production، والتصوير، وإدارة الطاقم والمعدات، والإشراف على جميع مراحل التنفيذ.
+          </span>
         </p>
-        <p className="body" data-l="ar">
-          نتولى المشروع بالكامل من الفكرة وحتى التسليم النهائي، بما يشمل التخطيط، والـPre-production، والتصوير، وإدارة الطاقم والمعدات، والإشراف على جميع مراحل التنفيذ.
-        </p>
-        <span className="plink lab">
+        <span className={`mt-auto pt-2 text-red-tx ${lab}`}>
           <span data-l="en">
             View the work
           </span>
           <span data-l="ar">
             شاهد الأعمال
           </span>
-          <i aria-hidden="true">
+          <i className="rtl:inline-block rtl:[transform:scaleX(-1)]" aria-hidden="true">
             →
           </i>
         </span>
       </a>
-      <a className="practice rv d1" href={`/${lang}/work#band-post`}>
-        <figure>
-          <img src="/assets/img/div/02-post.webp" alt="" loading="lazy" decoding="async" />
+      <a className={`group relative flex flex-col gap-3 border-b border-line pb-7 after:absolute after:start-0 after:-bottom-px after:h-0.5 after:w-0 after:bg-red after:transition-[width] after:duration-[600ms] after:ease-home after:content-[''] hover:after:w-full ${rv} ${d[1]}`} href={`/${lang}/work#band-post`} data-rv>
+        <figure className="relative m-0 mb-2.5 aspect-[16/10] overflow-hidden bg-ink-3 [clip-path:polygon(0_0,100%_0,100%_86%,88%_100%,0_100%)]">
+          <Image fill sizes="(max-width: 1100px) 50vw, 33vw" className="object-cover transition-transform duration-[1200ms] ease-home group-hover:scale-[1.04]" src="/assets/img/div/02-post.webp" alt="" />
         </figure>
-        <span className="pn">
+        <span className="font-[Archivo,system-ui,sans-serif] text-[.9rem] font-bold tracking-[.12em] text-red [font-stretch:125%]">
           02
         </span>
-        <h3>
+        <h3 className="font-display text-[clamp(1.15rem,1.6vw,1.4rem)] font-bold leading-[1.25] [font-stretch:112%] rtl:font-ar rtl:text-[clamp(1.25rem,1.8vw,1.5rem)] rtl:leading-[1.5] rtl:[font-stretch:normal]">
           <span data-l="en">
             Post Production 
             &amp;
@@ -237,7 +255,7 @@ export default function AboutMain({ lang }) {
             ما بعد الإنتاج والحلول الإبداعية
           </span>
         </h3>
-        <p className="plead">
+        <p className="text-gold text-[.95rem]">
           <span data-l="en">
             From Raw Footage to Powerful Stories.
           </span>
@@ -245,32 +263,34 @@ export default function AboutMain({ lang }) {
             من المادة الخام إلى قصص مؤثرة.
           </span>
         </p>
-        <p className="body" data-l="en">
-          The creative process doesn’t end when filming wraps. We manage every stage of post-production and creative development — editing, colour, motion graphics, visual effects, sound design and final mastering — turning raw footage into polished content ready for delivery across platforms.
+        <p className={`${body}`}>
+          <span data-l="en">
+            The creative process doesn’t end when filming wraps. We manage every stage of post-production and creative development — editing, colour, motion graphics, visual effects, sound design and final mastering — turning raw footage into polished content ready for delivery across platforms.
+          </span>
+          <span data-l="ar">
+            لا تتوقف عملية صناعة المحتوى بانتهاء التصوير. ندير جميع مراحل ما بعد الإنتاج والحلول الإبداعية — المونتاج، وتصحيح الألوان، والرسوم المتحركة، والمؤثرات البصرية، وتصميم ومزج الصوت، والمعالجة النهائية — لتحويل المادة المصورة إلى محتوى متكامل جاهز للعرض على مختلف المنصات.
+          </span>
         </p>
-        <p className="body" data-l="ar">
-          لا تتوقف عملية صناعة المحتوى بانتهاء التصوير. ندير جميع مراحل ما بعد الإنتاج والحلول الإبداعية — المونتاج، وتصحيح الألوان، والرسوم المتحركة، والمؤثرات البصرية، وتصميم ومزج الصوت، والمعالجة النهائية — لتحويل المادة المصورة إلى محتوى متكامل جاهز للعرض على مختلف المنصات.
-        </p>
-        <span className="plink lab">
+        <span className={`mt-auto pt-2 text-red-tx ${lab}`}>
           <span data-l="en">
             View the work
           </span>
           <span data-l="ar">
             شاهد الأعمال
           </span>
-          <i aria-hidden="true">
+          <i className="rtl:inline-block rtl:[transform:scaleX(-1)]" aria-hidden="true">
             →
           </i>
         </span>
       </a>
-      <a className="practice rv d2" href={`/${lang}/work#band-support`}>
-        <figure>
-          <img src="/assets/img/div/03-support.webp" alt="" loading="lazy" decoding="async" />
+      <a className={`group relative flex flex-col gap-3 border-b border-line pb-7 after:absolute after:start-0 after:-bottom-px after:h-0.5 after:w-0 after:bg-red after:transition-[width] after:duration-[600ms] after:ease-home after:content-[''] hover:after:w-full ${rv} ${d[2]}`} href={`/${lang}/work#band-support`} data-rv>
+        <figure className="relative m-0 mb-2.5 aspect-[16/10] overflow-hidden bg-ink-3 [clip-path:polygon(0_0,100%_0,100%_86%,88%_100%,0_100%)]">
+          <Image fill sizes="(max-width: 1100px) 50vw, 33vw" className="object-cover transition-transform duration-[1200ms] ease-home group-hover:scale-[1.04]" src="/assets/img/div/03-support.webp" alt="" />
         </figure>
-        <span className="pn">
+        <span className="font-[Archivo,system-ui,sans-serif] text-[.9rem] font-bold tracking-[.12em] text-red [font-stretch:125%]">
           03
         </span>
-        <h3>
+        <h3 className="font-display text-[clamp(1.15rem,1.6vw,1.4rem)] font-bold leading-[1.25] [font-stretch:112%] rtl:font-ar rtl:text-[clamp(1.25rem,1.8vw,1.5rem)] rtl:leading-[1.5] rtl:[font-stretch:normal]">
           <span data-l="en">
             Production Support 
             &amp;
@@ -280,7 +300,7 @@ export default function AboutMain({ lang }) {
             المشاركة في التنفيذ والخدمات اللوجستية
           </span>
         </h3>
-        <p className="plead">
+        <p className="text-gold text-[.95rem]">
           <span data-l="en">
             Seamless Support. Efficient Execution.
           </span>
@@ -288,20 +308,22 @@ export default function AboutMain({ lang }) {
             دعم سلس وتنفيذ فعّال.
           </span>
         </p>
-        <p className="body" data-l="en">
-          We provide comprehensive production support and logistics tailored to each project’s needs. From professional crews, equipment and locations to permits, transportation, coordination and on-ground services, we make sure every part of a production runs smoothly and on schedule.
+        <p className={`${body}`}>
+          <span data-l="en">
+            We provide comprehensive production support and logistics tailored to each project’s needs. From professional crews, equipment and locations to permits, transportation, coordination and on-ground services, we make sure every part of a production runs smoothly and on schedule.
+          </span>
+          <span data-l="ar">
+            نوفر دعمًا إنتاجيًا ولوجستيًا متكاملًا وفقًا لاحتياجات كل مشروع، بدءًا من توفير الطواقم والمعدات والمواقع، وصولًا إلى التصاريح والنقل والتنسيق والخدمات الميدانية، لضمان تنفيذ سلس واحترافي وفق الجدول الزمني المحدد.
+          </span>
         </p>
-        <p className="body" data-l="ar">
-          نوفر دعمًا إنتاجيًا ولوجستيًا متكاملًا وفقًا لاحتياجات كل مشروع، بدءًا من توفير الطواقم والمعدات والمواقع، وصولًا إلى التصاريح والنقل والتنسيق والخدمات الميدانية، لضمان تنفيذ سلس واحترافي وفق الجدول الزمني المحدد.
-        </p>
-        <span className="plink lab">
+        <span className={`mt-auto pt-2 text-red-tx ${lab}`}>
           <span data-l="en">
             View the work
           </span>
           <span data-l="ar">
             شاهد الأعمال
           </span>
-          <i aria-hidden="true">
+          <i className="rtl:inline-block rtl:[transform:scaleX(-1)]" aria-hidden="true">
             →
           </i>
         </span>
@@ -309,9 +331,9 @@ export default function AboutMain({ lang }) {
     </div>
   </div>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden" id="leadership">
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+<section className={`${sec} border-t border-line`} id="leadership">
+  <div className={wrap}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         03 — Leadership
       </span>
@@ -319,29 +341,29 @@ export default function AboutMain({ lang }) {
         ٠٣ — القيادة
       </span>
     </div>
-    <div className="lead-split">
-      <div className="rv">
-        <div className="hblock relative !ps-[clamp(18px,2vw,28px)]">
-          <h2 className="disp h2">
+    <div className="mt-6 grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center gap-[clamp(36px,6vw,96px)] max-[900px]:grid-cols-1">
+      <div className={rv} data-rv>
+        <div className={hblock}>
+          <h2 className={`${h2} [&_[data-l]>span]:block`}>
             <span data-l="en">
-              <span className="thin">
+              <span className={thin}>
                 Omar Ahmed
               </span>
-              <span className="red">
+              <span className={red}>
                 Khodier
               </span>
             </span>
             <span data-l="ar">
-              <span className="thin">
+              <span className={thin}>
                 عمر أحمد
               </span>
-              <span className="red">
+              <span className={red}>
                 خضير
               </span>
             </span>
           </h2>
         </div>
-        <p className="lab role">
+        <p className={`${lab} mt-[22px] mb-[26px] text-gold`}>
           <span data-l="en">
             Founder · Producer · Director · Editor
           </span>
@@ -349,7 +371,7 @@ export default function AboutMain({ lang }) {
             المؤسس · منتج · مخرج · مونتير
           </span>
         </p>
-        <blockquote className="quote">
+        <blockquote className="m-0 mb-[26px] max-w-[40ch] border-s-2 border-red ps-[22px] text-[clamp(1.1rem,1.6vw,1.35rem)] leading-[1.6] text-paper rtl:leading-[1.9]">
           <q data-l="en">
             We don't just tell stories. We create visual work with soul — preserving identity and giving every story a life beyond the screen.
           </q>
@@ -357,33 +379,33 @@ export default function AboutMain({ lang }) {
             نحن لا نكتفي بسرد القصص، بل نصنع أعمالًا بصرية تنبض بالروح، وتحافظ على الهوية، وتمنح كل قصة حياة تتجاوز حدود الشاشة.
           </q>
         </blockquote>
-        <p className="body" data-l="en">
+        <p className="max-w-[56ch] text-mute" data-l="en">
           Omar Ahmed Khodier, professionally known as Omar Khodier, is an Egyptian producer, director, editor, and filmmaker based in the Arab Republic of Egypt. He graduated from the Higher Institute of Cinema in 2012, majoring in Film Editing, earning a Very Good grade with Honors.
         </p>
-        <p className="body" data-l="ar">
+        <p className="max-w-[56ch] text-mute" data-l="ar">
           عمر أحمد خضير، المعروف فنيًا باسم عمر خضير، هو منتج ومخرج ومونتير وصانع أفلام مصري، يقيم في جمهورية مصر العربية. تخرج في المعهد العالي للسينما عام 2012 من قسم المونتاج بتقدير جيد جدًا مع مرتبة الشرف.
         </p>
-        <a className="btn" href={`/${lang}/about-ceo`}>
+        <a className={`${btn}`} href={`/${lang}/about-ceo`}>
           <span data-l="en">
             Full Biography
           </span>
           <span data-l="ar">
             السيرة الكاملة
           </span>
-          <svg viewBox="0 0 24 24">
+          <svg className={btnIcon} viewBox="0 0 24 24">
             <path d="M4 12h15M13 6l6 6-6 6" />
           </svg>
         </a>
       </div>
-      <figure className="portrait rv d1">
-        <img src="/assets/img/ceo-portrait.webp" srcSet="/assets/img/ceo-portrait@sm.webp 750w, /assets/img/ceo-portrait.webp 1500w" sizes="(max-width:900px) 92vw, 42vw" width="1500" height="1875" alt="Omar Ahmed Khodier, founder of Spirit Media Production" loading="lazy" decoding="async" />
+      <figure className={`relative m-0 aspect-[4/5] overflow-hidden max-[900px]:order-[-1] max-[900px]:max-w-[520px] ${rv} ${d[1]}`} data-rv>
+        <Image fill sizes="(max-width: 900px) 92vw, 42vw" className="object-cover" src="/assets/img/ceo-portrait.webp" alt="Omar Ahmed Khodier, founder of Spirit Media Production" />
       </figure>
     </div>
   </div>
 </section>
-<section className="sec relative !py-[var(--sec)] overflow-hidden" id="partners">
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="tag lab rv flex items-center gap-[14px] text-[var(--red-tx)] !mb-7">
+<section className={`${sec} border-t border-line`} id="partners">
+  <div className={wrap}>
+    <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
         04 — Collaborations
       </span>
@@ -391,28 +413,28 @@ export default function AboutMain({ lang }) {
         ٠٤ — شركاء النجاح
       </span>
     </div>
-    <div className="hblock rv d1 relative !ps-[clamp(18px,2vw,28px)]">
-      <h2 className="disp h2">
+    <div className={`${hblock} ${rv} ${d[1]}`} data-rv>
+      <h2 className={`${h2} [&_[data-l]>span]:block`}>
         <span data-l="en">
-          <span className="thin">
+          <span className={thin}>
             Trusted
           </span>
-          <span className="red">
+          <span className={red}>
             By
           </span>
         </span>
         <span data-l="ar">
-          <span className="thin">
+          <span className={thin}>
             تعاونّا
           </span>
-          <span className="red">
+          <span className={red}>
             مع
           </span>
         </span>
       </h2>
     </div>
-    <div className="partners">
-      <div className="partner rv">
+    <div className="mt-[clamp(48px,6vw,80px)] grid grid-cols-4 border-t border-line max-[1100px]:grid-cols-2">
+      <div className={`${partner} ${rv}`} data-rv>
         <span data-l="en">
           Al Jazeera Documentary
         </span>
@@ -420,7 +442,7 @@ export default function AboutMain({ lang }) {
           الجزيرة الوثائقية
         </span>
       </div>
-      <div className="partner rv d1">
+      <div className={`${partner} ${rv} ${d[1]}`} data-rv>
         <span data-l="en">
           Al Jazeera English
         </span>
@@ -428,7 +450,7 @@ export default function AboutMain({ lang }) {
           الجزيرة الإنجليزية
         </span>
       </div>
-      <div className="partner rv d2">
+      <div className={`${partner} ${rv} ${d[2]}`} data-rv>
         <span data-l="en">
           Qatar Museums
         </span>
@@ -436,7 +458,7 @@ export default function AboutMain({ lang }) {
           متاحف قطر
         </span>
       </div>
-      <div className="partner rv d3">
+      <div className={`${partner} ${rv} ${d[3]}`} data-rv>
         <span data-l="en">
           Qatar Charity
         </span>
@@ -444,7 +466,7 @@ export default function AboutMain({ lang }) {
           قطر الخيرية
         </span>
       </div>
-      <div className="partner rv">
+      <div className={`${partner} ${rv}`} data-rv>
         <span data-l="en">
           Saudi Aramco
         </span>
@@ -452,7 +474,7 @@ export default function AboutMain({ lang }) {
           أرامكو السعودية
         </span>
       </div>
-      <div className="partner rv d1">
+      <div className={`${partner} ${rv} ${d[1]}`} data-rv>
         <span data-l="en">
           Orman Association
         </span>
@@ -460,7 +482,7 @@ export default function AboutMain({ lang }) {
           جمعية الأورمان
         </span>
       </div>
-      <div className="partner rv d2">
+      <div className={`${partner} ${rv} ${d[2]}`} data-rv>
         <span data-l="en">
           Otsuka
         </span>
@@ -468,7 +490,7 @@ export default function AboutMain({ lang }) {
           أوتسوكا
         </span>
       </div>
-      <div className="partner rv d3">
+      <div className={`${partner} ${rv} ${d[3]}`} data-rv>
         <span data-l="en">
           Dreamland
         </span>
@@ -479,31 +501,31 @@ export default function AboutMain({ lang }) {
     </div>
   </div>
 </section>
-<section className="cta" id="cta">
-  <img className="cta-photo" src="/assets/img/home/crew-red.webp" alt="" loading="lazy" decoding="async" />
-  <div className="cta-shade" aria-hidden="true">
+<section className="relative isolate flex min-h-[min(92vh,860px)] items-center overflow-hidden border-t border-line bg-[#0a0204]" id="cta">
+  <Image fill sizes="100vw" className="-z-[3] object-cover object-[right_center] rtl:[transform:scaleX(-1)]" src="/assets/img/home/crew-red.webp" alt="" />
+  <div className="absolute inset-0 -z-[2] [background:linear-gradient(90deg,rgba(8,1,3,.95)_0%,rgba(8,1,3,.82)_38%,rgba(8,1,3,.25)_70%,rgba(8,1,3,.15))] rtl:[transform:scaleX(-1)] max-[900px]:[background:linear-gradient(180deg,rgba(8,1,3,.55),rgba(8,1,3,.9)_60%)] max-[900px]:[transform:none]!" aria-hidden="true">
   </div>
-  <div className="smoke smoke--photo" aria-hidden="true">
+  <div className="absolute inset-0 -z-[2] animate-haze-slow [background:radial-gradient(45%_55%_at_80%_35%,rgba(196,16,29,.35),transparent_70%),radial-gradient(60%_50%_at_70%_100%,rgba(155,10,17,.35),transparent_70%)] rtl:[transform:scaleX(-1)]" aria-hidden="true">
   </div>
-  <div className="lens" aria-hidden="true">
-    <i>
+  <div className="absolute start-0 top-1/2 -z-[1] aspect-square w-[min(78vh,720px)] animate-focus [transform:translate(-58%,-50%)] rtl:[transform:translate(58%,-50%)] rtl:animate-focus-r max-[900px]:opacity-[.45]" aria-hidden="true">
+    <i className="absolute inset-0 rounded-full border-2 border-[rgba(226,69,79,.55)] shadow-[0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]">
     </i>
-    <i>
+    <i className="absolute inset-[8%] rounded-full border border-[rgba(226,69,79,.35)] shadow-[0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]">
     </i>
-    <i>
+    <i className="absolute inset-[17%] rounded-full border-[3px] border-[rgba(196,16,29,.7)] shadow-[0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]">
     </i>
-    <i>
+    <i className="absolute inset-[27%] rounded-full border-2 border-[rgba(226,69,79,.25)] shadow-[0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]">
     </i>
-    <i>
+    <i className="absolute inset-[36%] rounded-full border-2 border-[rgba(255,120,120,.4)] shadow-[0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)] [background:radial-gradient(circle,rgba(196,16,29,.9),rgba(155,10,17,.45)_45%,rgba(0,0,0,.9)_70%)]">
     </i>
-    <i>
+    <i className="absolute inset-[45%] rounded-full border-0 shadow-none [background:radial-gradient(circle_at_40%_40%,rgba(255,180,170,.6),transparent_55%)]">
     </i>
   </div>
-  <div className="grain" aria-hidden="true">
+  <div className="pointer-events-none absolute inset-[-50%] z-[1] animate-grain opacity-[.06] [background-image:var(--grain-soft)]" aria-hidden="true">
   </div>
-  <div className="wrap w-[var(--wrap)] !mx-auto">
-    <div className="cta-in">
-      <p className="lab kicker rv">
+  <div className={wrap}>
+    <div className="relative py-[clamp(88px,12vw,168px)] ps-[clamp(0px,14vw,240px)] max-[900px]:ps-0">
+      <p className={`${lab} ${rv} mb-[22px] text-red-tx`} data-rv>
         <span data-l="en">
           Your Story Deserves to Be Told
         </span>
@@ -511,7 +533,7 @@ export default function AboutMain({ lang }) {
           قصتك تستحق أن تُروى
         </span>
       </p>
-      <h2 className="rv d1">
+      <h2 className={`max-w-[16ch] font-display text-h2-cta font-bold uppercase [font-stretch:85%] [&_em]:not-italic [&_em]:text-red rtl:font-ar rtl:normal-case rtl:[font-stretch:normal] ${rv} ${d[1]}`} data-rv>
         <span data-l="en">
           And it deserves to be told the way it truly deserves
           <em>
@@ -525,22 +547,22 @@ export default function AboutMain({ lang }) {
           </em>
         </span>
       </h2>
-      <div className="rule rv d2">
+      <div className={`mt-[30px] mb-6 h-0.5 w-16 bg-red transition-[width] duration-500 ease-home ${rv} ${d[2]}`} data-rv>
       </div>
-      <p className="body rv d2" data-l="en">
+      <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] ${rv} ${d[2]}`} data-l="en" data-rv>
         We tell stories through a lens that makes a difference, turning ideas into inspiring cinematic and documentary work that leaves a lasting impression on its audience.
       </p>
-      <p className="body rv d2" data-l="ar">
+      <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] ${rv} ${d[2]}`} data-l="ar" data-rv>
         نحن نروي القصص من خلال عدسة تصنع الفارق؛ لنحوّل الأفكار إلى أعمال سينمائية ووثائقية ملهمة تترك أثرًا خالدًا في وجدان الجمهور.
       </p>
-      <a className="btn rv d3" href={`/${lang}/contact`}>
+      <a className={`${btn} ${rv} ${d[3]}`} href={`/${lang}/contact`} data-rv>
         <span data-l="en">
           Contact Us
         </span>
         <span data-l="ar">
           تواصل معنا
         </span>
-        <svg viewBox="0 0 24 24">
+        <svg className={btnIcon} viewBox="0 0 24 24">
           <path d="M4 12h15M13 6l6 6-6 6" />
         </svg>
       </a>
