@@ -37,7 +37,7 @@ export default async function WorkProjectPage({ params }) {
   return (
     <div className="theme-work">
       <a className="absolute -top-[70px] start-[var(--pad)] z-[300] bg-paper px-[1.4em] py-[.8em] text-ink transition-[top] duration-300 focus:top-0" href="#main"><span data-l="en">Skip to content</span><span data-l="ar">تخطَّ إلى المحتوى</span></a>
-      <Header lang={lang} current="work" solid />
+      <Header lang={lang} current="work" />
       <ProjectDetails lang={lang} project={project} />
       <Footer lang={lang} layout="work" />
       <SiteBehavior scope="work" />

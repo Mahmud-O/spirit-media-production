@@ -172,13 +172,13 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
                 <span className="shrink-0 font-display text-[.78rem] font-bold tracking-[.1em] text-red-tx [font-stretch:125%]">01</span>
                 <span><span data-l="en">Full Production &amp; Execution</span><span data-l="ar">الإنتاج والتنفيذ الكامل</span></span>
               </Link>
-              <Link className={`${ddItem} max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-post`} role="menuitem">
-                <span className="shrink-0 font-display text-[.78rem] font-bold tracking-[.1em] text-red-tx [font-stretch:125%]">02</span>
-                <span><span data-l="en">Post Production &amp; Creative Solutions</span><span data-l="ar">ما بعد الإنتاج والحلول الإبداعية</span></span>
-              </Link>
               <Link className={`${ddItem} max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-support`} role="menuitem">
-                <span className="shrink-0 font-display text-[.78rem] font-bold tracking-[.1em] text-red-tx [font-stretch:125%]">03</span>
+                <span className="shrink-0 font-display text-[.78rem] font-bold tracking-[.1em] text-red-tx [font-stretch:125%]">02</span>
                 <span><span data-l="en">Production Support &amp; Logistics</span><span data-l="ar">المشاركة في التنفيذ والخدمات اللوجستية</span></span>
+              </Link>
+              <Link className={`${ddItem} max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-post`} role="menuitem">
+                <span className="shrink-0 font-display text-[.78rem] font-bold tracking-[.1em] text-red-tx [font-stretch:125%]">03</span>
+                <span><span data-l="en">Post Production &amp; Creative Solutions</span><span data-l="ar">ما بعد الإنتاج والحلول الإبداعية</span></span>
               </Link>
             </div>
           </div>

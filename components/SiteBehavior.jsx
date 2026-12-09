@@ -111,7 +111,11 @@ export default function SiteBehavior({ scope = 'home' }) {
         iframe.src = url;
         iframe.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';
         iframe.allowFullscreen = true;
-        iframe.title = 'Spirit Media Production — Showreel';
+        iframe.title = frame.dataset.embedTitle || 'Spirit Media Production — Showreel';
+        /* The facade recipes carry no iframe sizing, so stretch the player
+           over the whole frame here — otherwise it renders at the default
+           300x150 box in the corner of the poster. */
+        iframe.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
         iframe.setAttribute('loading', 'eager');
         iframe.style.opacity = '0';
         iframe.addEventListener('load', () => {

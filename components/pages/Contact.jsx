@@ -19,7 +19,7 @@ export default function ContactMain() {
             alt=""
           />
           <div
-            className="absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2))] rtl:scale-x-[-1]"
+            className="absolute inset-0 -z-[1] [background:linear-gradient(180deg,rgba(8,1,3,.55),transparent_30%),linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2))] rtl:scale-x-[-1]"
             aria-hidden="true"
           />
           <div className={wrap}>

@@ -19,7 +19,7 @@ export default async function CeoPage({ params }) {
   return (
     <>
       <CeoSprite />
-      <Header lang={lang} current="ceo" solid />
+      <Header lang={lang} current="ceo" />
       <CeoMain lang={lang} />
       <Footer lang={lang} />
       <ToTop />

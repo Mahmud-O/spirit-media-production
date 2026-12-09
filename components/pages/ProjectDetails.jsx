@@ -14,7 +14,6 @@ import {
   reelImg,
   play,
   playIcon,
-  reelNote,
   crumb as crumbCls,
   values as valuesCls,
   valueN,
@@ -47,6 +46,12 @@ const embedPath = (path) => {
   const source = mediaPath(path);
   const file = source.match(/^https?:\/\/drive\.google\.com\/file\/d\/([^/?#]+)/i);
   if (file) return `https://drive.google.com/file/d/${encodeURIComponent(file[1])}/preview`;
+
+  const yt = source.match(/(?:youtube\.com\/(?:watch\?[^#]*v=|shorts\/)|youtu\.be\/)([\w-]{6,})/i);
+  if (yt) return `https://www.youtube-nocookie.com/embed/${yt[1]}`;
+
+  const vimeo = source.match(/vimeo\.com\/(\d+)/i);
+  if (vimeo) return `https://player.vimeo.com/video/${vimeo[1]}`;
 
   const folder = source.match(/^https?:\/\/drive\.google\.com\/drive\/folders\/([^/?#]+)/i);
   if (!folder) return source;
@@ -92,7 +97,7 @@ function ProjectCover({ project, title, lang }) {
 function ProjectHero({ project, lang }) {
   const title = localized(project.title, lang);
   const category = localized(project.category, lang);
-  const watchHref = project.embed ? '#film' : mediaPath(project.watch);
+  const watchHref = project.embed || embedPath(project.watch) ? '#film' : '';
   return (
     <section
       className="relative isolate flex min-h-[clamp(520px,78svh,900px)] overflow-hidden bg-ink-2 max-[700px]:min-h-[clamp(560px,82svh,780px)]"
@@ -100,11 +105,11 @@ function ProjectHero({ project, lang }) {
     >
       <ProjectCover project={project} title={title} lang={lang} />
       <div
-        className="pointer-events-none absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(11,11,12,.76),rgba(11,11,12,.18)_68%),linear-gradient(0deg,rgba(11,11,12,.96),rgba(11,11,12,.04)_76%)] max-[700px]:[background:linear-gradient(0deg,rgba(11,11,12,.97),rgba(11,11,12,.10)_90%)]"
+        className="pointer-events-none absolute inset-0 -z-[1] [background:linear-gradient(180deg,rgba(11,11,12,.6),rgba(11,11,12,0)_30%),linear-gradient(90deg,rgba(11,11,12,.76),rgba(11,11,12,.18)_68%),linear-gradient(0deg,rgba(11,11,12,.96),rgba(11,11,12,.04)_76%)] max-[700px]:[background:linear-gradient(180deg,rgba(11,11,12,.6),rgba(11,11,12,0)_24%),linear-gradient(0deg,rgba(11,11,12,.97),rgba(11,11,12,.10)_90%)]"
         aria-hidden="true"
       />
       <div
-        className={`${workWrap} flex min-h-[inherit] flex-col pt-[clamp(24px,4vw,48px)] pb-[clamp(36px,6vw,80px)] max-[700px]:pt-[22px] max-[700px]:pb-[34px]`}
+        className={`${workWrap} flex min-h-[inherit] flex-col pt-[calc(var(--nav)+clamp(24px,4vw,48px))] pb-[clamp(36px,6vw,80px)] max-[700px]:pt-[calc(var(--nav)+22px)] max-[700px]:pb-[34px]`}
       >
         <nav
           className={`${crumbCls} !m-0 !text-[rgba(244,241,234,.72)] [&_a]:!text-paper`}
@@ -138,7 +143,7 @@ function ProjectActions({ project, watchHref }) {
         <a
           className={`${ctaSolid} whitespace-nowrap`}
           href={watchHref}
-          {...(project.embed ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+          {...(watchHref === '#film' ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
         >
           <LocalizedText en="Watch" ar="مشاهدة" />
         </a>
@@ -198,7 +203,7 @@ function ProjectPlayer({ embed, title, image, ratio, id, frameClassName = '', la
       aria-label={label}
     >
       {cover ? <Image fill sizes="(max-width: 900px) 92vw, 75vw" className={reelImg} src={cover} alt="" /> : <ProjectPlate year={year} />}
-      <span className={play} aria-hidden="true">
+      <span className={`${play} [.playing_&]:hidden`} aria-hidden="true">
         <svg viewBox="0 0 24 24" className={playIcon}><path d="M8 5v14l11-7z" /></svg>
       </span>
     </div>
@@ -206,7 +211,8 @@ function ProjectPlayer({ embed, title, image, ratio, id, frameClassName = '', la
 }
 
 function ProjectFilm({ project, lang }) {
-  if (!project.embed) return null;
+  const embed = project.embed || embedPath(project.watch);
+  if (!embed) return null;
   const title = localized(project.title, lang);
   const ratio = project.ratio || (project.portrait ? '9/16' : '16/9');
   return (
@@ -215,8 +221,7 @@ function ProjectFilm({ project, lang }) {
       id="film"
       aria-label={title}
     >
-      <ProjectPlayer embed={project.embed} title={title} image={project.hero || project.image} ratio={ratio} frameClassName={project.portrait ? 'max-w-[min(420px,88vw)] mx-auto' : ''} label={lang === 'ar' ? `تشغيل ${title}` : `Play ${title}`} year={project.year} />
-      {project.watch && <p className={reelNote}><a href={project.watch} target="_blank" rel="noopener noreferrer"><LocalizedText en="Open in a new tab" ar="فتح في تبويب جديد" /></a></p>}
+      <ProjectPlayer embed={embed} title={title} image={project.hero || project.image} ratio={ratio} frameClassName={project.portrait ? 'max-w-[min(420px,88vw)] mx-auto' : ''} label={lang === 'ar' ? `تشغيل ${title}` : `Play ${title}`} year={project.year} />
     </section>
   );
 }
@@ -242,7 +247,6 @@ function ProjectPromo({ project, lang }) {
         label={lang === 'ar' ? `تشغيل برومو ${title}` : `Play ${title} promo`}
         year={project.year}
       />
-      <p className={reelNote}><a href={mediaPath(project.promo)} target="_blank" rel="noopener noreferrer"><LocalizedText en="Open in a new tab" ar="فتح في تبويب جديد" /></a></p>
     </section>
   );
 }
@@ -279,7 +283,15 @@ function ProjectSoundtrack({ soundtrack, project, lang }) {
           {tracks.length > 0 && <TrackList tracks={tracks} lang={lang} title={title} />}
         </div>
       </div>
-      {soundtrack.listen && <p className={reelNote}><a href={soundtrack.listen} target="_blank" rel="noopener noreferrer"><LocalizedText en="Browse all tracks in Google Drive" ar="استعراض كل المقطوعات على Google Drive" /></a></p>}
+      {soundtrack.listen && (
+        <iframe
+          className="mt-[clamp(20px,3vw,32px)] h-[420px] w-full border border-hair-soft bg-ink-2"
+          src={embedPath(soundtrack.listen)}
+          title={lang === 'ar' ? `كل مقطوعات ${title} على Google Drive` : `All ${title} tracks on Google Drive`}
+          loading="lazy"
+          allow="autoplay; fullscreen"
+        />
+      )}
     </div>
   );
 }
@@ -364,39 +376,69 @@ function ProjectMaterials({ project, lang }) {
   );
 }
 
+function EpisodePlayer({ id, embed, poster, title, lang, aspectClass }) {
+  return (
+    <div
+      id={id}
+      className={`reel-frame group relative cursor-pointer overflow-hidden bg-ink-3 [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0 after:pointer-events-none after:absolute after:inset-0 after:shadow-[inset_0_0_0_1px_rgba(227,162,74,.16)] after:content-[''] ${aspectClass}`}
+      role="button"
+      tabIndex="0"
+      data-embed={embed}
+      data-embed-title={title}
+      aria-label={lang === 'ar' ? `تشغيل ${title}` : `Play ${title}`}
+    >
+      <Image fill sizes="(max-width: 620px) 92vw, 320px" className="bg-ink-3 object-cover" src={poster} alt="" />
+      <span className={`${play} [.playing_&]:hidden`} aria-hidden="true">
+        <svg viewBox="0 0 24 24" className={playIcon}><path d="M8 5v14l11-7z" /></svg>
+      </span>
+    </div>
+  );
+}
+
 function EpisodeCard({ episode, index, lang }) {
   const title = localized(episode.title, lang);
   const poster = mediaPath(episode.poster);
-  const watch = mediaPath(episode.watch);
+  const watchEmbed = embedPath(episode.watch);
+  const promoEmbed = embedPath(episode.promo);
+  const primary = watchEmbed || promoEmbed;
+  const showPromoPlayer = !!(poster && promoEmbed && watchEmbed && promoEmbed !== watchEmbed);
   return (
     <article className="flex flex-col gap-[.9em]">
-      {poster && (
-        <a
-          className="relative block aspect-[3/4] overflow-hidden bg-ink-3 after:pointer-events-none after:absolute after:inset-0 after:shadow-[inset_0_0_0_1px_rgba(227,162,74,.16)] after:content-['']"
-          href={watch || poster}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image fill sizes="(max-width: 620px) 92vw, 320px" className="bg-ink-3 object-contain transition-opacity duration-[.4s] hover:opacity-[.84]" src={poster} alt="" />
-        </a>
-      )}
+      {poster && primary ? (
+        <EpisodePlayer id={`episode-${index}`} embed={primary} poster={poster} title={title} lang={lang} aspectClass="aspect-[3/4]" />
+      ) : poster ? (
+        <span className="relative block aspect-[3/4] overflow-hidden bg-ink-3">
+          <Image fill sizes="(max-width: 620px) 92vw, 320px" className="bg-ink-3 object-contain" src={poster} alt="" />
+        </span>
+      ) : null}
       <div className="flex flex-col gap-[.5em]">
         <span className="font-ui text-[.74rem] tracking-[.16em] text-gold rtl:font-ar rtl:tracking-normal">{String(index + 1).padStart(2, '0')}</span>
         <h3 className="m-0 font-display text-[clamp(1.05rem,1.5vw,1.3rem)] leading-[1.2] text-paper rtl:font-ar rtl:leading-[1.45]">{title}</h3>
         {episode.desc && <p className="m-0 text-[.92rem] text-t-70">{localized(episode.desc, lang)}</p>}
-        <EpisodeLinks episode={episode} />
+        <EpisodeLinks episode={episode} index={index} />
       </div>
+      {showPromoPlayer && (
+        <EpisodePlayer
+          id={`episode-${index}-promo`}
+          embed={promoEmbed}
+          poster={poster}
+          title={lang === 'ar' ? `بروم ${title}` : `${title} promo`}
+          lang={lang}
+          aspectClass="aspect-video"
+        />
+      )}
     </article>
   );
 }
 
-function EpisodeLinks({ episode }) {
-  const watch = mediaPath(episode.watch);
-  const promo = mediaPath(episode.promo);
+function EpisodeLinks({ episode, index }) {
+  const watchEmbed = embedPath(episode.watch);
+  const promoEmbed = embedPath(episode.promo);
+  const promoHref = watchEmbed && promoEmbed !== watchEmbed ? `#episode-${index}-promo` : `#episode-${index}`;
   return (
     <div className="m-[.2em_0_0] flex flex-wrap gap-[1.1em] [&_a]:border-b [&_a]:border-[rgba(196,16,29,.4)] [&_a]:pb-[.35em] [&_a]:font-ui [&_a]:text-[.74rem] [&_a]:uppercase [&_a]:tracking-[.14em] [&_a]:text-red-tx [&_a]:transition-colors [&_a]:duration-300 [&_a]:ease-e [&_a:hover]:border-gold [&_a:hover]:text-gold rtl:[&_a]:font-ar rtl:[&_a]:text-[.86rem] rtl:[&_a]:normal-case rtl:[&_a]:tracking-normal">
-      {watch && <a href={watch} target="_blank" rel="noopener noreferrer"><LocalizedText en="Watch Episode" ar="مشاهدة الحلقة" /></a>}
-      {promo && <a href={promo} target="_blank" rel="noopener noreferrer"><LocalizedText en="View Promo" ar="مشاهدة البرومو" /></a>}
+      {watchEmbed && <a href={`#episode-${index}`}><LocalizedText en="Watch Episode" ar="مشاهدة الحلقة" /></a>}
+      {promoEmbed && <a href={promoHref}><LocalizedText en="View Promo" ar="مشاهدة البرومو" /></a>}
     </div>
   );
 }
@@ -449,7 +491,7 @@ function GalleryItem({ image, title, index, lang }) {
 export default function ProjectDetails({ lang, project }) {
   const title = localized(project.title, lang);
   return (
-    <main id="main" className="pt-[var(--nav)]">
+    <main id="main">
       <ProjectHero project={project} lang={lang} />
       <ProjectOverview project={project} lang={lang} />
       <ProjectFilm project={project} lang={lang} />

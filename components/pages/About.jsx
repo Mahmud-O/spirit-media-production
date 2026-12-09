@@ -22,7 +22,7 @@ export default function AboutMain({ lang }) {
       <main id="top">
 <section className={`${sec} flex min-h-[min(78vh,720px)] items-end isolate`}>
   <Image fill priority sizes="100vw" className="-z-[2] object-cover object-[right_center] rtl:[transform:scaleX(-1)]" src="/assets/img/home/hero-poster.webp" alt="" />
-  <div className="absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2)),linear-gradient(0deg,var(--color-ink),transparent_40%)] rtl:[transform:scaleX(-1)]" aria-hidden="true">
+  <div className="absolute inset-0 -z-[1] [background:linear-gradient(180deg,rgba(8,1,3,.55),transparent_30%),linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2)),linear-gradient(0deg,var(--color-ink),transparent_40%)] rtl:[transform:scaleX(-1)]" aria-hidden="true">
   </div>
   <div className={wrap}>
     <div className={`${tag} ${lab} ${rv} mb-7`} data-rv data-in>
@@ -113,7 +113,7 @@ export default function AboutMain({ lang }) {
         </div>
       </div>
       <div className={`sticky top-[110px] max-[900px]:relative max-[900px]:top-0 max-[900px]:order-[-1] ${rv} ${d[2]}`} data-rv>
-        <div className="reel-frame is-drive group relative aspect-[16/9] cursor-pointer overflow-hidden bg-black after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(180deg,rgba(0,0,0,0)_50%,rgba(0,0,0,.65))] max-[900px]:aspect-[5/4]" role="button" tabIndex="0" aria-label="Play the showreel" data-embed="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/preview">
+        <div className="reel-frame is-drive group relative aspect-[16/9] cursor-pointer overflow-hidden bg-black [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0 after:pointer-events-none after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(180deg,rgba(0,0,0,0)_50%,rgba(0,0,0,.65))] [.playing&]:after:opacity-0 max-[900px]:aspect-[5/4]" role="button" tabIndex="0" aria-label="Play the showreel" data-embed="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/preview">
           <Image fill sizes="(max-width: 900px) 100vw, 45vw" className="object-cover transition-transform duration-[1400ms] ease-home" src="/assets/img/home/reel-collage.webp" alt="" />
           <span className="absolute start-0 top-0 z-[2] h-1 w-16 bg-red">
           </span>
@@ -144,14 +144,6 @@ export default function AboutMain({ lang }) {
               سبريت للإنتاج الفني — الشوريل
             </span>
           </span>
-          <a className={`${lab} text-mute transition-colors duration-300 hover:text-red-tx`} href="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/view?usp=sharing" target="_blank" rel="noopener">
-            <span data-l="en">
-              Open in new tab ↗
-            </span>
-            <span data-l="ar">
-              افتح في تبويب جديد ↗
-            </span>
-          </a>
         </div>
       </div>
     </div>

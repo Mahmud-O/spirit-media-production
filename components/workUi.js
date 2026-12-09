@@ -58,9 +58,10 @@ export const act =
 /* .reel-frame — poster facade replaced by the player in SiteBehavior */
 export const reelFrame =
   'reel-frame group/reel relative isolate w-full aspect-video cursor-pointer overflow-hidden ' +
+  '[&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0 ' +
   '[background:radial-gradient(60%_90%_at_50%_50%,rgba(227,162,74,.11),transparent_68%),radial-gradient(120%_80%_at_10%_110%,rgba(155,10,17,.13),transparent_60%),var(--color-ink-2)] ' +
   "before:absolute before:inset-[clamp(12px,1.6vw,26px)] before:z-[1] before:pointer-events-none before:border before:border-[rgba(244,241,234,.08)] before:content-[''] " +
-  "after:absolute after:inset-0 after:z-[1] after:bg-[linear-gradient(180deg,rgba(11,11,12,.55),rgba(11,11,12,.16)_42%,rgba(11,11,12,.72))] after:content-[''] after:transition-[background] after:duration-[.8s] after:ease-e2";
+  "after:pointer-events-none after:absolute after:inset-0 after:z-[1] after:bg-[linear-gradient(180deg,rgba(11,11,12,.55),rgba(11,11,12,.16)_42%,rgba(11,11,12,.72))] after:content-[''] after:transition-[background,opacity] after:duration-[.8s] after:ease-e2 [.playing&]:after:opacity-0";
 
 export const reelImg =
   'h-full w-full object-cover transition-[transform,filter] duration-[1.6s,1s] motion-safe:group-hover/reel:scale-[1.035]';
@@ -87,6 +88,10 @@ export const value =
   'grid grid-cols-[auto_minmax(0,.3fr)_minmax(0,1fr)] items-baseline gap-[clamp(18px,3vw,48px)] ' +
   'border-t border-hair-soft py-[clamp(22px,3vw,34px)] last:border-b';
 export const valueN = 'font-ui text-[.7rem] tracking-[.18em] text-red-tx';
+
+/* film-grain overlay used by poster plates */
+export const grain =
+  'pointer-events-none absolute inset-[-50%] z-0 animate-grain opacity-[.045] [background-image:var(--grain)]';
 
 /* .plate — the fallback poster plate */
 export const plate = 'absolute inset-0 grid place-content-center justify-items-center gap-[1.4em] overflow-hidden bg-ink-2';

@@ -409,7 +409,7 @@ export default function HomeMain({ lang }) {
         </div>
       </div>
       <div className={`${rv} ${d[2]} sticky top-[110px] max-[900px]:relative max-[900px]:top-0 max-[900px]:order-[-1]`} data-rv>
-        <div className="reel-frame group relative aspect-video cursor-pointer overflow-hidden bg-black max-[900px]:aspect-[5/4]" role="button" tabIndex="0" aria-label="Play the showreel" data-embed="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/preview">
+        <div className="reel-frame group relative aspect-video cursor-pointer overflow-hidden bg-black [&>iframe]:absolute [&>iframe]:inset-0 [&>iframe]:h-full [&>iframe]:w-full [&>iframe]:border-0 max-[900px]:aspect-[5/4]" role="button" tabIndex="0" aria-label="Play the showreel" data-embed="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/preview">
           <Image fill sizes="(max-width: 900px) 100vw, 45vw" className="object-cover [transition:transform_1.4s_var(--ease-home)] group-hover:[transform:scale(1.035)]" src="/assets/img/home/reel-collage.webp" alt="" />
           <span className="absolute start-0 top-0 z-[2] h-1 w-16 bg-red">
           </span>
@@ -440,14 +440,6 @@ export default function HomeMain({ lang }) {
               سبريت للإنتاج الفني — الشوريل
             </span>
           </span>
-          <a className={`${lab} text-mute transition-colors duration-300 hover:text-red-tx`} href="https://drive.google.com/file/d/1DTrPXx-_U_aVDeWHiOchvrIFyH_ulm0p/view?usp=sharing" target="_blank" rel="noopener">
-            <span data-l="en">
-              Open in new tab ↗
-            </span>
-            <span data-l="ar">
-              افتح في تبويب جديد ↗
-            </span>
-          </a>
         </div>
       </div>
     </div>

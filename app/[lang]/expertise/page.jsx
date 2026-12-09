@@ -19,7 +19,7 @@ export default async function ExpertisePage({ params }) {
   return (
     <>
       <ExpertiseSprite />
-      <Header lang={lang} current="expertise" solid />
+      <Header lang={lang} current="expertise" />
       <ExpertiseMain lang={lang} />
       <Footer lang={lang} />
       <ToTop />
