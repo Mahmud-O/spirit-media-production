@@ -47,7 +47,7 @@
          cover:    'media/ost/my-film.webp',   //     the composer's poster
          composer: { en: 'Composer name', ar: 'اسم مؤلف الموسيقى' },
          listen:   'https://…',
-         tracks:   [{ t: { en: 'Main Title', ar: 'التتر' }, len: '2:41', driveId: 'FILE_ID' }]
+         tracks:   [{ t: { en: 'Main Title', ar: 'التتر' }, len: '2:41', src: 'media/ost/my-film/01-main-title.mp3' }]
        }
      },
 
@@ -100,24 +100,23 @@ export const SPIRIT_WORKS = [
       /* Read off the composer's poster inside the ost folder — the file is
          named "Visba Poster", which is not the composer. */
       composer: { en: 'Mark Milad Boshry', ar: 'مارك ميلاد بشري' },
-      listen: 'https://drive.google.com/drive/folders/1Rjsa2yqg3t7i58_yU6C164j0ztQv917Y',
       tracks: [
-        { t: { en: 'Intro', ar: 'Intro' }, driveId: '1k64OxThz2zR5wE46r9U-XbFXCPd_eK06' },
-        { t: { en: 'Dina Hegab', ar: 'Dina Hegab' }, driveId: '1ZD0CJoItG8fwDL88wvYAaUM6DbYf9HTe' },
-        { t: { en: 'Mohamed Abd El Wahed', ar: 'Mohamed Abd El Wahed' }, driveId: '17wu9gqPjpv2Q4vrkzBRzCrbi4FwWTU6J' },
-        { t: { en: 'Islam Zogmar Intro', ar: 'Islam Zogmar Intro' }, driveId: '1I2KRNGC1PhGZxX8J1NTbmfUqAj2wi6Pu' },
-        { t: { en: 'Basma El Gabry', ar: 'Basma El Gabry' }, driveId: '1kqr9d2AoGEhLAHet02o2f5Eht8NynaRy' },
-        { t: { en: 'Scooter Passion', ar: 'Scooter Passion' }, driveId: '1X2xiSs2zE6jm-YemQmwxvJfFCRAHwg0d' },
-        { t: { en: 'Mohamed Abd El Wahed — Reprise', ar: 'Mohamed Abd El Wahed — Reprise' }, driveId: '1Yh-b2wTfulDGeintPg0mE1REwIwUqbVg' },
-        { t: { en: 'Islam Zogmar', ar: 'Islam Zogmar' }, driveId: '1Ov2_XDh_gDFA5tHiH4HT48cyki2CfIH1' },
-        { t: { en: 'Islam Zogmar — Reprise', ar: 'Islam Zogmar — Reprise' }, driveId: '1QHanWOEuVRTRgSXATeG1Ri2rDkdmBwOk' },
-        { t: { en: 'Girls Go Wheels', ar: 'Girls Go Wheels' }, driveId: '1ukfRmMgpaXCmWHo5WODzfPhOPd2ILJxV' },
-        { t: { en: 'Girls Go Wheels — Reprise', ar: 'Girls Go Wheels — Reprise' }, driveId: '1q1TNaEbtqH9TI5HEKHPLm1fGeK2f2kk7' },
-        { t: { en: 'Cairo Scooter Club', ar: 'Cairo Scooter Club' }, driveId: '1pgPJtbPRBvnWv81RsavDq0Ld3_rkklyb' },
-        { t: { en: 'Cairo Scooter Club — Reprise', ar: 'Cairo Scooter Club — Reprise' }, driveId: '1moD92r6FVcaNbbcfd4BIBgDt9O0JoOD0' },
-        { t: { en: 'Scooter Passion — Reprise', ar: 'Scooter Passion — Reprise' }, driveId: '1jTrTQ6rnHw2KzsV81derletgyY7fjjYd' },
-        { t: { en: 'Intro — Reprise', ar: 'Intro — Reprise' }, driveId: '1ARpkzBGFSgBKBzY8_2w0iYL9n85j8Ta0' },
-        { t: { en: 'Outro', ar: 'Outro' }, driveId: '1pTuN8d2BI1LFFEfkX95AKCHGlcJqz-h6' }
+        { t: { en: 'Intro', ar: 'Intro' }, src: 'media/ost/motorino-the-capital/01-intro.mp3' },
+        { t: { en: 'Dina Hegab', ar: 'Dina Hegab' }, src: 'media/ost/motorino-the-capital/02-dina-hegab.mp3' },
+        { t: { en: 'Mohamed Abd El Wahed', ar: 'Mohamed Abd El Wahed' }, src: 'media/ost/motorino-the-capital/03-mohamed-abd-el-wahed.mp3' },
+        { t: { en: 'Islam Zogmar Intro', ar: 'Islam Zogmar Intro' }, src: 'media/ost/motorino-the-capital/04-islam-zogmar-intro.mp3' },
+        { t: { en: 'Basma El Gabry', ar: 'Basma El Gabry' }, src: 'media/ost/motorino-the-capital/05-basma-el-gabry.mp3' },
+        { t: { en: 'Scooter Passion', ar: 'Scooter Passion' }, src: 'media/ost/motorino-the-capital/06-scooter-passion.mp3' },
+        { t: { en: 'Mohamed Abd El Wahed — Reprise', ar: 'Mohamed Abd El Wahed — Reprise' }, src: 'media/ost/motorino-the-capital/07-mohamed-abd-el-wahed-reprise.mp3' },
+        { t: { en: 'Islam Zogmar', ar: 'Islam Zogmar' }, src: 'media/ost/motorino-the-capital/08-islam-zogmar.mp3' },
+        { t: { en: 'Islam Zogmar — Reprise', ar: 'Islam Zogmar — Reprise' }, src: 'media/ost/motorino-the-capital/09-islam-zogmar-reprise.mp3' },
+        { t: { en: 'Girls Go Wheels', ar: 'Girls Go Wheels' }, src: 'media/ost/motorino-the-capital/10-girls-go-wheels.mp3' },
+        { t: { en: 'Girls Go Wheels — Reprise', ar: 'Girls Go Wheels — Reprise' }, src: 'media/ost/motorino-the-capital/11-girls-go-wheels-reprise.mp3' },
+        { t: { en: 'Cairo Scooter Club', ar: 'Cairo Scooter Club' }, src: 'media/ost/motorino-the-capital/12-cairo-scooter-club.mp3' },
+        { t: { en: 'Cairo Scooter Club — Reprise', ar: 'Cairo Scooter Club — Reprise' }, src: 'media/ost/motorino-the-capital/13-cairo-scooter-club-reprise.mp3' },
+        { t: { en: 'Scooter Passion — Reprise', ar: 'Scooter Passion — Reprise' }, src: 'media/ost/motorino-the-capital/14-scooter-passion-reprise.mp3' },
+        { t: { en: 'Intro — Reprise', ar: 'Intro — Reprise' }, src: 'media/ost/motorino-the-capital/15-intro-reprise.mp3' },
+        { t: { en: 'Outro', ar: 'Outro' }, src: 'media/ost/motorino-the-capital/16-outro.mp3' }
       ]
     },
     gallery: [
@@ -281,31 +280,30 @@ export const SPIRIT_WORKS = [
       cover: 'media/ost/ali-ismail.webp',
       /* Credited on the poster as Composer. */
       composer: { en: 'Mark Milad Bushra', ar: 'مارك ميلاد بشري' },
-      listen: 'https://drive.google.com/drive/folders/10baWoDlxzBSDngJaBshtqKA76aUWc6Ku',
       /* Track names exactly as the client named the files; he has not supplied
          Arabic titles, so both languages carry his own spelling. */
       tracks: [
-        { t: { en: 'Leih Tetsha2em', ar: 'Leih Tetsha2em' }, driveId: '1j_XCfr12inP3C3RbYvzIX0qNQFY1tQWR' },
-        { t: { en: 'Ali Ismail (Main Theme)', ar: 'Ali Ismail (Main Theme)' }, driveId: '1cjqppZNAtUjyb_eXzP8rh3Iq9Jgz_grt' },
-        { t: { en: 'Archive', ar: 'Archive' }, driveId: '12bWNn5DLrsru45G2ZWm3yfwh2G8e5un8' },
-        { t: { en: 'Albi Tabb', ar: 'Albi Tabb' }, driveId: '19Cx8FCRhCu7_KkoETy_dnO0luY7X7HXB' },
-        { t: { en: 'Falling in Love', ar: 'Falling in Love' }, driveId: '1HdIWpC0WQVCeq20b6zI_BQMcYdc0mtTn' },
-        { t: { en: 'Autumn Leaves', ar: 'Autumn Leaves' }, driveId: '1yyraFqvBFG-WVZTn1VSAMZlGI-8Iwwkn' },
-        { t: { en: 'Andrea Rider', ar: 'Andrea Rider' }, driveId: '1bo8m26sd4H8Obvh969cUtdFj2eehnCvi' },
-        { t: { en: 'Sawret 23 Yolio', ar: 'Sawret 23 Yolio' }, driveId: '1mm52lzkYs9I5xP3Zxbe6tHJlL1whd1Sc' },
-        { t: { en: 'Patriot', ar: 'Patriot' }, driveId: '1h1EKj-ver7x00REeCjUsmomsa7EipSGq' },
-        { t: { en: 'Mohamed el Shoga3i', ar: 'Mohamed el Shoga3i' }, driveId: '1HpFYG21jC7thVs_QskGTd0KCLzcQoP9f' },
-        { t: { en: '3edwan 56', ar: '3edwan 56' }, driveId: '1lrqY8z68rvnRD8Vth5fZvUeDZyFSbpx0' },
-        { t: { en: 'El Solasi el Mare7', ar: 'El Solasi el Mare7' }, driveId: '1DNjmCHnjgxu_U2tWmXBgnAxSQsFCo7qO' },
-        { t: { en: 'El Solasi el Mare7 Continued', ar: 'El Solasi el Mare7 Continued' }, driveId: '1BYdGR37bQ_rlFu8mBMiElNzziDiq2spK' },
-        { t: { en: 'Nakset 67', ar: 'Nakset 67' }, driveId: '1GQJ3v6cKV-9rtpBCuwI0eJprW1-aIhiE' },
-        { t: { en: 'Sot el moqawma', ar: 'Sot el moqawma' }, driveId: '1Q3wwj1eYyrhB4gOfu_eWNgS1CEBfeea5' },
-        { t: { en: '5etab Abd el Nasser', ar: '5etab Abd el Nasser' }, driveId: '1HBy0RqgbOJ7uedSgEJglTaDR2Q52mycY' },
-        { t: { en: 'Naksa Se7eya', ar: 'Naksa Se7eya' }, driveId: '1cR8fNFcEWqjy98up3uDxb1_4d0O4H4Bq' },
-        { t: { en: "Andrea's Death", ar: "Andrea's Death" }, driveId: '1_VYQetQnHYsV9ENCcda7D8MLsSIt2U5c' },
-        { t: { en: 'October 73', ar: 'October 73' }, driveId: '1yUYv12O6cTDYV6hCLR3w2E0i2mLubwuX' },
-        { t: { en: 'Finale', ar: 'Finale' }, driveId: '1ZjsCQn_0l0bR271oYiKUE9jrAnjNv73T' },
-        { t: { en: 'Sax Ending', ar: 'Sax Ending' }, driveId: '1WI0Kk7XteKxkHBPIcpmPyAVzFjHnpT48' }
+        { t: { en: 'Leih Tetsha2em', ar: 'Leih Tetsha2em' }, src: 'media/ost/ali-ismail/01-leih-tetsha2em.mp3' },
+        { t: { en: 'Ali Ismail (Main Theme)', ar: 'Ali Ismail (Main Theme)' }, src: 'media/ost/ali-ismail/02-ali-ismail-main-theme.mp3' },
+        { t: { en: 'Archive', ar: 'Archive' }, src: 'media/ost/ali-ismail/03-archive.mp3' },
+        { t: { en: 'Albi Tabb', ar: 'Albi Tabb' }, src: 'media/ost/ali-ismail/04-albi-tabb.mp3' },
+        { t: { en: 'Falling in Love', ar: 'Falling in Love' }, src: 'media/ost/ali-ismail/05-falling-in-love.mp3' },
+        { t: { en: 'Autumn Leaves', ar: 'Autumn Leaves' }, src: 'media/ost/ali-ismail/06-autumn-leaves.mp3' },
+        { t: { en: 'Andrea Rider', ar: 'Andrea Rider' }, src: 'media/ost/ali-ismail/07-andrea-rider.mp3' },
+        { t: { en: 'Sawret 23 Yolio', ar: 'Sawret 23 Yolio' }, src: 'media/ost/ali-ismail/08-sawret-23-yolio.mp3' },
+        { t: { en: 'Patriot', ar: 'Patriot' }, src: 'media/ost/ali-ismail/09-patriot.mp3' },
+        { t: { en: 'Mohamed el Shoga3i', ar: 'Mohamed el Shoga3i' }, src: 'media/ost/ali-ismail/10-mohamed-el-shoga3i.mp3' },
+        { t: { en: '3edwan 56', ar: '3edwan 56' }, src: 'media/ost/ali-ismail/11-3edwan-56.mp3' },
+        { t: { en: 'El Solasi el Mare7', ar: 'El Solasi el Mare7' }, src: 'media/ost/ali-ismail/12-el-solasi-el-mare7.mp3' },
+        { t: { en: 'El Solasi el Mare7 Continued', ar: 'El Solasi el Mare7 Continued' }, src: 'media/ost/ali-ismail/13-el-solasi-el-mare7-continued.mp3' },
+        { t: { en: 'Nakset 67', ar: 'Nakset 67' }, src: 'media/ost/ali-ismail/14-nakset-67.mp3' },
+        { t: { en: 'Sot el moqawma', ar: 'Sot el moqawma' }, src: 'media/ost/ali-ismail/15-sot-el-moqawma.mp3' },
+        { t: { en: '5etab Abd el Nasser', ar: '5etab Abd el Nasser' }, src: 'media/ost/ali-ismail/16-5etab-abd-el-nasser.mp3' },
+        { t: { en: 'Naksa Se7eya', ar: 'Naksa Se7eya' }, src: 'media/ost/ali-ismail/17-naksa-se7eya.mp3' },
+        { t: { en: "Andrea's Death", ar: "Andrea's Death" }, src: 'media/ost/ali-ismail/18-andrea-s-death.mp3' },
+        { t: { en: 'October 73', ar: 'October 73' }, src: 'media/ost/ali-ismail/19-october-73.mp3' },
+        { t: { en: 'Finale', ar: 'Finale' }, src: 'media/ost/ali-ismail/20-finale.mp3' },
+        { t: { en: 'Sax Ending', ar: 'Sax Ending' }, src: 'media/ost/ali-ismail/21-sax-ending.mp3' }
       ]
     },
     gallery: [

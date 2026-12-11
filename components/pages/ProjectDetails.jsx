@@ -283,24 +283,17 @@ function ProjectSoundtrack({ soundtrack, project, lang }) {
           {tracks.length > 0 && <TrackList tracks={tracks} lang={lang} title={title} />}
         </div>
       </div>
-      {soundtrack.listen && (
-        <iframe
-          className="mt-[clamp(20px,3vw,32px)] h-[420px] w-full border border-hair-soft bg-ink-2"
-          src={embedPath(soundtrack.listen)}
-          title={lang === 'ar' ? `كل مقطوعات ${title} على Google Drive` : `All ${title} tracks on Google Drive`}
-          loading="lazy"
-          allow="autoplay; fullscreen"
-        />
-      )}
     </div>
   );
 }
 
 function TrackButton({ track, index, lang }) {
   const trackTitle = localized(track.t, lang);
-  const source = track.driveId
-    ? `https://drive.google.com/file/d/${encodeURIComponent(track.driveId)}/preview?autoplay=1`
-    : '';
+  const source = track.src
+    ? mediaPath(track.src)
+    : track.driveId
+      ? `https://drive.google.com/uc?export=download&id=${encodeURIComponent(track.driveId)}`
+      : '';
   return (
     <li className="border-b border-[rgba(196,16,29,.26)] font-ui text-[.9rem] text-t-70 rtl:font-ar">
       <button
@@ -326,12 +319,11 @@ function TrackList({ tracks, lang, title }) {
       <ol className="m-0 mb-[1.2em] list-none p-0">
         {tracks.map((track, index) => <TrackButton key={`${localized(track.t, lang)}-${index}`} track={track} index={index} lang={lang} />)}
       </ol>
-      <iframe
-        className="mt-[18px] h-[150px] w-full border-0 bg-ink-2 [&[hidden]]:hidden"
+      <audio
+        className="mt-[18px] w-full [&[hidden]]:hidden"
         data-ost-player=""
-        title={lang === 'ar' ? `مشغل الموسيقى التصويرية: ${title}` : `${title} soundtrack player`}
-        allow="autoplay; fullscreen"
-        loading="lazy"
+        controls
+        preload="metadata"
         hidden
       />
       <p
@@ -339,10 +331,10 @@ function TrackList({ tracks, lang, title }) {
         data-ost-status=""
         role="status"
         aria-live="polite"
-        data-error-en="This track player could not be loaded. Try opening the soundtrack folder in Google Drive."
-        data-error-ar="تعذر تحميل مشغل هذه المقطوعة. جرّب فتح مجلد الموسيقى على Google Drive."
+        data-error-en="This track could not be played. Please try again later."
+        data-error-ar="تعذر تشغيل هذه المقطوعة. حاول مرة أخرى لاحقًا."
       >
-        <LocalizedText en="Choose a track to load its player here." ar="اختر مقطوعة لعرض مشغلها هنا." />
+        <LocalizedText en="Choose a track to play it here." ar="اختر مقطوعة لتشغيلها هنا." />
       </p>
     </>
   );

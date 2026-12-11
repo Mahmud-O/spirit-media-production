@@ -103,11 +103,11 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
     <header className={headerClass} id="nav">
       <div className={`${wrapClass} ${navClass}`}>
         <Link
-          className="me-auto block shrink-0 leading-none transition-opacity duration-300 hover:opacity-[.78] rtl:flex-row rtl:[direction:ltr]"
+          className="me-auto ltr:pl-22 block shrink-0 leading-none transition-opacity duration-300 hover:opacity-[.78]"
           href={`/${lang}`}
           aria-label="Spirit Media Production"
         >
-          <span className="flex items-center gap-[.72em]">
+          <span dir="ltr" className="flex items-center gap-[.72em]">
             <Image
               src="/assets/img/logo-mark.svg"
               width={818}

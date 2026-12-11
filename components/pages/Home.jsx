@@ -62,11 +62,6 @@ const indBase =
 const dnaHead =
   'grid grid-cols-[minmax(0,1fr)_auto] items-end gap-10 max-[900px]:grid-cols-1';
 
-const emblem =
-  'relative z-[1] aspect-square w-[clamp(130px,16vw,210px)] rounded-full ' +
-  '[background:radial-gradient(circle,rgba(11,11,12,.85)_55%,transparent_72%)] ' +
-  '[&_svg]:h-full [&_svg]:w-full [&_svg]:overflow-visible max-[900px]:order-[-1] max-[900px]:w-[120px]';
-
 const vmGrid =
   'mt-[clamp(56px,7vw,96px)] grid grid-cols-2 border-y border-line max-[900px]:grid-cols-1';
 
@@ -123,9 +118,6 @@ const signP =
 const slashTr = 'end-0 top-0 [transform:scaleY(-1)] rtl:[transform:scale(-1,-1)]';
 const slashBl = 'bottom-0 start-0 [transform:scaleX(-1)] rtl:[transform:none]';
 
-const cornerCut =
-  'absolute bottom-0 end-0 z-[1] h-[46%] w-[34%] rtl:[transform:scaleX(-1)] ' +
-  '[background:linear-gradient(135deg,transparent_49.4%,var(--color-red)_49.5%,var(--color-red-deep)_63%,transparent_63.1%)]';
 
 const indGrid =
   'mt-[clamp(48px,6vw,80px)] grid grid-cols-5 border-t border-line max-[1100px]:grid-cols-3 max-[700px]:grid-cols-2';
@@ -240,9 +232,19 @@ export default function HomeMain({ lang }) {
       <main id="top">
 <section className="relative isolate grid min-h-svh place-items-center overflow-hidden bg-[#070708]">
   <div className="absolute inset-0 -z-[2]" aria-hidden="true">
-    {/* The looping hero film was never delivered; until it is, the approved
-        poster stands in as the still (no 404s for missing video files). */}
-    <Image fill priority sizes="100vw" className="bg-[#070708] object-cover" src="/assets/img/home/hero-poster.webp" alt="" />
+    {/* Looping hero film (Pexels 12991847, free license); poster is a frame
+        from the same clip so there is no visual jump when playback starts.
+        SiteBehavior holds it still for reduced-motion users. */}
+    <video
+      className="hero-bg-video h-full w-full bg-[#070708] object-cover"
+      src="/media/hero.mp4"
+      poster="/assets/img/home/hero-video-poster.webp"
+      autoPlay
+      muted
+      loop
+      playsInline
+      preload="auto"
+    />
   </div>
   <div className="pointer-events-none absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(7,7,8,.55),rgba(7,7,8,.25)_55%,rgba(7,7,8,.35)),linear-gradient(180deg,rgba(7,7,8,.45),transparent_30%,transparent_70%,rgba(7,7,8,.85))]" aria-hidden="true">
   </div>
@@ -447,9 +449,7 @@ export default function HomeMain({ lang }) {
 </section>
 <section className={`${sec} relative overflow-hidden border-t border-line`} id="dna">
   <figure className={cornerImg} aria-hidden="true">
-    <Image fill sizes="(max-width: 900px) 100vw, 54vw" src="/assets/img/home/dna.webp" alt="" />
-    <span className={cornerCut}>
-    </span>
+    <Image fill sizes="(max-width: 900px) 100vw, 54vw" className="rtl:[transform:scaleX(-1)]" src="/assets/img/home/dna-photo.webp" alt="" />
   </figure>
   <div className={`${wrap} relative z-[1]`}>
     <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
@@ -486,19 +486,6 @@ export default function HomeMain({ lang }) {
         <p className={`${lead} mt-[22px]`} data-l="ar">
           نؤمن بأن لكل قصة قيمة تستحق أن تُروى، ولهذا نحوّل الأفكار إلى أعمال بصرية تلامس المشاعر، وتحفظ التاريخ، وتُلهم المستقبل.
         </p>
-      </div>
-      <div className={`${emblem} ${rv} ${d[2]}`} data-rv aria-hidden="true">
-        <svg viewBox="0 0 200 200">
-          <g fill="none" stroke="#F4F1EA" strokeWidth="1.2" opacity=".9">
-            <circle cx="100" cy="100" r="92" strokeDasharray="2 6" />
-            <circle cx="100" cy="100" r="74" />
-          </g>
-          <path d="M100 8v20M100 172v20M8 100h20M172 100h20" stroke="#C4101D" strokeWidth="2" />
-          <path d="M34 100c18-28 42-40 66-40s48 12 66 40c-18 28-42 40-66 40s-48-12-66-40Z" fill="none" stroke="#F4F1EA" strokeWidth="1.8" />
-          <circle cx="100" cy="100" r="25" fill="#C4101D" />
-          <circle cx="100" cy="100" r="11" fill="#0B0B0C" />
-          <circle cx="93" cy="93" r="4" fill="#F4F1EA" />
-        </svg>
       </div>
     </div>
     <div className={vmGrid}>
@@ -747,9 +734,7 @@ export default function HomeMain({ lang }) {
 </section>
 <section className={`${sec} relative overflow-hidden border-t border-line`} id="industries">
   <figure className={cornerImg} aria-hidden="true">
-    <Image fill sizes="(max-width: 900px) 100vw, 54vw" src="/assets/img/home/industries.webp" alt="" />
-    <span className={cornerCut}>
-    </span>
+    <Image fill sizes="(max-width: 900px) 100vw, 54vw" className="rtl:[transform:scaleX(-1)]" src="/assets/img/home/industries-photo.webp" alt="" />
   </figure>
   <div className={`${wrap} relative z-[1]`}>
     <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
@@ -934,11 +919,7 @@ export default function HomeMain({ lang }) {
   </div>
 </section>
 <section className={`${sec} relative overflow-hidden border-t border-line`} id="why">
-  <figure className={cornerImg} aria-hidden="true">
-    <Image fill sizes="(max-width: 900px) 100vw, 54vw" className="[object-position:center_75%]" src="/assets/img/home/why.webp" alt="" />
-    <span className={cornerCut}>
-    </span>
-  </figure>
+  
   <div className={`${wrap} relative z-[1]`}>
     <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">
@@ -1101,6 +1082,9 @@ export default function HomeMain({ lang }) {
   </div>
 </section>
 <section className={`${sec} relative overflow-hidden border-t border-line`} id="expertise">
+  <figure className={cornerImg} aria-hidden="true">
+    <Image fill sizes="(max-width: 900px) 100vw, 54vw" className="rtl:[transform:scaleX(-1)]" src="/assets/img/home/why-photo.webp" alt="" />
+  </figure>
   <div className={`${wrap} relative z-[1]`}>
     <div className={`${tag} ${lab} ${rv} mb-7`} data-rv>
       <span data-l="en">

@@ -43,6 +43,36 @@ export default function SiteBehavior({ scope = 'home' }) {
       });
     }
 
+    /* hero background film: hold a still frame for reduced-motion users,
+       otherwise only play while the hero is on screen */
+    const heroVideo = document.querySelector('.hero-bg-video');
+    if (heroVideo) {
+      if (reduce) {
+        heroVideo.autoplay = false;
+        const holdStill = () => {
+          heroVideo.pause();
+          try {
+            heroVideo.currentTime = 5.5;
+          } catch {
+            /* metadata not ready yet; loadedmetadata handler retries */
+          }
+        };
+        if (heroVideo.readyState >= 1) holdStill();
+        else heroVideo.addEventListener('loadedmetadata', holdStill, { once: true });
+        cleanups.push(() => heroVideo.removeEventListener('loadedmetadata', holdStill));
+      } else if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          ([entry]) => {
+            if (entry.isIntersecting) heroVideo.play().catch(() => {});
+            else heroVideo.pause();
+          },
+          { threshold: 0 }
+        );
+        io.observe(heroVideo);
+        cleanups.push(() => io.disconnect());
+      }
+    }
+
     /* every [data-scroll="#id"] button scrolls to its target */
     document.querySelectorAll('[data-scroll]').forEach((button) => {
       const onClick = () => {
@@ -245,7 +275,14 @@ export default function SiteBehavior({ scope = 'home' }) {
       document.documentElement.style.overflow = '';
     });
 
-    /* soundtrack: load the selected Drive preview in-page */
+    /* soundtrack: native in-site playback, one track at a time; clicking the
+       current track toggles play/pause, the row icon follows playback state */
+    const OST_PLAY_D = 'M8 5v14l11-7z';
+    const OST_PAUSE_D = 'M7 5h3.5v14H7zM13.5 5H17v14h-3.5z';
+    const ostIcon = (btn, playing) => {
+      const path = btn && btn.querySelector('svg path');
+      if (path) path.setAttribute('d', playing ? OST_PAUSE_D : OST_PLAY_D);
+    };
     const onTrack = (event) => {
       const button = event.target.closest('button[data-src]');
       if (!button) return;
@@ -256,27 +293,69 @@ export default function SiteBehavior({ scope = 'home' }) {
       const source = button.getAttribute('data-src');
       if (!player || !source) return;
       const name = button.getAttribute('data-track-name') || '';
-      player.title = `${name} player`;
-      player.onerror = () => {
-        if (!status) return;
-        const l = document.documentElement.lang === 'ar' ? 'ar' : 'en';
-        status.textContent = status.getAttribute(`data-error-${l}`);
-        status.setAttribute('aria-invalid', 'true');
+      const l = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+      const mark = (current, playing) => {
+        body.querySelectorAll('button[data-src]').forEach((option) => {
+          const on = option === current;
+          option.setAttribute('aria-current', on ? 'true' : 'false');
+          ostIcon(option, on && playing);
+        });
       };
+      if (player.dataset.src === source) {
+        if (player.paused) {
+          player.play().catch(() => {});
+          mark(button, true);
+        } else {
+          player.pause();
+          mark(button, false);
+        }
+        return;
+      }
+      player.dataset.src = source;
       player.src = source;
       player.hidden = false;
-      body.querySelectorAll('button[data-src]').forEach((option) => {
-        const selected = option === button;
-        option.setAttribute('aria-current', selected ? 'true' : 'false');
-      });
+      mark(button, true);
       if (status) {
-        status.textContent =
-          (document.documentElement.lang === 'ar' ? 'المقطوعة المحددة: ' : 'Selected track: ') + name;
+        status.textContent = (l === 'ar' ? 'المقطوعة قيد التشغيل: ' : 'Now playing: ') + name;
         status.removeAttribute('aria-invalid');
       }
+      player.play().catch(() => ostIcon(button, false));
     };
     document.addEventListener('click', onTrack);
     cleanups.push(() => document.removeEventListener('click', onTrack));
+    document.querySelectorAll('[data-ost]').forEach((body) => {
+      const player = body.querySelector('[data-ost-player]');
+      const status = body.querySelector('[data-ost-status]');
+      if (!player) return;
+      const buttons = () => body.querySelectorAll('button[data-src]');
+      const clearState = () => {
+        buttons().forEach((option) => {
+          option.setAttribute('aria-current', 'false');
+          ostIcon(option, false);
+        });
+      };
+      const onPause = () => {
+        const current = body.querySelector('button[data-src][aria-current="true"]');
+        ostIcon(current, false);
+      };
+      const onEnded = () => clearState();
+      const onError = () => {
+        clearState();
+        delete player.dataset.src;
+        if (!status) return;
+        const l = document.documentElement.lang === 'ar' ? 'ar' : 'en';
+        status.textContent = status.getAttribute(`data-error-${l}`) || '';
+        status.setAttribute('aria-invalid', 'true');
+      };
+      player.addEventListener('pause', onPause);
+      player.addEventListener('ended', onEnded);
+      player.addEventListener('error', onError);
+      cleanups.push(() => {
+        player.removeEventListener('pause', onPause);
+        player.removeEventListener('ended', onEnded);
+        player.removeEventListener('error', onError);
+      });
+    });
 
     /* landing on /work#band-full|post|support once the page has rendered */    const bandLanding = () => {
       if (scope !== 'work') return undefined;
