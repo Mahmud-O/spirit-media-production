@@ -277,7 +277,7 @@ export default function AboutMain({ lang }) {
       </a>
       <a className={`group relative flex flex-col gap-3 border-b border-line pb-7 after:absolute after:start-0 after:-bottom-px after:h-0.5 after:w-0 after:bg-red after:transition-[width] after:duration-[600ms] after:ease-home after:content-[''] hover:after:w-full ${rv} ${d[2]}`} href={`/${lang}/work#band-support`} data-rv>
         <figure className="relative m-0 mb-2.5 aspect-[16/10] overflow-hidden bg-ink-3 [clip-path:polygon(0_0,100%_0,100%_86%,88%_100%,0_100%)]">
-          <Image fill sizes="(max-width: 1100px) 50vw, 33vw" className="object-cover transition-transform duration-[1200ms] ease-home group-hover:scale-[1.04]" src="/assets/img/div/03-support.webp" alt="" />
+          <Image fill sizes="(max-width: 1100px) 50vw, 33vw" className="object-cover transition-transform duration-[1200ms] ease-home group-hover:scale-[1.04]" src="/assets/img/div/03-support-dark.webp" alt="" />
         </figure>
         <span className="font-[Archivo,system-ui,sans-serif] text-[.9rem] font-bold tracking-[.12em] text-red [font-stretch:125%]">
           03

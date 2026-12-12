@@ -14,6 +14,10 @@ const LEGACY = {
 // routes (/en/work/<slug>), so forward the query form instead of breaking it.
 const PROJECT_PATH = /^\/(en|ar)\/work$/;
 
+// 'The Story of a Song' was split into four standalone projects (Dec 2026);
+// its old series URL forwards to the first episode.
+const SERIES_PATH = /^\/(en|ar)\/work\/hekayet-oghneya$/;
+
 export function middleware(req) {
   const { pathname } = req.nextUrl;
 
@@ -24,6 +28,13 @@ export function middleware(req) {
     // The redirect depends on Accept-Language, so caches must key on it too.
     res.headers.set('Vary', 'Accept-Language');
     return res;
+  }
+
+  const series = pathname.match(SERIES_PATH);
+  if (series) {
+    const url = req.nextUrl.clone();
+    url.pathname = `/${series[1]}/work/wah-ya-abd-el-wadoud`;
+    return NextResponse.redirect(url);
   }
 
   const project = pathname.match(PROJECT_PATH);
@@ -55,5 +66,6 @@ export const config = {
     '/contact.html',
     '/work.html',
     '/:lang(en|ar)/work',
+    '/:lang(en|ar)/work/hekayet-oghneya',
   ],
 };

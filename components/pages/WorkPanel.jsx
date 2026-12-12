@@ -185,7 +185,11 @@ function panelCards({ p, lang, href, hero, g, tall, sq, thumbAspect, thumbClass,
   if (p.promo) {
     cards.push(
       <CardLink key="promo" label={txt(actionLabels.promo, lang)} to={href + '#promo'} tall={tall} thumbClass={thumbClass}>
-        <ThumbImage src={pick(g.slice(1).concat(p.tiles || [], [hero]))} />
+        {p.promoImg ? (
+          <PlainImage src={p.promoImg} />
+        ) : (
+          <ThumbImage src={pick(g.slice(1).concat(p.tiles || [], [hero])) || hero} />
+        )}
         <span className={pnPlayCls} aria-hidden="true" />
       </CardLink>
     );

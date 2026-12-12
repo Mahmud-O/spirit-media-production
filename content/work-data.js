@@ -90,7 +90,7 @@ export const SPIRIT_WORKS = [
       ar: 'يسلط هذا الفيلم الوثائقي الضوء على «ثورة السكوتر في مصر» كحل عملي ومبتكر للهروب من أزمة الازدحام المروري الخانق في الشوارع المصرية. يستعرض الفيلم تجارب حقيقية لأشخاص من فئات مجتمعية وأعمار مختلفة قرروا التخلي عن السيارات والاعتماد على السكوتر لتوفير الوقت والجهد والمال بشكل ملحوظ مقارنة بوسائل الانتقال التقليدية. كما يرصد الفيلم تطور هذه الثقافة لتتحول من مجرد رغبة فردية في الانتقال السريع إلى مجتمعات ومنظومة متكاملة عبر أندية متخصصة مثل «كايرو سكوتر كلوب». تركز هذه الأندية على نشر ثقافة القيادة الآمنة والملتزمة بالقواعد المرورية في الشارع المصري، مع السعي لكسر الحواجز والأفكار النمطية الاجتماعية المرتبطة بقيادة الدراجات النارية في مصر. إنه فيلم يوثق رحلة البحث عن الحرية والراحة والعملية وسط زحام العاصمة.'
     },
     note:  { en: 'First production made entirely in-house.', ar: 'أول إنتاج خاص بالكامل للشركة.' },
-    image: 'media/stills/motorino-01.webp',
+    image: 'media/stills/motorino-frame.webp',
     watch: 'https://drive.google.com/file/d/1H-jftYPGVE1UVdj3kHdWYjKyIBjhln9h/view',
     embed: 'https://drive.google.com/file/d/1H-jftYPGVE1UVdj3kHdWYjKyIBjhln9h/preview',
     promo: 'https://drive.google.com/file/d/1BQESneEurljarXQEXU9CNCNHfXekuupE/view',
@@ -183,7 +183,7 @@ export const SPIRIT_WORKS = [
        (1920x1080, Drive 1LyZ…). Cropped to the layout and resized, nothing else —
        no grade, no retouch. Every frame carries the الجزيرة الوثائقية bug bottom
        right, because the master does; it has been left exactly where it sits. */
-    image: 'media/stills/ghareeb-el-dar-01.webp',
+    image: 'media/stills/ghareeb-el-dar-frame.webp',
     poster: 'media/posters/ghareeb-el-dar.webp',
     watch: 'https://www.youtube.com/watch?v=QESqpHQxNaY',
     embed: 'https://www.youtube-nocookie.com/embed/QESqpHQxNaY',
@@ -225,7 +225,7 @@ export const SPIRIT_WORKS = [
     /* Frames are the client's own graded selects from the film's Drive folder
        (khedr stills/select), resized only — no grade, no retouch. This master
        carries no broadcaster bug. */
-    image: 'media/stills/al-khidr-hussein-01.webp',
+    image: 'media/stills/al-khidr-hussein-frame.webp',
     /* The client's poster file is 7680x4320 key art, not a portrait one-sheet;
        kept at its own ratio rather than cropped to look like the others. */
     poster: 'media/posters/al-khidr-hussein.webp',
@@ -270,7 +270,7 @@ export const SPIRIT_WORKS = [
     },
     /* The client's own graded selects from the film's Drive folder (ali stills),
        resized only — no grade, no retouch. No broadcaster bug on this master. */
-    image: 'media/stills/ali-ismail-01.webp',
+    image: 'media/stills/ali-ismail-frame.webp',
     /* Two one-sheets, Arabic and English, both 4125x5597. Each reader gets their own. */
     poster: { en: 'media/posters/ali-ismail-en.webp', ar: 'media/posters/ali-ismail-ar.webp' },
     watch: 'https://www.youtube.com/watch?v=fM2QMhlQE0c',
@@ -318,66 +318,111 @@ export const SPIRIT_WORKS = [
     /* drive 1dV94WHD21lkT0g1GnLuj7QZGdP8wkqEe — feature is 1.99 GB. */
   },
   {
-    id: 'hekayet-oghneya',
-    /* episode stills from Omar's 7kayet o3nya folders, resize only */ hero: 'media/stills/hekaya-hero.webp',
-    year: 2021,                    // every one of the client's four summary files is named "…٢٠٢١"
+    id: 'wah-ya-abd-el-wadoud',
+    /* Standalone since Dec 2026: was episode 1 of the 'The Story of a Song'
+       series entry. Poster is the episode's own sheet; hero is a frame
+       grabbed from its promo (the letter). */
+    hero: 'media/stills/wah-ya-abd-el-wadoud-hero.webp',
+    year: 2021,
     division: 'full',
-    title:    { en: 'The Story of a Song', ar: 'حكاية أغنية' },
-    category: { en: 'Documentary Series · Four Episodes', ar: 'سلسلة وثائقية · أربع حلقات' },
-    /* Read off all four episode sheets: إنتاج الجزيرة الوثائقية with the Spirit
-       mark beside it under منتج منفذ. Stated as the sheets state it. */
+    title:    { en: 'Wah Ya Abd El-Wadoud', ar: 'واه يا عبد الودود' },
+    category: { en: 'Documentary', ar: 'فيلم وثائقي' },
     role:     { en: 'Executive Production — for Al Jazeera Documentary', ar: 'منتج منفذ — لصالح الجزيرة الوثائقية' },
     desc: {
-      en: 'Four films, four songs that outlived the moment that made them — a wartime message from a father to his son, a song written to save a film, a studio accident, and a complaint overheard at a post office.',
-      ar: 'أربعة أفلام، وأربع أغنيات تجاوزت اللحظة التي وُلدت فيها — رسالة أب إلى ابنه على الجبهة، وأغنية كُتبت لإنقاذ فيلم، ومصادفة في استوديو، وشكوى ساعي بريد.'
+      en: 'Negm wrote it, Sheikh Imam sang it — a father on the Nile writing to his son at the front after 1967.',
+      ar: 'كتبها نجم وغنّاها الشيخ إمام — رسالة أب صعيدي إلى ابنه على الجبهة بعد نكسة 1967.'
     },
-    /* The client's four summary files, each under its episode title. */
     synopsis: {
-      en: '<b>Wah Ya Abd El-Wadoud.</b> The documentary tells the story of a song born out of the shock of the 1967 defeat, which went on to become a powerful popular voice of resistance and hope during one of the most difficult periods in modern Egyptian history. The film explores how poet Ahmed Fouad Negm wrote the lyrics, while Sheikh Imam composed and performed the song as a moving message from a father in Upper Egypt to his son stationed at the front, urging him to stand firm, remain resilient, and never surrender. As the song spread, its story transcended the father and son, becoming a symbol of every Egyptian soldier who continued to resist despite defeat. With the War of Attrition and later the October Victory, it became the voice of a generation that refused to let defeat define its future. <b>Zeina Zeina.</b> The documentary takes audiences behind the scenes of the unusual and inspiring story behind the creation of one of the timeless songs in Egyptian cinema — born unexpectedly as a creative solution to an unforeseen production crisis. The film explores the making of “Enta Habibi” in 1956 and how its producer and star, Farid Al Atrash, faced a problem when he discovered that the film did not reach the required weight of film stock. Through archival materials, the documentary reveals how Farid Al Atrash, lyricist Mahmoud Fahmy Ibrahim, and director Youssef Chahine came together to create the song and integrate it into the film’s narrative, set during a Nubian wedding celebration featuring Shadia. <b>Ma Tezawqini Ya Mama.</b> The documentary tells the story behind one of Maha Sabry’s most famous songs, exploring the unusual circumstances surrounding its creation — a meeting that brought together Maha Sabry’s distinctive voice, the talent of then-young composer Baligh Hamdi, and the words of poet Abdel Rahman El-Khamissy. The film explores the different accounts surrounding the song’s creation, and traces how a simple coincidence brought together three remarkable talents, resulting in a song that became part of Egypt’s musical memory. <b>El-Postagiyya Eshtakou.</b> The documentary explores the inspiring story behind the timeless Egyptian song composed by Mohamed Abdel Wahab and performed by Raga’a Abdo in the mid-1940s, and how the idea emerged from a spontaneous incident witnessed by writer Abou El-Soud El-Ebiary, inspired by the complaint of a real postal worker overwhelmed by letters addressed to Badi’a Masabni. The film also sheds light on the political challenges the song faced after 1952, when it was temporarily banned from radio after its lyrics were misinterpreted, and on the secret behind its presence in Arab cultural memory for more than eighty years.',
-      ar: '<b>واه يا عبد الودود.</b> يتناول الفيلم حكاية أغنية وُلدت من رحم صدمة نكسة 1967، وتحولت إلى صوت شعبي للمقاومة واستعادة الأمل في واحدة من أصعب اللحظات في التاريخ المصري. يرصد الفيلم كيف صاغ الشاعر أحمد فؤاد نجم كلمات الأغنية، ولحنها وأداها الشيخ إمام، في صورة رسالة مؤثرة من أب صعيدي إلى ابنه المرابط على الجبهة، تحثه على الثبات والصمود ورفض الاستسلام. ومع حرب الاستنزاف ثم انتصار أكتوبر، أصبحت صوتًا لجيل رفض أن تكون الهزيمة نهايته. <b>زينة زينة.</b> يأخذك الفيلم إلى الكواليس الغريبة والمُلهمة وراء ولادة إحدى الأغاني الخالدة في ذاكرة السينما المصرية، والتي وُلدت في الأساس كحل مبتكر لأزمة إنتاجية غير متوقعة. يروي الفيلم كواليس إنتاج فيلم «إنت حبيبي» عام 1956، وكيف واجه المنتج وبطل الفيلم فريد الأطرش أزمة بعد اكتشاف أن مدة الفيلم لم تحقق الوزن المطلوب لشريط السينما، وكيف اجتمع مع الشاعر محمود فهمي إبراهيم والمخرج يوسف شاهين لصناعة الأغنية ودمجها في مشهد فرح نوبي بمشاركة شادية. <b>ما تزوقيني يا ماما.</b> يتناول الفيلم حكاية واحدة من أشهر أغاني الفنانة مها صبري، ويرصد الظروف الطريفة والاستثنائية التي أحاطت بولادتها، في لقاء جمع بين صوت مها صبري وموهبة الملحن الشاب آنذاك بليغ حمدي وكلمات الشاعر عبد الرحمن الخميسي، ويتتبع كيف تحولت مصادفة بسيطة إلى تعاون فني أسهم في ولادة أغنية بقيت حاضرة في الذاكرة المصرية. <b>البوسطجية اشتكوا.</b> يتناول الفيلم القصة الملهمة وراء الأغنية المصرية الخالدة التي لحنها محمد عبد الوهاب وشدت بها رجاء عبده في منتصف الأربعينيات، وكيف استلهم الكاتب أبو السعود الإبياري الكلمات من تذمر ساعي بريد حقيقي بسبب كثرة الرسائل الموجهة إلى بديعة مصابني. كما يسلط الضوء على منعها من البث الإذاعي بعد ثورة يوليو 1952 نتيجة سوء تأويل كلماتها، وعلى سر استمرارها أكثر من ثمانين عامًا في الوجدان العربي.'
+      en: 'The documentary tells the story of a song born out of the shock of the 1967 defeat, which went on to become a powerful popular voice of resistance and hope during one of the most difficult periods in modern Egyptian history. The film explores how poet Ahmed Fouad Negm wrote the lyrics, while Sheikh Imam composed and performed the song as a moving message from a father in Upper Egypt to his son stationed at the front, urging him to stand firm, remain resilient, and never surrender. As the song spread, its story transcended the father and son, becoming a symbol of every Egyptian soldier who continued to resist despite defeat. With the War of Attrition and later the October Victory, it became the voice of a generation that refused to let defeat define its future.',
+      ar: 'يتناول الفيلم حكاية أغنية وُلدت من رحم صدمة نكسة 1967، وتحولت إلى صوت شعبي للمقاومة واستعادة الأمل في واحدة من أصعب اللحظات في التاريخ المصري. يرصد الفيلم كيف صاغ الشاعر أحمد فؤاد نجم كلمات الأغنية، ولحنها وأداها الشيخ إمام، في صورة رسالة مؤثرة من أب صعيدي إلى ابنه المرابط على الجبهة، تحثه على الثبات والصمود ورفض الاستسلام. ومع حرب الاستنزاف ثم انتصار أكتوبر، أصبحت صوتًا لجيل رفض أن تكون الهزيمة نهايته.'
     },
-    /* This title has no stills in the client's folder — only key art, one sheet
-       per episode. The lead and the collage tiles are those sheets, cropped to
-       the layout and resized, nothing else. */
-    image: 'media/stills/hekaya-01.webp',
-    tiles: [
-      'media/stills/hekaya-tp2.webp','media/stills/hekaya-tp3.webp',
-      'media/stills/hekaya-tp4.webp','media/stills/hekaya-tp1.webp'
-    ],
-    poster: 'media/posters/hekaya.webp',
+    image: 'media/stills/hekaya-ep1.webp',
+    poster: 'media/stills/hekaya-ep1.webp',
     watch: 'https://www.youtube.com/watch?v=Tffjs7RU4fQ',
     embed: 'https://www.youtube-nocookie.com/embed/Tffjs7RU4fQ',
     promo: 'https://drive.google.com/file/d/1Ud00WXgrfKk-EWYhDHEeRD5MZRWjF0X-/view',
-    /* Four episodes, each with its own sheet, promo and link in the client's
-       folder. زينة زينة is the one he has not published to YouTube. */
-    episodes: [
-      { title: { en: 'Wah Ya Abd El-Wadoud', ar: 'واه يا عبد الودود' },
-        desc:  { en: 'Negm wrote it, Sheikh Imam sang it — a father on the Nile writing to his son at the front after 1967.',
-                 ar: 'كتبها نجم وغنّاها الشيخ إمام — رسالة أب صعيدي إلى ابنه على الجبهة بعد نكسة 1967.' },
-        poster: 'media/stills/hekaya-ep1.webp',
-        watch:  'https://www.youtube.com/watch?v=Tffjs7RU4fQ',
-        promo:  'https://drive.google.com/file/d/1Ud00WXgrfKk-EWYhDHEeRD5MZRWjF0X-/view' },
-      { title: { en: 'Zeina Zeina', ar: 'زينة زينة' },
-        desc:  { en: 'Written in 1956 because “Enta Habibi” came up short on film stock — Farid Al Atrash, Youssef Chahine and a Nubian wedding.',
-                 ar: 'كُتبت عام 1956 لأن «إنت حبيبي» لم يحقق الوزن المطلوب لشريط السينما — فريد الأطرش ويوسف شاهين وفرح نوبي.' },
-        poster: 'media/stills/hekaya-ep2.webp',
-        promo:  'https://drive.google.com/file/d/1UBEbQqVXhIgN6tVqbgFV2tc_5YyofZsM/view' },
-      { title: { en: 'Ma Tezawqini Ya Mama', ar: 'ما تزوقيني يا ماما' },
-        desc:  { en: 'Maha Sabry, a young Baligh Hamdi and the poet Abdel Rahman El-Khamissy — a song that arrived by accident.',
-                 ar: 'مها صبري وبليغ حمدي الشاب والشاعر عبد الرحمن الخميسي — أغنية جاءت بالمصادفة.' },
-        poster: 'media/stills/hekaya-ep3.webp',
-        watch:  'https://www.youtube.com/watch?v=cwYXiFgBdWM',
-        promo:  'https://drive.google.com/file/d/1bsK8yOBD9mNRPr_Mwf-8tw46G8mAN-Ts/view' },
-      { title: { en: 'El-Postagiyya Eshtakou', ar: 'البوسطجية اشتكوا' },
-        desc:  { en: 'Abdel Wahab’s melody, Raga’a Abdo’s voice, and a postman’s complaint about the mail piling up for Badi’a Masabni.',
-                 ar: 'لحن عبد الوهاب وصوت رجاء عبده، وشكوى ساعي بريد من رسائل بديعة مصابني.' },
-        poster: 'media/stills/hekaya-ep4.webp',
-        watch:  'https://www.youtube.com/watch?v=-HvkAfGZ0po',
-        promo:  'https://drive.google.com/file/d/1JynHak9ztdurB5TQFi7FMpczwtBBRu02/view' }
-    ],
-    gallery: ['media/stills/hekaya-02.webp','media/stills/hekaya-03.webp','media/stills/hekaya-04.webp','media/stills/hekaya-05.webp','media/stills/hekaya-06.webp','media/stills/hekaya-07.webp','media/stills/hekaya-08.webp'], bts: []
-    /* drive 1CToKnyUQAwfrTYT-EswcNU1TMKhpqgp6 — no stills and no feature file in
-       the client's folder; posters and promos only. */
+    promoImg: 'media/stills/wah-ya-abd-el-wadoud-promo.webp', /* frame from its promo */
+    gallery: [], bts: []
+  },
+  {
+    id: 'zeina-zeina',
+    /* Standalone since Dec 2026: was episode 2 of the series entry. No
+       published full episode — promo only. Thumbnails are frames grabbed
+       from that promo; gallery stills are the series' own frames from
+       this episode (Nubian henna, interview). */
+    hero: 'media/stills/zeina-zeina-hero.webp',
+    year: 2021,
+    division: 'full',
+    title:    { en: 'Zeina Zeina', ar: 'زينة زينة' },
+    category: { en: 'Documentary', ar: 'فيلم وثائقي' },
+    role:     { en: 'Executive Production — for Al Jazeera Documentary', ar: 'منتج منفذ — لصالح الجزيرة الوثائقية' },
+    desc: {
+      en: 'Written in 1956 because “Enta Habibi” came up short on film stock — Farid Al Atrash, Youssef Chahine and a Nubian wedding.',
+      ar: 'كُتبت عام 1956 لأن «إنت حبيبي» لم يحقق الوزن المطلوب لشريط السينما — فريد الأطرش ويوسف شاهين وفرح نوبي.'
+    },
+    synopsis: {
+      en: 'The documentary takes audiences behind the scenes of the unusual and inspiring story behind the creation of one of the timeless songs in Egyptian cinema — born unexpectedly as a creative solution to an unforeseen production crisis. The film explores the making of “Enta Habibi” in 1956 and how its producer and star, Farid Al Atrash, faced a problem when he discovered that the film did not reach the required weight of film stock. Through archival materials, the documentary reveals how Farid Al Atrash, lyricist Mahmoud Fahmy Ibrahim, and director Youssef Chahine came together to create the song and integrate it into the film’s narrative, set during a Nubian wedding celebration featuring Shadia.',
+      ar: 'يأخذك الفيلم إلى الكواليس الغريبة والمُلهمة وراء ولادة إحدى الأغاني الخالدة في ذاكرة السينما المصرية، والتي وُلدت في الأساس كحل مبتكر لأزمة إنتاجية غير متوقعة. يروي الفيلم كواليس إنتاج فيلم «إنت حبيبي» عام 1956، وكيف واجه المنتج وبطل الفيلم فريد الأطرش أزمة بعد اكتشاف أن مدة الفيلم لم تحقق الوزن المطلوب لشريط السينما، وكيف اجتمع مع الشاعر محمود فهمي إبراهيم والمخرج يوسف شاهين لصناعة الأغنية ودمجها في مشهد فرح نوبي بمشاركة شادية.'
+    },
+    image: 'media/stills/zeina-zeina-01.webp',
+    poster: 'media/posters/zeina-zeina.webp',
+    promo: 'https://drive.google.com/file/d/1UBEbQqVXhIgN6tVqbgFV2tc_5YyofZsM/view',
+    promoImg: 'media/stills/zeina-zeina-promo.webp', /* frame from its promo */
+    gallery: ['media/stills/hekaya-06.webp','media/stills/hekaya-07.webp'], bts: []
+  },
+  {
+    id: 'ma-tezawqini-ya-mama',
+    /* Standalone since Dec 2026: was episode 3 of the series entry.
+       Thumbnails are frames grabbed from its promo; gallery still is the
+       series' own frame from this episode. */
+    hero: 'media/stills/ma-tezawqini-ya-mama-hero.webp',
+    year: 2021,
+    division: 'full',
+    title:    { en: 'Ma Tezawqini Ya Mama', ar: 'ما تزوقيني يا ماما' },
+    category: { en: 'Documentary', ar: 'فيلم وثائقي' },
+    role:     { en: 'Executive Production — for Al Jazeera Documentary', ar: 'منتج منفذ — لصالح الجزيرة الوثائقية' },
+    desc: {
+      en: 'Maha Sabry, a young Baligh Hamdi and the poet Abdel Rahman El-Khamissy — a song that arrived by accident.',
+      ar: 'مها صبري وبليغ حمدي الشاب والشاعر عبد الرحمن الخميسي — أغنية جاءت بالمصادفة.'
+    },
+    synopsis: {
+      en: 'The documentary tells the story behind one of Maha Sabry’s most famous songs, exploring the unusual circumstances surrounding its creation — a meeting that brought together Maha Sabry’s distinctive voice, the talent of then-young composer Baligh Hamdi, and the words of poet Abdel Rahman El-Khamissy. The film explores the different accounts surrounding the song’s creation, and traces how a simple coincidence brought together three remarkable talents, resulting in a song that became part of Egypt’s musical memory.',
+      ar: 'يتناول الفيلم حكاية واحدة من أشهر أغاني الفنانة مها صبري، ويرصد الظروف الطريفة والاستثنائية التي أحاطت بولادتها، في لقاء جمع بين صوت مها صبري وموهبة الملحن الشاب آنذاك بليغ حمدي وكلمات الشاعر عبد الرحمن الخميسي، ويتتبع كيف تحولت مصادفة بسيطة إلى تعاون فني أسهم في ولادة أغنية بقيت حاضرة في الذاكرة المصرية.'
+    },
+    image: 'media/stills/ma-tezawqini-ya-mama-01.webp',
+    poster: 'media/posters/ma-tezawqini-ya-mama.webp',
+    watch: 'https://www.youtube.com/watch?v=cwYXiFgBdWM',
+    embed: 'https://www.youtube-nocookie.com/embed/cwYXiFgBdWM',
+    promo: 'https://drive.google.com/file/d/1bsK8yOBD9mNRPr_Mwf-8tw46G8mAN-Ts/view',
+    promoImg: 'media/stills/ma-tezawqini-ya-mama-promo.webp', /* frame from its promo */
+    gallery: ['media/stills/hekaya-05.webp'], bts: []
+  },
+  {
+    id: 'el-postagiyya-eshtakou',
+    /* Standalone since Dec 2026: was episode 4 of the series entry.
+       Thumbnails are frames grabbed from its promo; gallery still is the
+       series' own frame from this episode (Abdel Wahab portraits wall). */
+    hero: 'media/stills/el-postagiyya-eshtakou-hero.webp',
+    year: 2021,
+    division: 'full',
+    title:    { en: 'El-Postagiyya Eshtakou', ar: 'البوسطجية اشتكوا' },
+    category: { en: 'Documentary', ar: 'فيلم وثائقي' },
+    role:     { en: 'Executive Production — for Al Jazeera Documentary', ar: 'منتج منفذ — لصالح الجزيرة الوثائقية' },
+    desc: {
+      en: 'Abdel Wahab’s melody, Raga’a Abdo’s voice, and a postman’s complaint about the mail piling up for Badi’a Masabni.',
+      ar: 'لحن عبد الوهاب وصوت رجاء عبده، وشكوى ساعي بريد من رسائل بديعة مصابني.'
+    },
+    synopsis: {
+      en: 'The documentary explores the inspiring story behind the timeless Egyptian song composed by Mohamed Abdel Wahab and performed by Raga’a Abdo in the mid-1940s, and how the idea emerged from a spontaneous incident witnessed by writer Abou El-Soud El-Ebiary, inspired by the complaint of a real postal worker overwhelmed by letters addressed to Badi’a Masabni. The film also sheds light on the political challenges the song faced after 1952, when it was temporarily banned from radio after its lyrics were misinterpreted, and on the secret behind its presence in Arab cultural memory for more than eighty years.',
+      ar: 'يتناول الفيلم القصة الملهمة وراء الأغنية المصرية الخالدة التي لحنها محمد عبد الوهاب وشدت بها رجاء عبده في منتصف الأربعينيات، وكيف استلهم الكاتب أبو السعود الإبياري الكلمات من تذمر ساعي بريد حقيقي بسبب كثرة الرسائل الموجهة إلى بديعة مصابني. كما يسلط الضوء على منعها من البث الإذاعي بعد ثورة يوليو 1952 نتيجة سوء تأويل كلماتها، وعلى سر استمرارها أكثر من ثمانين عامًا في الوجدان العربي.'
+    },
+    image: 'media/stills/el-postagiyya-eshtakou-01.webp',
+    poster: 'media/posters/el-postagiyya-eshtakou.webp',
+    watch: 'https://www.youtube.com/watch?v=-HvkAfGZ0po',
+    embed: 'https://www.youtube-nocookie.com/embed/-HvkAfGZ0po',
+    promo: 'https://drive.google.com/file/d/1JynHak9ztdurB5TQFi7FMpczwtBBRu02/view',
+    promoImg: 'media/stills/el-postagiyya-eshtakou-promo.webp', /* frame from its promo */
+    gallery: ['media/stills/hekaya-04.webp'], bts: []
   },
   {
     id: 'otsuka',
@@ -435,7 +480,7 @@ export const SPIRIT_WORKS = [
     },
     /* The client's own stills from the film's Drive folder, resized only —
        no grade, no retouch. */
-    image: 'media/stills/helm-baqa-el-seera-01.webp',
+    image: 'media/stills/helm-baqa-el-seera-frame.webp',
     /* The client's sheet is 3840x2160 key art rather than a portrait one-sheet;
        kept at its own ratio. */
     poster: 'media/posters/helm-baqa-el-seera.webp',
@@ -477,7 +522,7 @@ export const SPIRIT_WORKS = [
     },
     /* The client's own stills from the programme's Drive folder, resized only —
        no grade, no retouch. */
-    image: 'media/stills/matbakh-om-el-hana-01.webp',
+    image: 'media/stills/matbakh-om-el-hana-frame.webp',
     /* The client's sheet is 16:9 key art rather than a portrait one-sheet; kept
        at its own ratio. */
     poster: 'media/posters/matbakh-om-el-hana.webp',
@@ -516,6 +561,7 @@ export const SPIRIT_WORKS = [
     },
     /* The film's own published key frame, cropped and resized only. */
     image: 'media/stills/ghariban-wa-laila-01.webp',
+    poster: 'media/stills/ghariban-wa-laila-01.webp',
     watchImg: 'media/stills/ghariban-wa-laila-02.webp',
     watch: 'https://vimeo.com/411160692',
     embed: 'https://player.vimeo.com/video/411160692',
@@ -540,7 +586,8 @@ export const SPIRIT_WORKS = [
       ar: 'ساهمت Spirit Production في تنفيذ أعمال المونتاج وما بعد الإنتاج لشوريل قطر الخيرية لعام 2025، من خلال تنظيم ومعالجة المواد المصورة وبناء الإيقاع البصري والسردي، وصولًا إلى نسخة نهائية متماسكة تعكس حجم الأنشطة والمشروعات وتنوعها.'
     },
     /* A frame from the showreel itself (aerial, Qatar Charity HQ), cropped and resized only. */
-    image: 'media/stills/qatar-charity-showreel-01.webp', hero: 'media/stills/qatar-charity-hero239.webp',
+    image: 'media/stills/qatar-charity-lead.webp', hero: 'media/stills/qatar-charity-hero.webp',
+    poster: 'media/posters/qatar-charity-showreel.webp', /* frame from the showreel (aid workers at a tent) */
     watch: 'https://drive.google.com/file/d/1qQOwTv4RdlW93ym4ZJfEiPAHtemr9nrB/view?usp=share_link',
     embed: 'https://drive.google.com/file/d/1qQOwTv4RdlW93ym4ZJfEiPAHtemr9nrB/preview',
     gallery: [], bts: []
@@ -601,6 +648,7 @@ export const SPIRIT_WORKS = [
        no grade, no retouch. These films carry Qatar Museums and Mathaf branding
        and third-party archival photographs; clearance before publicising widely. */
     image: 'media/stills/qatar-museums-hero.webp',
+    poster: 'media/stills/qatar-museums-ep3.webp',
     hero: 'media/stills/qatar-museums-hero.webp', epsImg: 'media/stills/qatar-museums-ep3.webp',
     tiles: [
       'media/stills/qatar-museums-t1.webp','media/stills/qatar-museums-t2.webp',
@@ -610,12 +658,12 @@ export const SPIRIT_WORKS = [
       { title: { en: 'The Written Word', ar: 'الكلمة المخطوطة' },
         desc:  { en: 'Hassan Massoudy, who spent eight years in advertising before the Arabic letter became his subject — for Mathaf’s “Baghdad: Apple of My Eye”.',
                  ar: 'حسن المسعود، الذي عمل ثماني سنوات في الدعاية والإعلان قبل أن يصبح الحرف العربي موضوعه — لمعرض «بغداد قُرَّةُ العين» بالمتحف العربي للفن الحديث.' },
-        poster: 'media/stills/qatar-museums-ep1.webp',
+        poster: 'media/stills/qatar-museums-ep1-frame.webp',
         watch:  'https://drive.google.com/file/d/14B1LwfO2dNWn91OGeKdbxPKYCevT3jXJ/view' },
       { title: { en: 'Portrait of a Lady', ar: 'صورة سيدة' },
         desc:  { en: 'How photography preserved the evolution of Palestinian embroidery — for “Labour of Love: Embroidering Palestinian History”.',
                  ar: 'كيف حفظت الفوتوغرافيا تطوّر التطريز الفلسطيني — لمعرض «غَزْل العروق: حياكة تاريخ فلسطين».' },
-        poster: 'media/stills/qatar-museums-ep2.webp',
+        poster: 'media/stills/qatar-museums-ep2-frame.webp',
         watch:  'https://drive.google.com/file/d/13ivCTZE13r4NKXrBl_N1lBA-op4EtEh9/view' },
       { title: { en: 'Baghdadiyat (Two Women)', ar: 'بغداديات (امرأتان)' },
         desc:  { en: 'Jewad Selim — Paris, Rome and Baghdad, the Fine Arts Institute’s sculpture department, and the Baghdad Modern Art Group.',
@@ -653,8 +701,9 @@ export const SPIRIT_WORKS = [
     },
     /* Frames from the client's own cut (1080x1920), cropped to the layout and
        resized — no grade, no retouch. The broadcaster bug is left where it sits. */
-    image: 'media/stills/ahl-taybah-hero2.webp',
-    watchImg: 'media/stills/ahl-taybah-03.webp', hero: 'media/stills/ahl-taybah-hero2.webp',
+    image: 'media/stills/ahl-taybah-hero.webp',
+    poster: 'media/posters/ahl-taybah.webp', /* frame from the film (Prophet's Mosque) */
+    watchImg: 'media/stills/ahl-taybah-watch.webp', hero: 'media/stills/ahl-taybah-hero.webp',
     tiles: [
       'media/stills/ahl-taybah-t1.webp','media/stills/ahl-taybah-t2.webp',
       'media/stills/ahl-taybah-t3.webp','media/stills/ahl-taybah-t4.webp'
@@ -679,8 +728,9 @@ export const SPIRIT_WORKS = [
     /* No client material for this title yet — the old lead was artwork
        generated before his folders arrived, so it has been taken off. */
     /* The film's own published key frame, cropped and resized only. */
-    image: 'media/stills/palestinian-cinema-02.webp', portrait: true,
-    watchImg: 'media/stills/palestinian-cinema-03.webp', hero: 'media/stills/palestinian-cinema-02.webp',
+    image: 'media/stills/palestinian-cinema-hero.webp', portrait: true,
+    poster: 'media/posters/palestinian-cinema.webp', /* frame from the film (archive book) */
+    watchImg: 'media/stills/palestinian-cinema-watch.webp', hero: 'media/stills/palestinian-cinema-hero.webp',
     portrait: true,
     watch: 'https://www.youtube.com/shorts/VYhQ-g_kq-4',
     embed: 'https://www.youtube-nocookie.com/embed/VYhQ-g_kq-4',
@@ -701,8 +751,9 @@ export const SPIRIT_WORKS = [
     /* No client material for this title yet — the old lead was artwork
        generated before his folders arrived, so it has been taken off. */
     /* The film's own published key frame, cropped and resized only. */
-    image: 'media/stills/the-traveler-01.webp',
-    watchImg: 'media/stills/the-traveler-03.webp',
+    image: 'media/stills/the-traveler-hero.webp', hero: 'media/stills/the-traveler-hero.webp',
+    poster: 'media/posters/the-traveler.webp', /* frame from the film */
+    watchImg: 'media/stills/the-traveler-watch.webp',
     watch: 'https://www.youtube.com/watch?v=eKcPgoE49hw',
     embed: 'https://www.youtube-nocookie.com/embed/eKcPgoE49hw',
     aj360: 'https://www.aljazeera360.com/video/668375',
@@ -722,8 +773,9 @@ export const SPIRIT_WORKS = [
     /* No client material for this title yet — the old lead was artwork
        generated before his folders arrived, so it has been taken off. */
     /* The film's own published key frame, cropped and resized only. */
-    image: 'media/stills/less-than-147-01.webp',
-    watchImg: 'media/stills/less-than-147-02.webp',
+    image: 'media/stills/less-than-147-hero.webp', hero: 'media/stills/less-than-147-hero.webp',
+    poster: 'media/posters/less-than-147.webp', /* frame from the film */
+    watchImg: 'media/stills/less-than-147-watch.webp',
     watch: 'https://www.youtube.com/watch?v=IBHwH6JolPg',
     embed: 'https://www.youtube-nocookie.com/embed/IBHwH6JolPg',
     aj360: 'https://www.aljazeera360.com/video/697809',
@@ -743,8 +795,9 @@ export const SPIRIT_WORKS = [
     /* The film's own key frame, from the client's published cut. Cropped to the
        layout and resized, nothing else. */
     /* the film's own published frame, full 16:9, resize only */
-    image: 'media/stills/pension-16x9.webp',
-    hero: 'media/stills/pension-frame.webp', watchImg: 'media/stills/pension-02.webp',
+    image: 'media/stills/pension-lead.webp',
+    poster: 'media/posters/pension-poster.webp', /* frame from the film */
+    hero: 'media/stills/pension-hero.webp', watchImg: 'media/stills/pension-watch.webp',
     watch: 'https://www.youtube.com/watch?v=NGPbP1Y-wP4&t=2s',
     embed: 'https://www.youtube-nocookie.com/embed/NGPbP1Y-wP4',
     gallery: [], bts: []
@@ -829,7 +882,7 @@ export const SPIRIT_DIVISIONS = [
       en: 'We provide comprehensive production support and logistics tailored to each project’s needs. From professional crews, equipment and locations to permits, transportation, coordination and on-ground services, we make sure every part of a production runs smoothly and on schedule.',
       ar: 'نوفر دعمًا إنتاجيًا ولوجستيًا متكاملًا وفقًا لاحتياجات كل مشروع، بدءًا من توفير الطواقم والمعدات والمواقع، وصولًا إلى التصاريح والنقل والتنسيق والخدمات الميدانية، لضمان تنفيذ سلس واحترافي وفق الجدول الزمني المحدد.'
     },
-    image: 'assets/img/div/03-support.webp'
+    image: 'assets/img/div/03-support-dark.webp'
   },
   {
     id: 'post',

@@ -103,7 +103,7 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
     <header className={headerClass} id="nav">
       <div className={`${wrapClass} ${navClass}`}>
         <Link
-          className="me-auto ltr:pl-22 block shrink-0 leading-none transition-opacity duration-300 hover:opacity-[.78]"
+          className="me-auto lg:ltr:pl-22 block shrink-0 leading-none transition-opacity duration-300 hover:opacity-[.78]"
           href={`/${lang}`}
           aria-label="Spirit Media Production"
         >
