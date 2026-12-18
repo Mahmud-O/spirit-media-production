@@ -68,6 +68,7 @@ export const SPIRIT_WORKS = [
      01 — FULL PRODUCTION & EXECUTION
      Source: the client's "صفحة our work" brief, in his order, oldest first.
      ======================================================================= */
+  // motorino-the-capital
   {
     id: 'motorino-the-capital',
     /* Omar's chosen key frame (thump folder, Oct 2026), resize only */
@@ -133,6 +134,7 @@ export const SPIRIT_WORKS = [
     /* drive 1hhIMXhOjwpzpM9UwKL-4fORPScHabLvK — the feature is 1.93 GB; see the
        hosting note before putting it on the server. */
   },
+  // yashmak
   {
     id: 'yashmak',
     year: 2016,                    // from the brief; Omar's note (Oct 2026) reads "٢٠١…" with the last digit cut — confirm
@@ -150,18 +152,19 @@ export const SPIRIT_WORKS = [
       ar: 'إعلان «يشمك» يأخذ المشاهد في تجربة شرقية متكاملة تجمع بين أصالة المذاق وسحر الأجواء الشرقية. يستعرض الإعلان تشكيلة غنية من المأكولات الشرقية والمشويات والمقبلات، وسط ديكور دافئ مستوحى من التراث، تتناغم معه الموسيقى والعروض الشرقية لتصنع تجربة تتجاوز مجرد تناول الطعام. يبرز الإعلان «يشمك» كوجهة تجمع الطعام، الموسيقى، الأجواء والضيافة في مكان واحد، حيث تتحول الوجبة إلى أمسية مليئة بالنكهة والبهجة. يشمك – Restaurant & Café «مذاق الشرق... بروح أصيلة».'
     },
     /* The client's own stills and key art from the Drive folder, resized only. */
-    image: 'media/stills/yashmak-01.webp', hero: 'media/stills/yashmak-01.webp',
-    poster: 'media/posters/yashmak.webp',
+    image: 'media/stills/yashmak/yashmak-01.jpg', hero: 'media/stills/yashmak/yashmak-01.jpg',
+    poster: 'media/stills/yashmak/poster.jpg',
     watch: 'https://drive.google.com/file/d/18_2bQFHlPPYEFlHfhzf5j0XQ5n-BA4Or/view',
     embed: 'https://drive.google.com/file/d/18_2bQFHlPPYEFlHfhzf5j0XQ5n-BA4Or/preview',
     gallery: [
-      'media/stills/yashmak-02.webp','media/stills/yashmak-03.webp','media/stills/yashmak-04.webp',
-      'media/stills/yashmak-05.webp','media/stills/yashmak-06.webp','media/stills/yashmak-07.webp',
-      'media/stills/yashmak-08.webp'
+      'media/stills/yashmak/yashmak-01.jpg','media/stills/yashmak/yashmak-02.jpg','media/stills/yashmak/yashmak-03.jpg','media/stills/yashmak/yashmak-04.jpg',
+      'media/stills/yashmak/yashmak-05.jpg','media/stills/yashmak/yashmak-06.jpg','media/stills/yashmak/yashmak-07.jpg',
+      'media/stills/yashmak/yashmak-08.jpg',
     ],
     bts: []
     /* drive 1_vbctkHZ3ebjMcWFNU7paomsZdSvg1YI */
   },
+  // ghareeb-el-dar
   {
     id: 'ghareeb-el-dar',
     year: 2017,                    // the brief says 2017; the client's own summary file is named "…٢٠١٨" — confirm
@@ -242,19 +245,20 @@ export const SPIRIT_WORKS = [
     /* drive 1emIg_2J6w-8_2krJELqeFzc1C2JeWoNd
        The client states there is NO PROMO for this title, so no promo button. */
   },
+  // al-khidr-hussein
   {
     id: 'al-khidr-hussein',
     /* Omar's chosen key frame (thumbnial folder, Oct 2026), resize only */ hero: 'media/stills/al-khidr-hussein-hero.webp',
     year: 2019,                    // the client's own summary file is named "…٢٠١٩" — agrees with the brief
     division: 'full',
     title:    { en: 'Al-Khidr Hussein: Between Light and Shadow', ar: 'الخضر حسين بين الأضواء والظلال' },
-    category: { en: 'Documentary Drama', ar: 'دراما وثائقية' },
+    category: { en: 'Documentary', ar: ' وثائقي' },
     /* Read off the film's own poster: إنتاج الجزيرة الوثائقية top left, the Spirit
        mark bottom right under منتج منفذ, عمر خضير as منتج فني and as مشرف عام على
        الشريط الوثائقي, and حسن البلاسي as مخرج الدراما. Stated as the poster states it. */
     role:     { en: 'Executive Production · Artistic Producer and General Supervisor, Omar Khodier — for Al Jazeera Documentary',
                 ar: 'منتج منفذ · منتج فني ومشرف عام: عمر خضير — لصالح الجزيرة الوثائقية' },
-    note:     { en: 'Drama directed by Hassan El Belasy.', ar: 'مخرج الدراما: حسن البلاسي.' },
+    note:     { en: 'directed by Hassan El Belasy.', ar: 'مخرج: حسن البلاسي.' },
     desc: {
       en: 'The life of Sheikh Mohamed El Khadr Hussein — the Tunisian scholar of Algerian descent who became Grand Imam of Al-Azhar, and who resigned in 1954 rather than accept political interference in it.',
       ar: 'سيرة الشيخ محمد الخضر حسين، العالم التونسي ذي الأصول الجزائرية الذي تولّى مشيخة الأزهر، وقدّم استقالته عام 1954 رفضاً للتدخل في شؤونه.'
@@ -276,17 +280,23 @@ export const SPIRIT_WORKS = [
     embed: 'https://www.youtube-nocookie.com/embed/C0oukCj3Luc',
     promo: 'https://drive.google.com/file/d/1-z4aFDfGezfkmBIJhVP8T3JfIAtO75VZ/view',
     gallery: [
-      'media/stills/al-khidr-hussein-02.webp','media/stills/al-khidr-hussein-03.webp',
-      'media/stills/al-khidr-hussein-04.webp','media/stills/al-khidr-hussein-05.webp',
-      'media/stills/al-khidr-hussein-06.webp','media/stills/al-khidr-hussein-07.webp',
-      'media/stills/al-khidr-hussein-08.webp','media/stills/al-khidr-hussein-09.webp',
-      'media/stills/al-khidr-hussein-10.webp','media/stills/al-khidr-hussein-11.webp',
-      'media/stills/al-khidr-hussein-12.webp','media/stills/al-khidr-hussein-13.webp'
+      'media/stills/al-khidr-hussein/al-khidr-hussein-01.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-02.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-03.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-04.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-05.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-06.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-07.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-08.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-09.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-10.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-11.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-12.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-13.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-14.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-15.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-16.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-17.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-18.jpg','media/stills/al-khidr-hussein/al-khidr-hussein-19.jpg',
+      'media/stills/al-khidr-hussein/al-khidr-hussein-20.jpg'
     ],
     bts: []
     /* drive 1pgttLhKx3Ft5lLCQ_uOGLInII1aB1Wxu — feature is 1.99 GB; no soundtrack
        folder in the client's material, so no soundtrack button. */
   },
+  // ali-ismail
   {
     id: 'ali-ismail',
     /* Omar's chosen key frame (thump folder, Oct 2026), resize only */ hero: 'media/stills/ali-ismail-hero.webp',
@@ -313,7 +323,7 @@ export const SPIRIT_WORKS = [
     },
     /* The client's own graded selects from the film's Drive folder (ali stills),
        resized only — no grade, no retouch. No broadcaster bug on this master. */
-    image: 'media/stills/ali-ismail-frame.webp',
+    image: 'media/stills/ali-ismail/ali-ismail-24.jpg',
     /* Two one-sheets, Arabic and English, both 4125x5597. Each reader gets their own. */
     poster: { en: 'media/posters/ali-ismail-en.webp', ar: 'media/posters/ali-ismail-ar.webp' },
     watch: 'https://www.youtube.com/watch?v=fM2QMhlQE0c',
@@ -352,22 +362,33 @@ export const SPIRIT_WORKS = [
       ]
     },
     gallery: [
-      'media/stills/ali-ismail-02.webp','media/stills/ali-ismail-03.webp',
-      'media/stills/ali-ismail-04.webp','media/stills/ali-ismail-05.webp',
-      'media/stills/ali-ismail-06.webp','media/stills/ali-ismail-07.webp',
-      'media/stills/ali-ismail-08.webp','media/stills/ali-ismail-09.webp',
-      'media/stills/ali-ismail-10.webp','media/stills/ali-ismail-11.webp',
-      'media/stills/ali-ismail-12.webp','media/stills/ali-ismail-13.webp'
+      'media/stills/ali-ismail/ali-ismail-01.jpg','media/stills/ali-ismail/ali-ismail-02.jpg',
+      'media/stills/ali-ismail/ali-ismail-03.jpg','media/stills/ali-ismail/ali-ismail-04.jpg',
+      'media/stills/ali-ismail/ali-ismail-05.jpg','media/stills/ali-ismail/ali-ismail-06.jpg',
+      'media/stills/ali-ismail/ali-ismail-07.jpg','media/stills/ali-ismail/ali-ismail-08.jpg',
+      'media/stills/ali-ismail/ali-ismail-09.jpg','media/stills/ali-ismail/ali-ismail-10.jpg',
+      'media/stills/ali-ismail/ali-ismail-11.jpg','media/stills/ali-ismail/ali-ismail-12.jpg',
+      'media/stills/ali-ismail/ali-ismail-13.jpg','media/stills/ali-ismail/ali-ismail-14.jpg',
+      'media/stills/ali-ismail/ali-ismail-15.jpg','media/stills/ali-ismail/ali-ismail-16.jpg',
+      'media/stills/ali-ismail/ali-ismail-17.jpg','media/stills/ali-ismail/ali-ismail-18.jpg',
+      'media/stills/ali-ismail/ali-ismail-19.jpg','media/stills/ali-ismail/ali-ismail-20.jpg',
+      'media/stills/ali-ismail/ali-ismail-21.jpg','media/stills/ali-ismail/ali-ismail-22.jpg',
+      'media/stills/ali-ismail/ali-ismail-23.jpg','media/stills/ali-ismail/ali-ismail-24.jpg',
+      'media/stills/ali-ismail/ali-ismail-25.jpg','media/stills/ali-ismail/ali-ismail-26.jpg',
+      'media/stills/ali-ismail/ali-ismail-27.jpg','media/stills/ali-ismail/ali-ismail-28.jpg',
+      'media/stills/ali-ismail/ali-ismail-29.jpg','media/stills/ali-ismail/ali-ismail-30.jpg',
+      'media/stills/ali-ismail/ali-ismail-31.jpg',
     ],
     bts: []
     /* drive 1dV94WHD21lkT0g1GnLuj7QZGdP8wkqEe — feature is 1.99 GB. */
   },
+  // wah-ya-abd-el-wadoud 
   {
     id: 'wah-ya-abd-el-wadoud',
     /* Standalone since Dec 2026: was episode 1 of the 'The Story of a Song'
        series entry. Poster is the episode's own sheet; hero is a frame
        grabbed from its promo (the letter). */
-    hero: 'media/stills/wah-ya-abd-el-wadoud-hero.webp',
+    hero: 'media/stills/abd-el-wadoud/hero.jpg',
     year: 2021,
     division: 'full',
     title:    { en: 'Wah Ya Abd El-Wadoud', ar: 'واه يا عبد الودود' },
@@ -378,24 +399,52 @@ export const SPIRIT_WORKS = [
       ar: 'كتبها نجم وغنّاها الشيخ إمام — رسالة أب صعيدي إلى ابنه على الجبهة بعد نكسة 1967.'
     },
     synopsis: {
-      en: 'The documentary tells the story of a song born out of the shock of the 1967 defeat, which went on to become a powerful popular voice of resistance and hope during one of the most difficult periods in modern Egyptian history. The film explores how poet Ahmed Fouad Negm wrote the lyrics, while Sheikh Imam composed and performed the song as a moving message from a father in Upper Egypt to his son stationed at the front, urging him to stand firm, remain resilient, and never surrender. As the song spread, its story transcended the father and son, becoming a symbol of every Egyptian soldier who continued to resist despite defeat. With the War of Attrition and later the October Victory, it became the voice of a generation that refused to let defeat define its future.',
-      ar: 'يتناول الفيلم حكاية أغنية وُلدت من رحم صدمة نكسة 1967، وتحولت إلى صوت شعبي للمقاومة واستعادة الأمل في واحدة من أصعب اللحظات في التاريخ المصري. يرصد الفيلم كيف صاغ الشاعر أحمد فؤاد نجم كلمات الأغنية، ولحنها وأداها الشيخ إمام، في صورة رسالة مؤثرة من أب صعيدي إلى ابنه المرابط على الجبهة، تحثه على الثبات والصمود ورفض الاستسلام. ومع حرب الاستنزاف ثم انتصار أكتوبر، أصبحت صوتًا لجيل رفض أن تكون الهزيمة نهايته.'
+      en: `The documentary “Wah Ya Abd El-Wadoud” tells the story of a song born out of the shock of the 1967 defeat, which went on to become a powerful popular voice of resistance and hope during one of the most difficult periods in modern Egyptian history.
+          The film explores how poet Ahmed Fouad Negm wrote the lyrics, while Sheikh Imam composed and performed the song as a moving message from a father in Upper Egypt to his son stationed at the front, urging him to stand firm, remain resilient, and never surrender. As the song spread, its story transcended the father and son, becoming a symbol of every Egyptian soldier who continued to resist despite defeat.
+          Through archival materials and testimonies, the documentary reveals how the song evolved into a popular statement of solidarity, expressing the unity between the Egyptian people and their soldiers. It also explores how Sheikh Imam’s melody created a distinctive blend of the tenderness of Upper Egyptian tradition and the spirit of defiance and resistance.
+          With the War of Attrition and later the October Victory, “Wah Ya Abd El-Wadoud” became more than just a song. It became the voice of a generation that refused to let defeat define its future, remaining alive in Arab cultural memory as a story of resistance, resilience, and renewed hope.
+          `,
+      ar:`يتناول الفيلم الوثائقي <<واه يا عبد الودود>> حكاية أغنية وُلدت من رحم صدمة نكسة 1967، وتحولت إلى صوت شعبي للمقاومة واستعادة الأمل في واحدة من أصعب اللحظات في التاريخ المصري.
+          يرصد الفيلم كيف صاغ الشاعر أحمد فؤاد نجم كلمات الأغنية، ولحنها وأداها الشيخ إمام، في صورة رسالة مؤثرة من أب صعيدي إلى ابنه المرابط على الجبهة، تحثه على الثبات والصمود ورفض الاستسلام. ومع انتشارها، تجاوزت الأغنية حكاية الأب والابن لتصبح رمزًا لكل جندي مصري يواصل مقاومته رغم الهزيمة.
+          ومن خلال شهادات ومواد أرشيفية، يكشف الفيلم كيف تحولت الأغنية إلى بيان شعبي يعبر عن تلاحم المصريين مع جنودهم، وكيف منحها لحن الشيخ إمام مزيجًا فريدًا من الحنان الصعيدي وروح التحدي والمقاومة.
+          ومع حرب الاستنزاف ثم انتصار أكتوبر، أصبحت <<واه يا عبد الودود>>أكثر من مجرد أغنية؛ تحولت إلى صوت لجيل رفض أن تكون الهزيمة نهايته، وظلت حاضرة في الوجدان العربي بوصفها حكاية عن المقاومة والصمود وتجدد الأمل.
+          .`
     },
-    image: 'media/stills/hekaya-ep1.webp',
-    poster: 'media/stills/hekaya-ep1.webp',
+    image: 'media/stills/abd-el-wadoud/hero.jpg',
+    poster: 'media/stills/abd-el-wadoud/poster.png',
     watch: 'https://www.youtube.com/watch?v=Tffjs7RU4fQ',
     embed: 'https://www.youtube-nocookie.com/embed/Tffjs7RU4fQ',
     promo: 'https://drive.google.com/file/d/1Ud00WXgrfKk-EWYhDHEeRD5MZRWjF0X-/view',
-    promoImg: 'media/stills/wah-ya-abd-el-wadoud-promo.webp', /* frame from its promo */
-    gallery: [], bts: []
+    promoImg: 'media/stills/abd-el-wadoud/wah-ya-abd-el-wadoud-hero.webp', /* frame from its promo */
+    gallery: [
+      'media/stills/abd-el-wadoud/abd-el-wadoud-01.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-02.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-03.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-04.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-05.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-06.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-07.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-08.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-09.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-10.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-11.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-12.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-13.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-14.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-15.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-16.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-17.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-18.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-19.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-20.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-21.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-22.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-23.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-24.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-25.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-26.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-27.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-28.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-29.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-30.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-31.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-32.jpg',
+      'media/stills/abd-el-wadoud/abd-el-wadoud-33.jpg','media/stills/abd-el-wadoud/abd-el-wadoud-34.jpg',
+
+    ], bts: []
   },
+  // zeina-zeina
   {
     id: 'zeina-zeina',
     /* Standalone since Dec 2026: was episode 2 of the series entry. No
        published full episode — promo only. Thumbnails are frames grabbed
        from that promo; gallery stills are the series' own frames from
        this episode (Nubian henna, interview). */
-    hero: 'media/stills/zeina-zeina-hero.webp',
+    hero: 'media/stills/zeina-zeina/hero.png',
     year: 2021,
     division: 'full',
     title:    { en: 'Zeina Zeina', ar: 'زينة زينة' },
@@ -406,21 +455,42 @@ export const SPIRIT_WORKS = [
       ar: 'كُتبت عام 1956 لأن «إنت حبيبي» لم يحقق الوزن المطلوب لشريط السينما — فريد الأطرش ويوسف شاهين وفرح نوبي.'
     },
     synopsis: {
-      en: 'The documentary takes audiences behind the scenes of the unusual and inspiring story behind the creation of one of the timeless songs in Egyptian cinema — born unexpectedly as a creative solution to an unforeseen production crisis. The film explores the making of “Enta Habibi” in 1956 and how its producer and star, Farid Al Atrash, faced a problem when he discovered that the film did not reach the required weight of film stock. Through archival materials, the documentary reveals how Farid Al Atrash, lyricist Mahmoud Fahmy Ibrahim, and director Youssef Chahine came together to create the song and integrate it into the film’s narrative, set during a Nubian wedding celebration featuring Shadia.',
-      ar: 'يأخذك الفيلم إلى الكواليس الغريبة والمُلهمة وراء ولادة إحدى الأغاني الخالدة في ذاكرة السينما المصرية، والتي وُلدت في الأساس كحل مبتكر لأزمة إنتاجية غير متوقعة. يروي الفيلم كواليس إنتاج فيلم «إنت حبيبي» عام 1956، وكيف واجه المنتج وبطل الفيلم فريد الأطرش أزمة بعد اكتشاف أن مدة الفيلم لم تحقق الوزن المطلوب لشريط السينما، وكيف اجتمع مع الشاعر محمود فهمي إبراهيم والمخرج يوسف شاهين لصناعة الأغنية ودمجها في مشهد فرح نوبي بمشاركة شادية.'
+      en: `The documentary takes audiences behind the scenes of the unusual and inspiring story behind the creation of “Zeina Zeina,” one of the timeless songs in Egyptian cinema—born unexpectedly as a creative solution to an unforeseen production crisis.
+          The film explores the making of “Enta Habibi” (You Are My Love) in 1956 and how its producer and star, Farid Al Atrash, faced a problem when he discovered that the film did not reach the required weight of film stock. To resolve the issue, the idea of adding a new song emerged, transforming a technical setback into an extraordinary creative opportunity.
+          Through archival materials and behind-the-scenes accounts, the documentary reveals how Farid Al Atrash, lyricist Mahmoud Fahmy Ibrahim, and director Youssef Chahine came together to create the song and seamlessly integrate it into the film’s narrative, set during a Nubian wedding celebration featuring Shadia.
+          Through Farid Al Atrash’s musical vision and Youssef Chahine’s bold visual direction, the song evolved from a simple production fix into a timeless artistic work, transcending the circumstances of its creation and becoming one of the most memorable elements of the film and Egyptian cinema.
+          “Zeina Zeina” is more than the story of a song; it is a story of how an unexpected production crisis can become a moment of creativity that creates something timeless.`,
+      ar:`يأخذك الفيلم الوثائقي في رحلة إلى الكواليس الغريبة والمُلهمة وراء ولادة أغنية "زينة زينة"، إحدى الأغاني الخالدة في ذاكرة السينما المصرية، والتي وُلدت في الأساس كحل مبتكر لأزمة إنتاجية غير متوقعة.
+          يروي الفيلم كواليس إنتاج فيلم "إنت حبيبي" عام 1956، وكيف واجه المنتج وبطل الفيلم فريد الأطرش أزمة بعد اكتشاف أن مدة الفيلم لم تحقق الوزن المطلوب لشريط السينما. ولإنقاذ الموقف، جاءت فكرة إضافة أغنية جديدة، لتتحول الأزمة التقنية إلى لحظة إبداع استثنائية.
+          من خلال شهادات ومواد أرشيفية، يكشف الفيلم كيف اجتمع فريد الأطرش مع الشاعر محمود فهمي إبراهيم والمخرج يوسف شاهين لصناعة الأغنية ودمجها داخل الأحداث، في مشهد فرح نوبي جمع بين الأجواء الشعبية واللحن الحزين، بمشاركة شادية.
+          وبفضل رؤية فريد الأطرش الموسيقية وجرأة يوسف شاهين البصرية، خرجت الأغنية من مجرد حل لإنقاذ الفيلم إلى عمل فني خالد تجاوز ظروف ولادته، وأصبح واحدًا من أبرز ما بقي في ذاكرة الفيلم والسينما المصرية.
+          زينة زينة  ليست فقط حكاية أغنية، بل قصة كيف يمكن لأزمة إنتاجية عابرة أن تتحول إلى لحظة إبداع تصنع الخلود.`
     },
-    image: 'media/stills/zeina-zeina-01.webp',
-    poster: 'media/posters/zeina-zeina.webp',
+    image: 'media/stills/zeina-zeina/01.jpg',
+    poster: 'media/stills/zeina-zeina/poster.jpg',
     promo: 'https://drive.google.com/file/d/1UBEbQqVXhIgN6tVqbgFV2tc_5YyofZsM/view',
     promoImg: 'media/stills/zeina-zeina-promo.webp', /* frame from its promo */
-    gallery: ['media/stills/hekaya-06.webp','media/stills/hekaya-07.webp'], bts: []
+    gallery: [
+      'media/stills/zeina-zeina/01.jpg','media/stills/zeina-zeina/02.jpg',
+      'media/stills/zeina-zeina/03.jpg','media/stills/zeina-zeina/04.jpg',
+      'media/stills/zeina-zeina/05.jpg','media/stills/zeina-zeina/06.jpg',
+      'media/stills/zeina-zeina/07.jpg','media/stills/zeina-zeina/08.jpg',
+      'media/stills/zeina-zeina/09.jpg','media/stills/zeina-zeina/10.jpg',
+      'media/stills/zeina-zeina/11.jpg','media/stills/zeina-zeina/12.jpg',
+      'media/stills/zeina-zeina/13.jpg','media/stills/zeina-zeina/14.jpg',
+      'media/stills/zeina-zeina/15.jpg','media/stills/zeina-zeina/16.jpg',
+      'media/stills/zeina-zeina/17.jpg','media/stills/zeina-zeina/18.jpg',
+      'media/stills/zeina-zeina/19.jpg','media/stills/zeina-zeina/20.jpg',
+      'media/stills/zeina-zeina/21.jpg',
+    ], bts: []
   },
+  // ma-tezawqini-ya-mama
   {
     id: 'ma-tezawqini-ya-mama',
     /* Standalone since Dec 2026: was episode 3 of the series entry.
        Thumbnails are frames grabbed from its promo; gallery still is the
        series' own frame from this episode. */
-    hero: 'media/stills/ma-tezawqini-ya-mama-hero.webp',
+    hero: 'media/stills/ma-tezawqini/hero.png',
     year: 2021,
     division: 'full',
     title:    { en: 'Ma Tezawqini Ya Mama', ar: 'ما تزوقيني يا ماما' },
@@ -431,23 +501,46 @@ export const SPIRIT_WORKS = [
       ar: 'مها صبري وبليغ حمدي الشاب والشاعر عبد الرحمن الخميسي — أغنية جاءت بالمصادفة.'
     },
     synopsis: {
-      en: 'The documentary tells the story behind one of Maha Sabry’s most famous songs, exploring the unusual circumstances surrounding its creation — a meeting that brought together Maha Sabry’s distinctive voice, the talent of then-young composer Baligh Hamdi, and the words of poet Abdel Rahman El-Khamissy. The film explores the different accounts surrounding the song’s creation, and traces how a simple coincidence brought together three remarkable talents, resulting in a song that became part of Egypt’s musical memory.',
-      ar: 'يتناول الفيلم حكاية واحدة من أشهر أغاني الفنانة مها صبري، ويرصد الظروف الطريفة والاستثنائية التي أحاطت بولادتها، في لقاء جمع بين صوت مها صبري وموهبة الملحن الشاب آنذاك بليغ حمدي وكلمات الشاعر عبد الرحمن الخميسي، ويتتبع كيف تحولت مصادفة بسيطة إلى تعاون فني أسهم في ولادة أغنية بقيت حاضرة في الذاكرة المصرية.'
+      en: `The documentary tells the story behind one of Maha Sabry’s most famous songs, exploring the unusual and fascinating circumstances surrounding its creation—a meeting that brought together Maha Sabry’s distinctive voice, the talent of then-young composer Baligh Hamdi, and the words of poet Abdel Rahman El-Khamissy.
+          The film explores the different accounts surrounding the song’s creation, including a spontaneous recording session that began with an unexpected encounter, as well as another version in which the lyrics reached Maha Sabry in a surprising moment at the nightclub where she was performing, offering her exactly what she needed for the wedding songs her growing audience frequently requested.
+          Through archival materials, testimonies, and historical accounts, the documentary recreates the atmosphere of Egypt’s artistic scene at the time and traces how a simple coincidence brought together three remarkable talents, resulting in a song that became part of Egypt’s musical memory.
+          A documentary about a song born from coincidence and spontaneity, ultimately becoming one of the defining moments in the artistic journeys of Maha Sabry and Baligh Hamdi.
+          `,
+      ar:`يتناول الفيلم التسجيلي حكاية واحدة من أشهر أغاني الفنانة مها صبري، ويرصد الظروف الطريفة والاستثنائية التي أحاطت بولادتها، في لقاء جمع بين صوت مها صبري وموهبة الملحن الشاب آنذاك بليغ حمدي وكلمات الشاعر عبد الرحمن الخميسي.
+        يكشف الفيلم الروايات المتداولة حول ميلاد الأغنية، بين جلسة ارتجالية سريعة بدأت بموقف عفوي، ورواية أخرى تروي كيف جاءت الكلمات إلى مها صبري في لحظة مفاجئة داخل الملهى الذي كانت تعمل به، لتجد فيها ضالتها لأغاني الأفراح التي كان الجمهور يطلبها منها بكثرة.
+        ومن خلال شهادات ووثائق ومواد أرشيفية، يستعيد الفيلم أجواء الوسط الفني المصري في تلك الفترة، ويتتبع كيف تحولت مصادفة بسيطة إلى تعاون فني جمع ثلاثة أسماء بارزة، وأسهم في ولادة أغنية بقيت حاضرة في الذاكرة المصرية.
+        فيلم يوثق حكاية أغنية وُلدت من الصدفة والارتجال، لتتحول إلى واحدة من العلامات المميزة في مسيرة مها صبري وبليغ حمدي.
+        `
     },
-    image: 'media/stills/ma-tezawqini-ya-mama-01.webp',
-    poster: 'media/posters/ma-tezawqini-ya-mama.webp',
+    image: 'media/stills/ma-tezawqini/01.jpg',
+    poster: 'media/stills/ma-tezawqini/poster.png',
     watch: 'https://www.youtube.com/watch?v=cwYXiFgBdWM',
     embed: 'https://www.youtube-nocookie.com/embed/cwYXiFgBdWM',
     promo: 'https://drive.google.com/file/d/1bsK8yOBD9mNRPr_Mwf-8tw46G8mAN-Ts/view',
-    promoImg: 'media/stills/ma-tezawqini-ya-mama-promo.webp', /* frame from its promo */
-    gallery: ['media/stills/hekaya-05.webp'], bts: []
+    promoImg: 'media/stills/ma-tezawqini/ma-tezawqini-ya-mama-promo.webp', /* frame from its promo */
+    gallery: [
+      'media/stills/ma-tezawqini/01.jpg','media/stills/ma-tezawqini/02.jpg',
+      'media/stills/ma-tezawqini/03.jpg','media/stills/ma-tezawqini/04.jpg',
+      'media/stills/ma-tezawqini/05.jpg','media/stills/ma-tezawqini/06.jpg',
+      'media/stills/ma-tezawqini/07.jpg','media/stills/ma-tezawqini/08.jpg',
+      'media/stills/ma-tezawqini/09.jpg','media/stills/ma-tezawqini/10.jpg',
+      'media/stills/ma-tezawqini/11.jpg','media/stills/ma-tezawqini/12.jpg',
+      'media/stills/ma-tezawqini/13.jpg','media/stills/ma-tezawqini/14.jpg',
+      'media/stills/ma-tezawqini/15.jpg','media/stills/ma-tezawqini/16.jpg',
+      'media/stills/ma-tezawqini/17.jpg','media/stills/ma-tezawqini/18.jpg',
+      'media/stills/ma-tezawqini/19.jpg','media/stills/ma-tezawqini/20.jpg',
+      'media/stills/ma-tezawqini/21.jpg','media/stills/ma-tezawqini/22.jpg',
+      'media/stills/ma-tezawqini/23.jpg','media/stills/ma-tezawqini/24.jpg',
+      'media/stills/ma-tezawqini/25.jpg','media/stills/ma-tezawqini/26.jpg',
+    ], bts: []
   },
+  // el-postagiyya-eshtakou
   {
     id: 'el-postagiyya-eshtakou',
     /* Standalone since Dec 2026: was episode 4 of the series entry.
        Thumbnails are frames grabbed from its promo; gallery still is the
        series' own frame from this episode (Abdel Wahab portraits wall). */
-    hero: 'media/stills/el-postagiyya-eshtakou-hero.webp',
+    hero: 'media/stills/el-postagiyya/hero.png',
     year: 2021,
     division: 'full',
     title:    { en: 'El-Postagiyya Eshtakou', ar: 'البوسطجية اشتكوا' },
@@ -458,17 +551,48 @@ export const SPIRIT_WORKS = [
       ar: 'لحن عبد الوهاب وصوت رجاء عبده، وشكوى ساعي بريد من رسائل بديعة مصابني.'
     },
     synopsis: {
-      en: 'The documentary explores the inspiring story behind the timeless Egyptian song composed by Mohamed Abdel Wahab and performed by Raga’a Abdo in the mid-1940s, and how the idea emerged from a spontaneous incident witnessed by writer Abou El-Soud El-Ebiary, inspired by the complaint of a real postal worker overwhelmed by letters addressed to Badi’a Masabni. The film also sheds light on the political challenges the song faced after 1952, when it was temporarily banned from radio after its lyrics were misinterpreted, and on the secret behind its presence in Arab cultural memory for more than eighty years.',
-      ar: 'يتناول الفيلم القصة الملهمة وراء الأغنية المصرية الخالدة التي لحنها محمد عبد الوهاب وشدت بها رجاء عبده في منتصف الأربعينيات، وكيف استلهم الكاتب أبو السعود الإبياري الكلمات من تذمر ساعي بريد حقيقي بسبب كثرة الرسائل الموجهة إلى بديعة مصابني. كما يسلط الضوء على منعها من البث الإذاعي بعد ثورة يوليو 1952 نتيجة سوء تأويل كلماتها، وعلى سر استمرارها أكثر من ثمانين عامًا في الوجدان العربي.'
+      en: `The documentary explores the inspiring story behind the timeless Egyptian song “El-Postagiyya Eshtakou” (The Postmen Complained), composed by legendary musician Mohamed Abdel Wahab and performed by singer Raga’a Abdo in the mid-1940s.
+          The film reveals how the idea for the song emerged from an ordinary, spontaneous incident witnessed by writer Abou El-Soud El-Ebiary, who was inspired by the complaint of a real postal worker overwhelmed by the large number of letters addressed to the legendary “Queen of the Theaters,” Badi’a Masabni.
+          The documentary also explores the challenges the song initially faced. Both the film’s leading actress and producer objected to it, believing its popular style was too unconventional and did not fit the film. Abdel Wahab, however, remained convinced of the melody. His determination ultimately turned the song into a major artistic phenomenon—one that became more famous than the film in which it originally appeared, “El-Hob El-Awwal” (First Love).
+          The film also sheds light on the political challenges the song faced following the 1952 Egyptian Revolution, when it was temporarily banned from radio broadcasts after its lyrics were misinterpreted and used by opponents of the regime to mock President Gamal Abdel Nasser.
+          Ultimately, the documentary explores the secret behind the song’s enduring presence in Arab cultural memory for more than eighty years: its simple, street-inspired language and its sincere expression of universal human emotions that continue to resonate with audiences across generations.`,
+      ar:`يتناول الفيلم الوثائقي القصة الملهمة وراء الأغنية المصرية الخالدة "البوسطجية اشتكوا"، التي لحنها الموسيقار محمد عبد الوهاب وشدت بها الفنانة رجا عبده في منتصف الأربعينيات. ويكشف الفيلم كيف بدأت فكرة العمل من موقف عفوي رصده الكاتب أبو السعود الإبياري، حيث استلهم الكلمات من تذمر ساعي بريد حقيقي بسبب كثرة الرسائل الموجهة إلى  ملكة المسارح" بديعة مصابني".
+          كما يستعرض الفيلم الصعوبات الأولى التي واجهت الأغنية، حيث اعترضت عليها المطربة بطلة العمل والمنتج لظنهم أنها ذات طابع شعبي أكثر من اللازم ولا تتناسب مع الفيلم، إلا أن إصرار عبد الوهاب وإيمانه باللحن جعلها ظاهرة فنية كبرى تجاوزت شهرة فيلمها الأصلي "الحب الأول."
+          ولا يغفل الفيلم الوثائقي تسليط الضوء على التحديات السياسية التي واجهتها الأغنية بعد ثورة يوليو 1952، إذ مُنعت من البث الإذاعي لفترة نتيجة سوء تأويل كلماتها واستغلالها من قِبل معارضي النظام للسخرية من الرئيس جمال عبد الناصر. وفي الختام، يبرز الفيلم سر استمرارية هذه الأغنية لأكثر من ثمانين عاماً في الوجدان العربي بفضل بساطة مفرداتها المستوحاة من الشارع المصري، وصدق تعبيرها عن المشاعر الإنسانية التي تلامس الروح
+          `
     },
-    image: 'media/stills/el-postagiyya-eshtakou-01.webp',
-    poster: 'media/posters/el-postagiyya-eshtakou.webp',
+    image: 'media/stills/el-postagiyya/01.jpg',
+    poster: 'media/stills/el-postagiyya/poster.jpg',
     watch: 'https://www.youtube.com/watch?v=-HvkAfGZ0po',
     embed: 'https://www.youtube-nocookie.com/embed/-HvkAfGZ0po',
     promo: 'https://drive.google.com/file/d/1JynHak9ztdurB5TQFi7FMpczwtBBRu02/view',
-    promoImg: 'media/stills/el-postagiyya-eshtakou-promo.webp', /* frame from its promo */
-    gallery: ['media/stills/hekaya-04.webp'], bts: []
+    promoImg: 'media/stills/el-postagiyya/28.jpg', /* frame from its promo */
+    gallery: [
+      'media/stills/el-postagiyya/01.jpg','media/stills/el-postagiyya/02.jpg',
+      'media/stills/el-postagiyya/03.jpg','media/stills/el-postagiyya/04.jpg',
+      'media/stills/el-postagiyya/05.jpg','media/stills/el-postagiyya/06.jpg',
+      'media/stills/el-postagiyya/07.jpg','media/stills/el-postagiyya/08.jpg',
+      'media/stills/el-postagiyya/09.jpg','media/stills/el-postagiyya/10.jpg',
+      'media/stills/el-postagiyya/11.jpg','media/stills/el-postagiyya/12.jpg',
+      'media/stills/el-postagiyya/13.jpg','media/stills/el-postagiyya/14.jpg',
+      'media/stills/el-postagiyya/15.jpg','media/stills/el-postagiyya/16.jpg',
+      'media/stills/el-postagiyya/17.jpg','media/stills/el-postagiyya/18.jpg',
+      'media/stills/el-postagiyya/19.jpg','media/stills/el-postagiyya/20.jpg',
+      'media/stills/el-postagiyya/21.jpg','media/stills/el-postagiyya/22.jpg',
+      'media/stills/el-postagiyya/23.jpg','media/stills/el-postagiyya/24.jpg',
+      'media/stills/el-postagiyya/25.jpg','media/stills/el-postagiyya/26.jpg',
+      'media/stills/el-postagiyya/27.jpg','media/stills/el-postagiyya/28.jpg',
+      'media/stills/el-postagiyya/29.jpg','media/stills/el-postagiyya/30.jpg',
+      'media/stills/el-postagiyya/31.jpg','media/stills/el-postagiyya/32.jpg',
+      'media/stills/el-postagiyya/33.jpg','media/stills/el-postagiyya/34.jpg',
+      'media/stills/el-postagiyya/35.jpg','media/stills/el-postagiyya/36.jpg',
+      'media/stills/el-postagiyya/37.jpg','media/stills/el-postagiyya/38.jpg',
+
+
+
+    ], bts: []
   },
+  // otsuka
   {
     id: 'otsuka',
     year: 2021,                    // Omar's note, Oct 2026: ٢٠٢١
@@ -483,25 +607,35 @@ export const SPIRIT_WORKS = [
     },
     /* Arabic verbatim from the client's file in the Drive folder; English is a translation. */
     synopsis: {
-      en: 'The film “The Story of Egypt Otsuka — and how are we ready for the challenge?” offers a full account of the history and founding of the Japanese company Otsuka, its journey of expansion in Egypt, and how it faced industrial and economic challenges on the way to leadership in pharmaceuticals and intravenous solutions. The story of Otsuka: 100 years in Japan. The story of Egypt Otsuka: 45 years in Egypt.',
-      ar: 'يقدم الفيلم «قصة مصر أوتسوكا - وازاي احنا جاهزين للتحدي؟» استعراضاً شاملاً لتاريخ ونشأة شركة أوتسوكا (Otsuka) اليابانية، ورحلة توسعها في مصر، بالإضافة إلى كيفية مواجهتها للتحديات الصناعية والاقتصادية للوصول إلى الريادة في مجال صناعة الدواء والمحاليل الوريدية. قصة أوتسوكا: ١٠٠ عام في اليابان. قصة مصر أوتسوكا: ٤٥ عامًا في مصر.'
+      en: 'The film “The Story of Otsuka Egypt – Are We Ready for the Challenge?” offers a comprehensive overview of the history and founding of the Japanese pharmaceutical company Otsuka, its journey of expansion into Egypt, and how it has navigated industrial and economic challenges to achieve a leading position in the pharmaceutical industry, particularly in the manufacturing of medicines and intravenous solutions.',
+      ar:'يقدم الفيلم "قصة مصر أوتسوكا - وازاي احنا جاهزين للتحدي؟" استعراضاً شاملاً لتاريخ ونشأة شركة أوتسوكا (Otsuka) اليابانية، ورحلة توسعها في مصر، بالإضافة إلى كيفية مواجهتها للتحديات الصناعية والاقتصادية للوصول إلى الريادة في مجال صناعة الدواء والمحاليل الوريدية'
     },
-    image: 'media/stills/otsuka-01.webp', hero: 'media/stills/otsuka-01.webp',
-    poster: 'media/posters/otsuka.webp',
+    image: 'media/stills/otsuka/01.jpg', hero: 'media/stills/otsuka/01.jpg',
+    poster: 'media/stills/otsuka/poster.webp',
     /* English cut on the English page, the Arabic cut on the Arabic page (both on YouTube). */
     watch:   'https://www.youtube.com/watch?v=5oPeUAmmVRY',
     embed:   'https://www.youtube-nocookie.com/embed/5oPeUAmmVRY',
     watchAr: 'https://www.youtube.com/watch?v=STjYvFp7ZQ0',
     embedAr: 'https://www.youtube-nocookie.com/embed/STjYvFp7ZQ0',
     gallery: [
-      'media/stills/otsuka-02.webp','media/stills/otsuka-03.webp','media/stills/otsuka-04.webp',
-      'media/stills/otsuka-05.webp','media/stills/otsuka-06.webp','media/stills/otsuka-07.webp',
-      'media/stills/otsuka-08.webp','media/stills/otsuka-09.webp','media/stills/otsuka-10.webp',
-      'media/stills/otsuka-11.webp','media/stills/otsuka-12.webp'
+      'media/stills/otsuka/01.jpg','media/stills/otsuka/02.jpg',
+      'media/stills/otsuka/03.jpg','media/stills/otsuka/04.jpg',
+      'media/stills/otsuka/05.jpg','media/stills/otsuka/06.jpg',
+      'media/stills/otsuka/07.jpg','media/stills/otsuka/08.jpg',
+      'media/stills/otsuka/09.jpg','media/stills/otsuka/10.jpg',
+      'media/stills/otsuka/11.jpg','media/stills/otsuka/12.jpg',
+      'media/stills/otsuka/13.jpg','media/stills/otsuka/14.jpg',
+      'media/stills/otsuka/15.jpg','media/stills/otsuka/16.jpg',
+      'media/stills/otsuka/17.jpg','media/stills/otsuka/18.jpg',
+      'media/stills/otsuka/19.jpg','media/stills/otsuka/20.jpg',
+      'media/stills/otsuka/21.jpg','media/stills/otsuka/22.jpg',
+      'media/stills/otsuka/23.jpg','media/stills/otsuka/24.jpg',
+      'media/stills/otsuka/25.jpg','media/stills/otsuka/26.jpg',
     ],
     bts: []
     /* drive 1rn3sPyVojHsYmz9aEme9i7EeZuv_HmnV */
   },
+  // helm-baqa-el-seera
   {
     id: 'helm-baqa-el-seera',
     year: 2023,                    // the client's own summary file is named "…٢٠٢٣"
@@ -520,30 +654,57 @@ export const SPIRIT_WORKS = [
     /* Verbatim from the client's own summary file in the film's Drive folder
        (فيلم حلم بقاء السيرة٢٠٢٣.docx). */
     synopsis: {
-      en: 'The documentary “The Dream of a Lasting Legacy” takes audiences on a journey through the life of Dr. Mona El-Sabban, one of the pioneers of film education in the Arab world, who dedicated her career to transforming cinematic knowledge into an opportunity for anyone with a dream of becoming a filmmaker. From her early passion for editing and her studies at the Cinema Institute to working alongside some of Egypt’s leading directors, the film traces a professional journey that began behind the editing table and later took her to Beirut and Palestinian cinema, where she worked, taught, and helped nurture a new generation of filmmakers. Upon returning to Egypt, Mona El-Sobban embraced the future, championing the introduction of video and digital technologies into film education and working to modernize curricula and create an educational environment capable of keeping pace with technological change. But her greatest dream extended far beyond the walls of the institute. Through her vision and determination, she founded the Arab School for Cinema and Television, a pioneering initiative that made film education available online in Arabic, opening its doors to thousands of students across Egypt and the Arab world — including those whose circumstances or disabilities prevented them from accessing traditional education. Through testimonies, archival materials, and moments from her personal and professional journey, the film portrays a woman who saw education not simply as a profession, but as a mission and a means of shaping the future. “The Dream of a Lasting Legacy” is a film about an unstoppable passion and a woman who believed that the greatest legacy one can leave behind is knowledge that continues long after them — a legacy that refuses to end because its creator still believes she has so much more to give.',
-      ar: 'يأخذ الفيلم الوثائقي «حلم بقاء السيرة» المشاهد في رحلة داخل حياة الدكتورة منى الصبان، إحدى أبرز رائدات تعليم السينما في العالم العربي، والتي كرّست مسيرتها لتحويل المعرفة السينمائية إلى فرصة متاحة لكل من يحلم بأن يصبح صانع أفلام. من شغفها المبكر بالمونتاج ودراستها في معهد السينما، إلى عملها مع كبار المخرجين، يرصد الفيلم محطات رحلة مهنية بدأت خلف طاولة المونتاج، ثم امتدت إلى بيروت والسينما الفلسطينية، حيث عملت ودرّست وأسهمت في صناعة جيل جديد من السينمائيين. وبعودتها إلى مصر، تدخل منى الصبان في مواجهة مع المستقبل، فتدفع نحو إدخال الفيديو والتقنيات الرقمية إلى تعليم السينما، وتعمل على تطوير المناهج وتأسيس بيئة تعليمية تواكب التحولات التكنولوجية. لكن حلمها الأكبر كان أبعد من جدران المعهد. فمن خلال رؤيتها وإصرارها، ولدت المدرسة العربية للسينما والتلفزيون، لتصبح تجربة رائدة أتاحت تعلم فنون السينما عن بُعد باللغة العربية، وفتحت أبوابها لآلاف الدارسين في مصر والعالم العربي، بمن فيهم من حالت ظروفهم أو إعاقتهم دون الوصول إلى التعليم التقليدي. ومن خلال شهادات ومواد أرشيفية ومحطات من حياتها الشخصية والمهنية، يكشف الفيلم عن امرأة لم ترَ التعليم مجرد مهنة، بل رسالة وأداة لصناعة المستقبل. «حلم بقاء السيرة» هو فيلم عن الشغف الذي لا يهدأ، وعن امرأة آمنت بأن أفضل ما يمكن أن يتركه الإنسان وراءه هو المعرفة التي تستمر بعده؛ سيرة لا تريد أن تنتهي، لأن صاحبَتها ما زالت تؤمن بأن لديها الكثير لتقدمه.'
+      en: `The documentary “The Dream of a Lasting Legacy” takes audiences on a journey through the life of Dr. Mona El-Sabban, one of the pioneers of film education in the Arab world, who dedicated her career to transforming cinematic knowledge into an opportunity for anyone with a dream of becoming a filmmaker.
+          From her early passion for editing and her studies at the Cinema Institute to working alongside some of Egypt’s leading directors, the film traces a professional journey that began behind the editing table and later took her to Beirut and Palestinian cinema, where she worked, taught, and helped nurture a new generation of filmmakers.
+          Upon returning to Egypt, Mona El-Sobban embraced the future, championing the introduction of video and digital technologies into film education and working to modernize curricula and create an educational environment capable of keeping pace with technological change.
+          But her greatest dream extended far beyond the walls of the institute. Through her vision and determination, she founded the Arab School for Cinema and Television, a pioneering initiative that made film education available online in Arabic, opening its doors to thousands of students across Egypt and the Arab world—including those whose circumstances or disabilities prevented them from accessing traditional education.
+          Through testimonies, archival materials, and moments from her personal and professional journey, the film portrays a woman who saw education not simply as a profession, but as a mission and a means of shaping the future.
+          “The Dream of a Lasting Legacy” is a film about an unstoppable passion and a woman who believed that the greatest legacy one can leave behind is knowledge that continues long after them—a legacy that refuses to end because its creator still believes she has so much more to give.`,
+      ar:`يأخذ الفيلم الوثائقي "حلم بقاء السيرة" المشاهد في رحلة داخل حياة الدكتورة منى الصبان، إحدى أبرز رائدات تعليم السينما في العالم العربي، والتي كرّست مسيرتها لتحويل المعرفة السينمائية إلى فرصة متاحة لكل من يحلم بأن يصبح صانع أفلام.
+          من شغفها المبكر بالمونتاج ودراستها في معهد السينما، إلى عملها مع كبار المخرجين، يرصد الفيلم محطات رحلة مهنية بدأت خلف طاولة المونتاج، ثم امتدت إلى بيروت والسينما الفلسطينية، حيث عملت ودرّست وأسهمت في صناعة جيل جديد من السينمائيين.
+          وبعودتها إلى مصر، تدخل منى الصبان في مواجهة مع المستقبل، فتدفع نحو إدخال الفيديو والتقنيات الرقمية إلى تعليم السينما، وتعمل على تطوير المناهج وتأسيس بيئة تعليمية تواكب التحولات التكنولوجية.
+          لكن حلمها الأكبر كان أبعد من جدران المعهد. فمن خلال رؤيتها وإصرارها، ولدت المدرسة العربية للسينما والتلفزيون، لتصبح تجربة رائدة أتاحت تعلم فنون السينما عن بُعد باللغة العربية، وفتحت أبوابها لآلاف الدارسين في مصر والعالم العربي، بمن فيهم من حالت ظروفهم أو إعاقتهم دون الوصول إلى التعليم التقليدي.
+          ومن خلال شهادات ومواد أرشيفية ومحطات من حياتها الشخصية والمهنية، يكشف الفيلم عن امرأة لم ترَ التعليم مجرد مهنة، بل رسالة وأداة لصناعة المستقبل.
+          "حلم بقاء السيرة"  هو فيلم عن الشغف الذي لا يهدأ، وعن امرأة آمنت بأن أفضل ما يمكن أن يتركه الإنسان وراءه هو المعرفة التي تستمر بعده؛ سيرة لا تريد أن تنتهي، لأن صاحبَتها ما زالت تؤمن بأن لديها الكثير لتقدمه.`
     },
     /* The client's own stills from the film's Drive folder, resized only —
        no grade, no retouch. */
-    image: 'media/stills/helm-baqa-el-seera-frame.webp',
+    hero: 'media/stills/helm-baqa-el-seera/hero.png',
+    image: 'media/stills/helm-baqa-el-seera/hero.png',
     /* The client's sheet is 3840x2160 key art rather than a portrait one-sheet;
        kept at its own ratio. */
-    poster: 'media/posters/helm-baqa-el-seera.webp',
+    poster: 'media/stills/helm-baqa-el-seera/poster.jpg',
     watch: 'https://www.youtube.com/watch?v=RYyEdfoVtJQ',
     embed: 'https://www.youtube-nocookie.com/embed/RYyEdfoVtJQ',
     /* No promo button: the only other video in the folder is "Sequence 04.mp4",
        which the client has not named as a promo — confirm before linking it. */
     gallery: [
-      'media/stills/helm-baqa-el-seera-02.webp','media/stills/helm-baqa-el-seera-03.webp',
-      'media/stills/helm-baqa-el-seera-04.webp','media/stills/helm-baqa-el-seera-05.webp',
-      'media/stills/helm-baqa-el-seera-06.webp','media/stills/helm-baqa-el-seera-07.webp',
-      'media/stills/helm-baqa-el-seera-08.webp','media/stills/helm-baqa-el-seera-09.webp',
-      'media/stills/helm-baqa-el-seera-10.webp','media/stills/helm-baqa-el-seera-11.webp',
-      'media/stills/helm-baqa-el-seera-12.webp','media/stills/helm-baqa-el-seera-13.webp'
+      'media/stills/helm-baqa-el-seera/01.jpg','media/stills/helm-baqa-el-seera/02.jpg',
+      'media/stills/helm-baqa-el-seera/03.jpg','media/stills/helm-baqa-el-seera/04.jpg',
+      'media/stills/helm-baqa-el-seera/05.jpg','media/stills/helm-baqa-el-seera/06.jpg',
+      'media/stills/helm-baqa-el-seera/07.jpg','media/stills/helm-baqa-el-seera/08.jpg',
+      'media/stills/helm-baqa-el-seera/09.jpg','media/stills/helm-baqa-el-seera/10.jpg',
+      'media/stills/helm-baqa-el-seera/11.jpg','media/stills/helm-baqa-el-seera/12.jpg',
+      'media/stills/helm-baqa-el-seera/13.jpg','media/stills/helm-baqa-el-seera/14.jpg',
+      'media/stills/helm-baqa-el-seera/15.jpg','media/stills/helm-baqa-el-seera/16.jpg',
+      'media/stills/helm-baqa-el-seera/17.jpg','media/stills/helm-baqa-el-seera/18.jpg',
+      'media/stills/helm-baqa-el-seera/19.jpg','media/stills/helm-baqa-el-seera/20.jpg',
+      'media/stills/helm-baqa-el-seera/21.jpg','media/stills/helm-baqa-el-seera/22.jpg',
+      'media/stills/helm-baqa-el-seera/23.jpg','media/stills/helm-baqa-el-seera/24.jpg',
+      'media/stills/helm-baqa-el-seera/25.jpg','media/stills/helm-baqa-el-seera/26.jpg',
+      'media/stills/helm-baqa-el-seera/27.jpg','media/stills/helm-baqa-el-seera/28.jpg',
+      'media/stills/helm-baqa-el-seera/29.jpg','media/stills/helm-baqa-el-seera/30.jpg',
+      'media/stills/helm-baqa-el-seera/31.jpg','media/stills/helm-baqa-el-seera/32.jpg',
+      'media/stills/helm-baqa-el-seera/33.jpg','media/stills/helm-baqa-el-seera/34.jpg',
+      'media/stills/helm-baqa-el-seera/35.jpg','media/stills/helm-baqa-el-seera/36.jpg',
+      'media/stills/helm-baqa-el-seera/37.jpg','media/stills/helm-baqa-el-seera/38.jpg',
+      'media/stills/helm-baqa-el-seera/39.jpg','media/stills/helm-baqa-el-seera/40.jpg',
+
     ],
     bts: []
     /* drive 1Jze6FHOPdern0JL4bwqLZl533MLJXdHy */
   },
+  // matbakh-om-el-hana
   {
     id: 'matbakh-om-el-hana',
     year: 2026,
@@ -562,24 +723,44 @@ export const SPIRIT_WORKS = [
     /* The Arabic is verbatim from the client's own file (برنامج أم الهنا.doc);
        he supplied no English, so the English here is a translation of it. */
     synopsis: {
-      en: 'Om El Hana is a Saudi programme that takes the viewer on a journey through authentic Saudi cooking — from the heart of the Saudi badia, with its simplicity, its generosity and its ways of preparing food, to the table that gathers family and guests. The viewer comes to know the popular Saudi dishes, how they are made, the stories behind them and the way they are bound up with heritage and social custom, in a warm atmosphere that brings together food, storytelling and memory. Om El Hana: from the badia to the table, the story of a country told with the taste of authenticity.',
-      ar: 'أم الهنا برنامج سعودي يأخذ المشاهد في رحلة ممتعة عبر المطبخ السعودي الأصيل، من قلب البادية السعودية حيث البساطة والكرم وعادات إعداد الطعام، وصولًا إلى السفرة التي تجمع العائلة والضيوف. يتعرف المشاهد على الأكلات الشعبية السعودية، طرق إعدادها، قصصها وارتباطها بالتراث والعادات الاجتماعية، في أجواء دافئة تجمع بين الطعام والحكاية والذاكرة. أم الهنا من البادية إلى السفرة، حكاية وطن تُروى بطعم الأصالة.'
+      en: `Om Al-Hana is a Saudi television program that takes viewers on an engaging journey through the rich culinary heritage of Saudi Arabia. From the heart of the Saudi desert, where simplicity, generosity, and traditional cooking customs shape everyday life, to the dining table where family and guests come together.
+          The program explores traditional Saudi dishes, their preparation methods, the stories behind them, and their deep connection to the Kingdom’s cultural heritage and social traditions. Through a warm and authentic atmosphere, it brings together food, storytelling, and collective memory.
+          Om Al-Hana: From the Desert to the Dining Table — A Nation’s Story Told Through the Taste of Authenticity`,
+      ar: `أم الهنا برنامج سعودي يأخذ المشاهد في رحلة ممتعة عبر المطبخ السعودي الأصيل ، من قلب البادية السعودية حيث البساطة والكرم وعادات إعداد الطعام، وصولًا إلى السفرة التي تجمع العائلة والضيوف.
+          يتعرف المشاهد على الأكلات الشعبية السعودية ، طرق إعدادها، قصصها وارتباطها بالتراث والعادات الاجتماعية ، في أجواء دافئة تجمع بين الطعام والحكاية والذاكرة.
+          أم الهنا من البادية إلى السفرة، حكاية وطن تُروى بطعم الأصالة`
     },
     /* The client's own stills from the programme's Drive folder, resized only —
        no grade, no retouch. */
     image: 'media/stills/matbakh-om-el-hana-frame.webp',
     /* The client's sheet is 16:9 key art rather than a portrait one-sheet; kept
        at its own ratio. */
-    poster: 'media/posters/matbakh-om-el-hana.webp',
+    hero: 'media/stills/matbakh-om-el-hana/hero.webp',
+    poster: 'media/stills/matbakh-om-el-hana/poster.png',
     watch: 'https://drive.google.com/file/d/11bbUbgfml8B1xmvt1j8mfxT2H__Vnz6E/view?usp=sharing',
     embed: 'https://drive.google.com/file/d/11bbUbgfml8B1xmvt1j8mfxT2H__Vnz6E/preview',
     gallery: [
-      'media/stills/matbakh-om-el-hana-02.webp','media/stills/matbakh-om-el-hana-03.webp',
-      'media/stills/matbakh-om-el-hana-04.webp','media/stills/matbakh-om-el-hana-05.webp',
-      'media/stills/matbakh-om-el-hana-06.webp','media/stills/matbakh-om-el-hana-07.webp',
-      'media/stills/matbakh-om-el-hana-08.webp','media/stills/matbakh-om-el-hana-09.webp',
-      'media/stills/matbakh-om-el-hana-10.webp','media/stills/matbakh-om-el-hana-11.webp',
-      'media/stills/matbakh-om-el-hana-12.webp','media/stills/matbakh-om-el-hana-13.webp'
+      'media/stills/matbakh-om-el-hana/01.jpg','media/stills/matbakh-om-el-hana/02.jpg',
+      'media/stills/matbakh-om-el-hana/03.jpg','media/stills/matbakh-om-el-hana/04.jpg',
+      'media/stills/matbakh-om-el-hana/05.jpg','media/stills/matbakh-om-el-hana/06.jpg',
+      'media/stills/matbakh-om-el-hana/07.jpg','media/stills/matbakh-om-el-hana/08.jpg',
+      'media/stills/matbakh-om-el-hana/09.jpg','media/stills/matbakh-om-el-hana/10.jpg',
+      'media/stills/matbakh-om-el-hana/11.jpg','media/stills/matbakh-om-el-hana/12.jpg',
+      'media/stills/matbakh-om-el-hana/13.jpg','media/stills/matbakh-om-el-hana/14.jpg',
+      'media/stills/matbakh-om-el-hana/15.jpg','media/stills/matbakh-om-el-hana/16.jpg',
+      'media/stills/matbakh-om-el-hana/17.jpg','media/stills/matbakh-om-el-hana/18.jpg',
+      'media/stills/matbakh-om-el-hana/19.jpg','media/stills/matbakh-om-el-hana/20.jpg',
+      'media/stills/matbakh-om-el-hana/21.jpg','media/stills/matbakh-om-el-hana/22.jpg',
+      'media/stills/matbakh-om-el-hana/23.jpg','media/stills/matbakh-om-el-hana/24.jpg',
+      'media/stills/matbakh-om-el-hana/25.jpg','media/stills/matbakh-om-el-hana/26.jpg',
+      'media/stills/matbakh-om-el-hana/27.jpg','media/stills/matbakh-om-el-hana/28.jpg',
+      'media/stills/matbakh-om-el-hana/29.jpg','media/stills/matbakh-om-el-hana/30.jpg',
+      'media/stills/matbakh-om-el-hana/31.jpg','media/stills/matbakh-om-el-hana/32.jpg',
+      'media/stills/matbakh-om-el-hana/33.jpg','media/stills/matbakh-om-el-hana/34.jpg',
+      'media/stills/matbakh-om-el-hana/35.jpg','media/stills/matbakh-om-el-hana/36.jpg',
+      'media/stills/matbakh-om-el-hana/37.jpg','media/stills/matbakh-om-el-hana/38.jpg',
+      'media/stills/matbakh-om-el-hana/39.jpg','media/stills/matbakh-om-el-hana/40.jpg',
+
     ],
     bts: []
     /* drive 1l9UbNTffn1WW4rf592w1I24JQhHdYFTl — the folder's own cut is
