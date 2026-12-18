@@ -688,9 +688,9 @@ export default function HomeMain({ lang }) {
     </div>
     <figure className={`relative m-0 mt-[clamp(48px,6vw,80px)] aspect-[32/9] overflow-hidden [clip-path:polygon(4%_0,100%_0,96%_100%,0_100%)] after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(90deg,rgba(11,11,12,.55),transparent_30%,transparent_70%,rgba(11,11,12,.55))] max-[900px]:aspect-[21/9] [&>img]:h-full [&>img]:w-full [&>img]:object-cover opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none`} data-rv aria-hidden="true">
       <Image quality={90} fill sizes="(max-width: 900px) 92vw, 90vw" src="/assets/img/home/studio-band.webp" alt="" />
-      <span className="absolute start-0 top-0 z-[1] h-full w-[18%] [background:linear-gradient(115deg,var(--color-red)_0_22%,transparent_22.4%)]">
+      <span className="absolute left-0 top-0 z-[1] h-full w-[18%] [background:linear-gradient(115deg,var(--color-red)_0_22%,transparent_22.4%)]">
       </span>
-      <span className="absolute end-0 top-0 z-[1] h-full w-[18%] [background:linear-gradient(115deg,transparent_77.6%,var(--color-red)_78%)]">
+      <span className="absolute right-0 top-0 z-[1] h-full w-[18%] [background:linear-gradient(115deg,transparent_77.6%,var(--color-red)_78%)]">
       </span>
     </figure>
   </div>

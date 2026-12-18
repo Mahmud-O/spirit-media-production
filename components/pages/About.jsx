@@ -79,7 +79,7 @@ export default function AboutMain({ lang }) {
           <p className={`text-paper text-[clamp(1.22rem,1.75vw,1.52rem)] leading-[1.65] max-w-[60ch] [&_a]:border-b [&_a]:border-current [&_a]:text-red-tx rtl:text-[clamp(1.28rem,1.85vw,1.6rem)] rtl:leading-[1.95] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none`} data-rv>
             تأسست Spirit Media Production عام 2014 على يد المنتج والمخرج 
             <a href={`/${lang}/about-ceo`}>
-              عمر أحمد خضير
+             {' '} عمر أحمد خضير
             </a>
             ، وهي شركة مستقلة متخصصة في الإنتاج الإعلامي الراقي، تُعنى بتطوير وإنتاج محتوى بصري بمستوى عالمي، يتجاوز الحدود الثقافية والجغرافية، ويترك أثرًا لدى مختلف الثقافات والأجيال.
           </p>

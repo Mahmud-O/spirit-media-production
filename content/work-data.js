@@ -769,11 +769,12 @@ export const SPIRIT_WORKS = [
   },
 
   /* =======================================================================
-     02 — POST PRODUCTION & CREATIVE SOLUTIONS
+     03 — POST PRODUCTION & CREATIVE SOLUTIONS
      Source: the client's "POST-PRODUCTION & CREATIVE SOLUTIONS" brief.
      Titles Spirit finished for someone else. Kept apart from section 01 on
      purpose: claiming a Pringles spot as a Spirit production overstates it.
      ======================================================================= */
+  //  ghariban-wa-laila
   {
     id: 'ghariban-wa-laila',
     year: 2022,
@@ -801,6 +802,7 @@ export const SPIRIT_WORKS = [
     /* drive 1W-eHUndYkDrX6olbS9n0rl-BsG8wBirl — the folder holds only the Vimeo
        link, no stills and no sheet. */
   },
+  // qatar-charity-showreel
   {
     id: 'qatar-charity-showreel',
     year: 2025,
@@ -821,10 +823,9 @@ export const SPIRIT_WORKS = [
     gallery: [], bts: []
     /* drive 1qQOwTv4RdlW93ym4ZJfEiPAHtemr9nrB — TODO: confirm public-display clearance */
   },
+  // pringles
   {
     id: 'pringles',
-    /* the commercial and its stills are square (1:1) */
-    ratio: '1/1',
     year: 2018,
     division: 'post',
     title:    { en: 'Pringles Commercial', ar: 'إعلان برينجلز' },
@@ -855,6 +856,7 @@ export const SPIRIT_WORKS = [
     ],
     bts: []
   },
+  // qatar-museums
   {
     id: 'qatar-museums',
     /* source video is vertical (1080x1920) */
@@ -910,15 +912,14 @@ export const SPIRIT_WORKS = [
   },
 
   /* =======================================================================
-     03 — PRODUCTION SUPPORT & LOGISTICS
+     02 — PRODUCTION SUPPORT & LOGISTICS
      Source: the client's "PRODUCTION SUPPORT & LOGISTICS" brief, which names
      these five by title and gives the collaborating country for each. English
      titles below are his, not ours.
      ======================================================================= */
+    // ahl-taybah
   {
     id: 'ahl-taybah',
-    /* source video is vertical (1080x1920) */
-    ratio: '9/16',
     year: 2022,
     division: 'support',
     title:    { en: 'The Good People of Thebes', ar: 'أهل طيبة الطيبة' },
@@ -931,19 +932,17 @@ export const SPIRIT_WORKS = [
     },
     /* Frames from the client's own cut (1080x1920), cropped to the layout and
        resized — no grade, no retouch. The broadcaster bug is left where it sits. */
-    image: 'media/stills/ahl-taybah-hero.webp',
-    poster: 'media/posters/ahl-taybah.webp', /* frame from the film (Prophet's Mosque) */
-    watchImg: 'media/stills/ahl-taybah-watch.webp', hero: 'media/stills/ahl-taybah-hero.webp',
-    tiles: [
-      'media/stills/ahl-taybah-t1.webp','media/stills/ahl-taybah-t2.webp',
-      'media/stills/ahl-taybah-t3.webp','media/stills/ahl-taybah-t4.webp'
-    ],
+    image: 'media/stills/ahl-taybah/hero.webp',
+    poster: 'media/stills/ahl-taybah/hero.webp', /* frame from the film (Prophet's Mosque) */
+    watchImg: 'media/stills/ahl-taybah/hero.webp', hero: 'media/stills/ahl-taybah/hero.webp',
+    tiles: [],
     watch: 'https://drive.google.com/file/d/1L1zxCyyNtEkewVicMHeZ-oMCGZ24QtcR/view?usp=sharing',
     embed: 'https://drive.google.com/file/d/1L1zxCyyNtEkewVicMHeZ-oMCGZ24QtcR/preview',
     gallery: [], bts: []
     /* The subject is المدينة المنورة, not Egypt — the "Egypt" in the old role line
        looked wrong against the footage; confirm what Spirit's role actually was. */
   },
+  // palestinian-cinema
   {
     id: 'palestinian-cinema',
     year: 2021,                                   // TODO: confirm year
@@ -958,15 +957,15 @@ export const SPIRIT_WORKS = [
     /* No client material for this title yet — the old lead was artwork
        generated before his folders arrived, so it has been taken off. */
     /* The film's own published key frame, cropped and resized only. */
-    image: 'media/stills/palestinian-cinema-hero.webp', portrait: true,
-    poster: 'media/posters/palestinian-cinema.webp', /* frame from the film (archive book) */
-    watchImg: 'media/stills/palestinian-cinema-watch.webp', hero: 'media/stills/palestinian-cinema-hero.webp',
-    portrait: true,
+    image: 'media/stills/palestinian-cinema/hero.webp',
+    poster: 'media/stills/palestinian-cinema/hero.webp', /* frame from the film (archive book) */
+    watchImg: 'media/stills/palestinian-cinema/hero.webp', hero: 'media/stills/palestinian-cinema/hero.webp',
     watch: 'https://www.youtube.com/shorts/VYhQ-g_kq-4',
     embed: 'https://www.youtube-nocookie.com/embed/VYhQ-g_kq-4',
     aj360: 'https://www.aljazeera360.com/video/870764',
     gallery: [], bts: []
   },
+  // the-traveler
   {
     id: 'the-traveler',
     year: 2019,                                   // TODO: confirm year
@@ -981,14 +980,15 @@ export const SPIRIT_WORKS = [
     /* No client material for this title yet — the old lead was artwork
        generated before his folders arrived, so it has been taken off. */
     /* The film's own published key frame, cropped and resized only. */
-    image: 'media/stills/the-traveler-hero.webp', hero: 'media/stills/the-traveler-hero.webp',
-    poster: 'media/posters/the-traveler.webp', /* frame from the film */
-    watchImg: 'media/stills/the-traveler-watch.webp',
+    image: 'media/stills/the-traveler/hero.webp', hero: 'media/stills/the-traveler/hero.webp',
+    poster: 'media/stills/the-traveler/hero.webp', /* frame from the film */
+    watchImg: 'media/stills/the-traveler/hero.webp',
     watch: 'https://www.youtube.com/watch?v=eKcPgoE49hw',
     embed: 'https://www.youtube-nocookie.com/embed/eKcPgoE49hw',
     aj360: 'https://www.aljazeera360.com/video/668375',
     gallery: [], bts: []
   },
+  // less-than-147
   {
     id: 'less-than-147',
     year: 2018,                                   // TODO: confirm year
@@ -1003,14 +1003,15 @@ export const SPIRIT_WORKS = [
     /* No client material for this title yet — the old lead was artwork
        generated before his folders arrived, so it has been taken off. */
     /* The film's own published key frame, cropped and resized only. */
-    image: 'media/stills/less-than-147-hero.webp', hero: 'media/stills/less-than-147-hero.webp',
-    poster: 'media/posters/less-than-147.webp', /* frame from the film */
-    watchImg: 'media/stills/less-than-147-watch.webp',
+    image: 'media/stills/under-147/hero.webp', hero: 'media/stills/under-147/hero.webp',
+    poster: 'media/posters/under-147/hero.webp', /* frame from the film */
+    watchImg: 'media/stills/under-147/hero.webp',
     watch: 'https://www.youtube.com/watch?v=IBHwH6JolPg',
     embed: 'https://www.youtube-nocookie.com/embed/IBHwH6JolPg',
     aj360: 'https://www.aljazeera360.com/video/697809',
     gallery: [], bts: []
   },
+  // pension
   {
     id: 'pension',
     year: 2017,
@@ -1025,9 +1026,9 @@ export const SPIRIT_WORKS = [
     /* The film's own key frame, from the client's published cut. Cropped to the
        layout and resized, nothing else. */
     /* the film's own published frame, full 16:9, resize only */
-    image: 'media/stills/pension-lead.webp',
-    poster: 'media/posters/pension-poster.webp', /* frame from the film */
-    hero: 'media/stills/pension-hero.webp', watchImg: 'media/stills/pension-watch.webp',
+    image: 'media/stills/pension/hero.webp',
+    poster: 'media/stills/pension/hero.webp', 
+    hero: 'media/stills/pension/hero.webp', watchImg: 'media/stills/pension/hero.webp',
     watch: 'https://www.youtube.com/watch?v=NGPbP1Y-wP4&t=2s',
     embed: 'https://www.youtube-nocookie.com/embed/NGPbP1Y-wP4',
     gallery: [], bts: []
