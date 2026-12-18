@@ -11,17 +11,20 @@ export default function HomeMain({ lang }) {
         re-encoded at high bitrate as hero-studio-hq.mp4 — no 1080p source
         exists on Drive); poster is a frame from the same clip so there is
         no visual jump when playback starts. SiteBehavior holds it still
-        for reduced-motion users. */}
+        for reduced-motion users. Phones get hero-studio-hq-mobile.mp4
+        (same 720p, lower bitrate) via the media source below. */}
     <video
       className="hero-bg-video h-full w-full bg-[#070708] object-cover"
-      src="/media/hero-studio-hq.mp4"
       poster="/assets/img/home/hero-studio-poster.webp"
       autoPlay
       muted
       loop
       playsInline
       preload="auto"
-    />
+    >
+      <source src="/media/hero-studio-hq-mobile.mp4" media="(max-width: 767px)" />
+      <source src="/media/hero-studio-hq.mp4" />
+    </video>
   </div>
   <div className="pointer-events-none absolute inset-0 -z-[1] [background:linear-gradient(90deg,rgba(7,7,8,.55),rgba(7,7,8,.25)_55%,rgba(7,7,8,.35)),linear-gradient(180deg,rgba(7,7,8,.45),transparent_30%,transparent_70%,rgba(7,7,8,.85))]" aria-hidden="true">
   </div>

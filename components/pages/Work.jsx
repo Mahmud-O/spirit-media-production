@@ -89,6 +89,7 @@ export default function WorkMain({ lang, sort = 'oldest', onSort }) {
 
   return (
     <main id="main">
+      <h1 className="sr-only">{lang === 'ar' ? 'أعمالنا' : 'Our Work'}</h1>
       <div id="listView">
         <section id="top" className="relative pb-(--sec)">
           <div id="works">

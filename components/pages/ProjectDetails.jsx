@@ -252,7 +252,7 @@ function ProjectSoundtrack({ soundtrack, project, lang }) {
       <div className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-[clamp(16px,2.4vw,28px)] max-[520px]:grid-cols-1" data-ost>
         {cover && (
           <figure className="m-0 w-[clamp(118px,15vw,172px)] bg-ink-3">
-            <Image quality={90} width={512} height={724} sizes="172px" className="block h-auto w-full" src={cover} alt="" />
+            <Image quality={90} width={512} height={724} sizes="172px" className="block h-auto w-full" src={cover} alt={title} />
           </figure>
         )}
         <div>
@@ -381,7 +381,7 @@ function EpisodeCard({ episode, index, lang }) {
         <EpisodePlayer id={`episode-${index}`} embed={primary} poster={poster} title={title} lang={lang} aspectClass="aspect-[3/4]" />
       ) : poster ? (
         <span className="relative block aspect-[3/4] overflow-hidden bg-ink-3">
-          <Image quality={90} fill sizes="(max-width: 620px) 92vw, 320px" className="bg-ink-3 object-contain" src={poster} alt="" />
+          <Image quality={90} fill sizes="(max-width: 620px) 92vw, 320px" className="bg-ink-3 object-contain" src={poster} alt={title} />
         </span>
       ) : null}
       <div className="flex flex-col gap-[.5em]">

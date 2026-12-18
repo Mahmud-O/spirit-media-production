@@ -178,20 +178,34 @@ export default function SiteBehavior({ scope = 'home' }) {
       });
 
       if (drive) {
-        if ('IntersectionObserver' in window) {
-          const obs = new IntersectionObserver(
-            (entries) => {
-              if (entries[0].isIntersecting) {
-                obs.disconnect();
-                make(false);
-              }
-            },
-            { rootMargin: '900px 0px' }
-          );
-          obs.observe(frame);
-          cleanups.push(() => obs.disconnect());
+        /* Arm the quiet observer only once the page itself has loaded:
+           injecting the iframe before window "load" makes the load event
+           wait on Drive (very slow on Arabic pages, where fonts used to
+           delay hydration). A click before load still plays via play(). */
+        const armDrive = () => {
+          if (iframe) return;
+          if ('IntersectionObserver' in window) {
+            const obs = new IntersectionObserver(
+              (entries) => {
+                if (entries[0].isIntersecting) {
+                  obs.disconnect();
+                  make(false);
+                }
+              },
+              { rootMargin: '900px 0px' }
+            );
+            obs.observe(frame);
+            cleanups.push(() => obs.disconnect());
+          } else {
+            make(false);
+          }
+        };
+        if (document.readyState === 'complete') {
+          armDrive();
         } else {
-          make(false);
+          const onLoad = () => armDrive();
+          window.addEventListener('load', onLoad, { once: true });
+          cleanups.push(() => window.removeEventListener('load', onLoad));
         }
       }
     });
@@ -204,7 +218,11 @@ export default function SiteBehavior({ scope = 'home' }) {
       if (!lb) return;
       lbAt = (index + lbList.length) % lbList.length;
       const img = lb.querySelector('img');
-      if (img) img.src = lbList[lbAt];
+      const entry = lbList[lbAt] || {};
+      if (img) {
+        img.src = typeof entry === 'string' ? entry : entry.href;
+        img.alt = (typeof entry === 'object' && entry.alt) || '';
+      }
       lb.querySelectorAll('[data-lb-nav]').forEach((button) => {
         button.hidden = lbList.length < 2;
       });
@@ -216,7 +234,7 @@ export default function SiteBehavior({ scope = 'home' }) {
       const img = lb.querySelector('img');
       if (img) img.removeAttribute('src');
     };
-    const lbOpen = (href, group) => {
+    const lbOpen = (href, group, alt = '') => {
       if (!lb) {
         lb = document.createElement('div');
         lb.className =
@@ -232,10 +250,14 @@ export default function SiteBehavior({ scope = 'home' }) {
         lb.addEventListener('click', onLbClick);
       }
       const all = group ? Array.from(document.querySelectorAll(`a[data-lb="${group}"]`)) : [];
+      const altOf = (a) => {
+        const img = a && a.querySelector('img');
+        return (img && img.alt) || (a && a.getAttribute('aria-label')) || '';
+      };
       lbList = group
-        ? all.map((a) => a.getAttribute('href'))
-        : [href];
-      lbShow(Math.max(0, lbList.indexOf(href)));
+        ? all.map((a) => ({ href: a.getAttribute('href'), alt: altOf(a) }))
+        : [{ href, alt }];
+      lbShow(Math.max(0, lbList.findIndex((e) => e.href === href)));
       lb.classList.add('on');
       document.documentElement.style.overflow = 'hidden';
     };
@@ -255,7 +277,12 @@ export default function SiteBehavior({ scope = 'home' }) {
       const anchor = event.target.closest('a[data-lb]');
       if (!anchor) return;
       event.preventDefault();
-      lbOpen(anchor.getAttribute('href'), anchor.getAttribute('data-lb') || '');
+      const aImg = anchor.querySelector('img');
+      lbOpen(
+        anchor.getAttribute('href'),
+        anchor.getAttribute('data-lb') || '',
+        (aImg && aImg.alt) || anchor.getAttribute('aria-label') || ''
+      );
     };
     const onLbKey = (event) => {
       if (!lb || !lb.classList.contains('on')) return;

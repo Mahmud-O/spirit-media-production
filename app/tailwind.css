@@ -28,8 +28,8 @@
   /* type */
   --font-display: var(--font-archivo), "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-ui: var(--font-inter), "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-ar: "Cairo", "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
-  --font-ar-body: "IBM Plex Sans Arabic", "Cairo", "Tajawal", system-ui, sans-serif;
+  --font-ar: var(--font-cairo), "Cairo", var(--font-plex), "IBM Plex Sans Arabic", "Tajawal", system-ui, sans-serif;
+  --font-ar-body: var(--font-plex), "IBM Plex Sans Arabic", var(--font-cairo), "Cairo", "Tajawal", system-ui, sans-serif;
 
   /* home scale */
   --text-h1: clamp(1.9rem, 5.6vw, 5rem);

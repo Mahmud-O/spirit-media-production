@@ -845,8 +845,8 @@ export const SPIRIT_WORKS = [
     pnPoster: 'media/stills/pringles-06.webp',
     stills: ['media/stills/pringles-05.webp','media/stills/pringles-04.webp','media/stills/pringles-03.webp','media/stills/pringles-t3.webp'],
     tiles: [
-      'media/stills/pringles-t1.webp','media/stills/pringles-t2.webp',
-      'media/stills/pringles-t3.webp','media/stills/pringles-t4.webp'
+      'media/stills/pringles-02.webp','media/stills/pringles-03.webp',
+      'media/stills/pringles-04.webp','media/stills/pringles-05.webp'
     ],
     /* Square, because the master is — this cut was made for social. */
     gallery: [
@@ -882,8 +882,8 @@ export const SPIRIT_WORKS = [
     hero: 'media/stills/qatar-museums-hero.webp', epsImg: 'media/stills/qatar-museums-ep3.webp',
     episodeReels: true, /* panel cards: one reel per episode, side by side (no combined Episodes/Watch card) */
     tiles: [
-      'media/stills/qatar-museums-t1.webp','media/stills/qatar-museums-t2.webp',
-      'media/stills/qatar-museums-t3.webp','media/stills/qatar-museums-t4.webp'
+      'media/stills/qatar-museums-ep1-frame.webp','media/stills/qatar-museums-ep2-frame.webp',
+      'media/stills/qatar-museums-ep3.webp','media/stills/qatar-museums-ep4-frame.webp'
     ],
     episodes: [
       { title: { en: 'The Written Word', ar: 'الكلمة المخطوطة' },
@@ -1004,7 +1004,7 @@ export const SPIRIT_WORKS = [
        generated before his folders arrived, so it has been taken off. */
     /* The film's own published key frame, cropped and resized only. */
     image: 'media/stills/under-147/hero.webp', hero: 'media/stills/under-147/hero.webp',
-    poster: 'media/posters/under-147/hero.webp', /* frame from the film */
+    poster: 'media/stills/under-147/hero.webp', /* frame from the film */
     watchImg: 'media/stills/under-147/hero.webp',
     watch: 'https://www.youtube.com/watch?v=IBHwH6JolPg',
     embed: 'https://www.youtube-nocookie.com/embed/IBHwH6JolPg',

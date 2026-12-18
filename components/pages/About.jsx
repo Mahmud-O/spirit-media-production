@@ -132,8 +132,8 @@ export default function AboutMain({ lang }) {
   </div>
 </section>
 <section className={`relative py-[clamp(88px,12vw,168px)] overflow-hidden border-t border-line`} id="what">
-  <figure className="absolute inset-e-0 top-0 z-0 m-0 aspect-21/9 w-[min(54%,820px)] [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)] mask-[linear-gradient(to_left,#000_55%,transparent)] [-webkit-mask-image:linear-gradient(to_left,#000_55%,transparent)] after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(0deg,var(--color-ink)_0%,transparent_45%)] rtl:[clip-path:polygon(0_0,82%_0,100%_100%,0_100%)] rtl:[mask-image:linear-gradient(to_right,#000_55%,transparent)] rtl:[-webkit-mask-image:linear-gradient(to_right,#000_55%,transparent)] max-[900px]:relative max-[90０px]:mt-[calc(-1*var(--sec))] max-[9００px]:mb-[-1０%] max-[9００px]:w-full max-[9００px]:[clip-path:none]! max-[9００px]:[mask-image:linear-gradient(to_bottom,#₀₀₀_6₀%,transparent)]! max-[9００px]:[-webkit-mask-image:linear-gradient(to_bottom,#₀₀₀_6₀%,transparent)]!" aria-hidden="true">
-    <Image quality={90} fill sizes="(max-width: 9００px) 1００vw, 5４vw" className="object-cover opacity-9０" src="/assets/img/home/studio-band.webp" alt="" />
+  <figure className="absolute inset-e-0 top-0 z-0 m-0 aspect-21/9 w-[min(54%,820px)] [clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)] mask-[linear-gradient(to_left,#000_55%,transparent)] [-webkit-mask-image:linear-gradient(to_left,#000_55%,transparent)] after:absolute after:inset-0 after:content-[''] after:[background:linear-gradient(0deg,var(--color-ink)_0%,transparent_45%)] rtl:[clip-path:polygon(0_0,82%_0,100%_100%,0_100%)] rtl:[mask-image:linear-gradient(to_right,#000_55%,transparent)] rtl:[-webkit-mask-image:linear-gradient(to_right,#000_55%,transparent)] max-[900px]:relative max-[900px]:mt-[calc(-1*var(--sec))] max-[900px]:mb-[-10%] max-[900px]:w-full max-[900px]:[clip-path:none]! max-[900px]:[mask-image:linear-gradient(to_bottom,#000_60%,transparent)]! max-[900px]:[-webkit-mask-image:linear-gradient(to_bottom,#000_60%,transparent)]!" aria-hidden="true">
+    <Image quality={90} fill sizes="(max-width: 900px) 100vw, 54vw" className="object-cover opacity-90" src="/assets/img/home/studio-band.webp" alt="" />
   </figure>
   <div className={`mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))] relative z-1`}>
     <div className={`flex items-center gap-[14px] text-red-tx before:h-0.5 before:w-[34px] before:shrink-0 before:bg-red before:content-[""] font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none mb-7`} data-rv>
@@ -370,7 +370,7 @@ export default function AboutMain({ lang }) {
         </a>
       </div>
       <figure className={`relative m-0 aspect-[4/5] overflow-hidden max-[900px]:order-[-1] max-[900px]:max-w-[520px] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[80ms]`} data-rv>
-        <Image quality={90} fill sizes="(max-width: 900px) 92vw, 42vw" className="object-cover" src="/assets/img/ceo-portrait.webp" alt="Omar Ahmed Khodier, founder of Spirit Media Production" />
+        <Image quality={90} fill sizes="(max-width: 900px) 92vw, 42vw" className="object-cover" src="/assets/img/ceo-portrait.webp" alt={lang === 'ar' ? 'عمر أحمد خضير، مؤسس سبريت للإنتاج الفني' : 'Omar Ahmed Khodier, founder of Spirit Media Production'} />
       </figure>
     </div>
   </div>

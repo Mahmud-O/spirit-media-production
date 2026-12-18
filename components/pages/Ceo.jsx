@@ -80,7 +80,7 @@ export default function CeoMain({ lang }) {
                   priority
                   sizes="(max-width: 900px) 92vw, 42vw"
                   src="/assets/img/ceo-portrait.webp"
-                  alt="Omar Ahmed Khodier, founder of Spirit Media Production"
+                  alt={lang === 'ar' ? 'عمر أحمد خضير، مؤسس سبريت للإنتاج الفني' : 'Omar Ahmed Khodier, founder of Spirit Media Production'}
                   className="object-cover"
                 />
               </figure>
