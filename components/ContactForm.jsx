@@ -1,15 +1,6 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { lab, btn, btnIcon } from './ui';
-
-const field =
-  'w-full resize-y rounded-none border-0 border-b border-[rgba(244,241,234,.25)] bg-transparent px-0 py-[10px] ' +
-  'font-[inherit] text-paper outline-none transition-colors duration-300 focus:border-b-red';
-
-const pickLabel =
-  'inline-block cursor-pointer border border-line px-4 py-[9px] text-[.85rem] text-mute transition-all duration-300 ' +
-  'peer-checked:border-red peer-checked:bg-red/[.15] peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold';
 
 export default function ContactForm() {
   const formRef = useRef(null);
@@ -97,23 +88,23 @@ export default function ContactForm() {
 
       <div className="grid grid-cols-2 gap-7 max-[900px]:grid-cols-1">
         <div className="grid gap-[10px]">
-          <label className={`${lab} text-dim`} htmlFor="f-name">
+          <label className={`font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] text-dim`} htmlFor="f-name">
             <span data-l="en">Name</span>
             <span data-l="ar">الاسم</span>
           </label>
-          <input className={field} id="f-name" name="name" type="text" required autoComplete="name" />
+          <input className="w-full resize-y rounded-none border-0 border-b border-[rgba(244,241,234,.25)] bg-transparent px-0 py-[10px] font-[inherit] text-paper outline-none transition-colors duration-300 focus:border-b-red" id="f-name" name="name" type="text" required autoComplete="name" />
         </div>
         <div className="grid gap-[10px]">
-          <label className={`${lab} text-dim`} htmlFor="f-email">
+          <label className={`font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] text-dim`} htmlFor="f-email">
             <span data-l="en">Email</span>
             <span data-l="ar">البريد الإلكتروني</span>
           </label>
-          <input className={field} id="f-email" name="email" type="email" required autoComplete="email" />
+          <input className="w-full resize-y rounded-none border-0 border-b border-[rgba(244,241,234,.25)] bg-transparent px-0 py-[10px] font-[inherit] text-paper outline-none transition-colors duration-300 focus:border-b-red" id="f-email" name="email" type="email" required autoComplete="email" />
         </div>
       </div>
 
       <div className="grid gap-[10px]">
-        <span className={`${lab} text-dim`}>
+        <span className={`font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] text-dim`}>
           <span data-l="en">Inquiry type</span>
           <span data-l="ar">نوع الطلب</span>
         </span>
@@ -126,7 +117,7 @@ export default function ContactForm() {
               value="general"
               defaultChecked
             />
-            <span className={pickLabel}>
+            <span className="inline-block cursor-pointer border border-line px-4 py-[9px] text-[.85rem] text-mute transition-all duration-300 peer-checked:border-red peer-checked:bg-red/[.15] peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold">
               <span data-l="en">General</span>
               <span data-l="ar">استفسار عام</span>
             </span>
@@ -138,7 +129,7 @@ export default function ContactForm() {
               name="issue"
               value="feedback"
             />
-            <span className={pickLabel}>
+            <span className="inline-block cursor-pointer border border-line px-4 py-[9px] text-[.85rem] text-mute transition-all duration-300 peer-checked:border-red peer-checked:bg-red/[.15] peer-checked:text-paper peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-gold">
               <span data-l="en">Feedback</span>
               <span data-l="ar">ملاحظات</span>
             </span>
@@ -147,11 +138,11 @@ export default function ContactForm() {
       </div>
 
       <div className="grid gap-[10px]">
-        <label className={`${lab} text-dim`} htmlFor="f-msg">
+        <label className={`font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] text-dim`} htmlFor="f-msg">
           <span data-l="en">Message</span>
           <span data-l="ar">الرسالة</span>
         </label>
-        <textarea className={field} id="f-msg" name="message" rows="5" required />
+        <textarea className="w-full resize-y rounded-none border-0 border-b border-[rgba(244,241,234,.25)] bg-transparent px-0 py-[10px] font-[inherit] text-paper outline-none transition-colors duration-300 focus:border-b-red" id="f-msg" name="message" rows="5" required />
       </div>
 
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
@@ -171,13 +162,13 @@ export default function ContactForm() {
       </div>
 
       <button
-        className={`${btn} mt-1 justify-self-start bg-transparent text-paper${sending ? ' pointer-events-none opacity-50' : ''}`}
+        className={`group relative isolate mt-9 inline-flex items-center gap-4 overflow-hidden border-[1.5px] border-red px-[26px] py-4 font-display text-[.78rem] font-semibold uppercase tracking-[.2em] text-paper transition-colors duration-300 hover:text-paper rtl:font-ar rtl:text-base rtl:tracking-normal before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-red before:transition-transform before:duration-500 before:ease-home before:content-[""] hover:before:scale-x-100 rtl:before:origin-right mt-1 justify-self-start bg-transparent text-paper${sending ? ' pointer-events-none opacity-50' : ''}`}
         type="submit"
         disabled={sending}
       >
         <span data-l="en">Send Message</span>
         <span data-l="ar">إرسال الرسالة</span>
-        <svg viewBox="0 0 24 24" className={btnIcon}>
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] fill-none stroke-current stroke-[1.8] transition-transform duration-300 ease-home group-hover:translate-x-1 rtl:scale-x-[-1] rtl:group-hover:translate-x-1">
           <path d="M4 12h15M13 6l6 6-6 6" />
         </svg>
       </button>

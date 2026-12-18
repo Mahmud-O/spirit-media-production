@@ -97,6 +97,8 @@ export const SPIRIT_WORKS = [
     poster: 'media/posters/motorino.webp',
     soundtrack: {
       cover: 'media/ost/motorino.webp',
+      /* 16:9 crop of the cover for the wide soundtrack card thumbnail on the work list. */
+      card: 'media/ost/motorino-card.webp',
       /* Read off the composer's poster inside the ost folder — the file is
          named "Visba Poster", which is not the composer. */
       composer: { en: 'Mark Milad Boshry', ar: 'مارك ميلاد بشري' },
@@ -120,12 +122,12 @@ export const SPIRIT_WORKS = [
       ]
     },
     gallery: [
-      'media/stills/motorino-02.webp','media/stills/motorino-03.webp','media/stills/motorino-04.webp',
-      'media/stills/motorino-05.webp','media/stills/motorino-06.webp','media/stills/motorino-07.webp',
-      'media/stills/motorino-08.webp','media/stills/motorino-09.webp','media/stills/motorino-10.webp',
-      'media/stills/motorino-11.webp','media/stills/motorino-12.webp','media/stills/motorino-13.webp',
-      'media/stills/motorino-14.webp','media/stills/motorino-15.webp','media/stills/motorino-16.webp',
-      'media/stills/motorino-17.webp'
+      'media/stills/motorino/motorino-02.webp','media/stills/motorino/motorino-03.webp','media/stills/motorino/motorino-04.webp',
+      'media/stills/motorino/motorino-05.webp','media/stills/motorino/motorino-06.webp','media/stills/motorino/motorino-07.webp',
+      'media/stills/motorino/motorino-08.webp','media/stills/motorino/motorino-09.webp','media/stills/motorino/motorino-10.webp',
+      'media/stills/motorino/motorino-11.webp','media/stills/motorino/motorino-12.webp','media/stills/motorino/motorino-13.webp',
+      'media/stills/motorino/motorino-14.webp','media/stills/motorino/motorino-15.webp','media/stills/motorino/motorino-16.webp',
+      'media/stills/motorino/motorino-17.webp','media/stills/motorino/motorino-18.webp'
     ],
     bts: []
     /* drive 1hhIMXhOjwpzpM9UwKL-4fORPScHabLvK — the feature is 1.93 GB; see the
@@ -185,15 +187,56 @@ export const SPIRIT_WORKS = [
        right, because the master does; it has been left exactly where it sits. */
     image: 'media/stills/ghareeb-el-dar-frame.webp',
     poster: 'media/posters/ghareeb-el-dar.webp',
+    /* From the client's "Gharib el Dar OST" Drive folder (1b4aWXpEVYHD2Mjkm5Awas_uC_wlkzzSG,
+       inside the film folder): 20 numbered WAVs + the Piano variant, converted to mp3.
+       The folder's "Gharib al Dar (Full OST).wav" is the whole score in one file, so it is
+       not listed. */
+    soundtrack: {
+      cover: 'media/ost/ghareeb-el-dar.webp',
+      /* 16:9 crop of the cover for the wide soundtrack card thumbnail on the work list. */
+      card: 'media/ost/ghareeb-el-dar-card.webp',
+      /* Credited at the foot of the cover art: "Music by مارك ميلاد بشري". */
+      composer: { en: 'Mark Milad Bushra', ar: 'مارك ميلاد بشري' },
+      tracks: [
+        { t: { en: 'Intro', ar: 'Intro' }, src: 'media/ost/ghareeb-el-dar/01-intro.mp3' },
+        { t: { en: 'Fouad Abd el Meguid (Title)', ar: 'Fouad Abd el Meguid (Title)' }, src: 'media/ost/ghareeb-el-dar/02-fouad-abd-el-meguid-title.mp3' },
+        { t: { en: 'Filling the Spaces', ar: 'Filling the Spaces' }, src: 'media/ost/ghareeb-el-dar/03-filling-the-spaces.mp3' },
+        { t: { en: 'Main Theme Under Speech (Full)', ar: 'Main Theme Under Speech (Full)' }, src: 'media/ost/ghareeb-el-dar/04-main-theme-under-speech-full.mp3' },
+        { t: { en: 'Passionate Child', ar: 'Passionate Child' }, src: 'media/ost/ghareeb-el-dar/05-passionate-child.mp3' },
+        { t: { en: 'Out into the World', ar: 'Out into the World' }, src: 'media/ost/ghareeb-el-dar/06-out-into-the-world.mp3' },
+        { t: { en: 'Full Glamour', ar: 'Full Glamour' }, src: 'media/ost/ghareeb-el-dar/07-full-glamour.mp3' },
+        { t: { en: 'Conflict', ar: 'Conflict' }, src: 'media/ost/ghareeb-el-dar/08-conflict.mp3' },
+        { t: { en: 'Glamour (Long Version)', ar: 'Glamour (Long Version)' }, src: 'media/ost/ghareeb-el-dar/09-glamour-long-version.mp3' },
+        { t: { en: 'Ras el Sana', ar: 'Ras el Sana' }, src: 'media/ost/ghareeb-el-dar/10-ras-el-sana.mp3' },
+        { t: { en: 'Glamour Under Speech', ar: 'Glamour Under Speech' }, src: 'media/ost/ghareeb-el-dar/11-glamour-under-speech.mp3' },
+        { t: { en: 'Glamour', ar: 'Glamour' }, src: 'media/ost/ghareeb-el-dar/12-glamour.mp3' },
+        { t: { en: 'Remembering the Glamour', ar: 'Remembering the Glamour' }, src: 'media/ost/ghareeb-el-dar/13-remembering-the-glamour.mp3' },
+        { t: { en: 'Suffocated Talent', ar: 'Suffocated Talent' }, src: 'media/ost/ghareeb-el-dar/14-suffocated-talent.mp3' },
+        { t: { en: 'The Bitterness of Failure', ar: 'The Bitterness of Failure' }, src: 'media/ost/ghareeb-el-dar/15-the-bitterness-of-failure.mp3' },
+        { t: { en: 'Unexpected Loss', ar: 'Unexpected Loss' }, src: 'media/ost/ghareeb-el-dar/16-unexpected-loss.mp3' },
+        { t: { en: 'Photo Montage', ar: 'Photo Montage' }, src: 'media/ost/ghareeb-el-dar/17-photo-montage.mp3' },
+        { t: { en: 'Loneliness', ar: 'Loneliness' }, src: 'media/ost/ghareeb-el-dar/18-loneliness.mp3' },
+        { t: { en: 'Dying', ar: 'Dying' }, src: 'media/ost/ghareeb-el-dar/19-dying.mp3' },
+        { t: { en: 'Memory of a Unique Artist', ar: 'Memory of a Unique Artist' }, src: 'media/ost/ghareeb-el-dar/20-memory-of-a-unique-artist.mp3' },
+        { t: { en: 'Main Theme Under Speech (Piano)', ar: 'Main Theme Under Speech (Piano)' }, src: 'media/ost/ghareeb-el-dar/21-main-theme-under-speech-piano.mp3' }
+      ]
+    },
     watch: 'https://www.youtube.com/watch?v=QESqpHQxNaY',
     embed: 'https://www.youtube-nocookie.com/embed/QESqpHQxNaY',
     gallery: [
-      'media/stills/ghareeb-el-dar-02.webp','media/stills/ghareeb-el-dar-03.webp',
-      'media/stills/ghareeb-el-dar-04.webp','media/stills/ghareeb-el-dar-05.webp',
-      'media/stills/ghareeb-el-dar-06.webp','media/stills/ghareeb-el-dar-07.webp',
-      'media/stills/ghareeb-el-dar-08.webp','media/stills/ghareeb-el-dar-09.webp',
-      'media/stills/ghareeb-el-dar-10.webp','media/stills/ghareeb-el-dar-11.webp',
-      'media/stills/ghareeb-el-dar-12.webp','media/stills/ghareeb-el-dar-13.webp'
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-01.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-02.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-03.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-04.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-05.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-06.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-07.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-08.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-09.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-10.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-11.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-12.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-13.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-14.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-15.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-16.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-17.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-18.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-19.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-20.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-21.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-22.png','media/stills/ghareeb-el-dar/ghareeb-el-dar-23.png',
+      'media/stills/ghareeb-el-dar/ghareeb-el-dar-01.png',
     ],
     bts: []
     /* drive 1emIg_2J6w-8_2krJELqeFzc1C2JeWoNd
@@ -278,6 +321,8 @@ export const SPIRIT_WORKS = [
     promo: 'https://drive.google.com/file/d/181mhwv7I23ckAOKTDsqI1uCKjpJtqORC/view',
     soundtrack: {
       cover: 'media/ost/ali-ismail.webp',
+      /* 16:9 crop of the cover for the wide soundtrack card thumbnail on the work list. */
+      card: 'media/ost/ali-ismail-card.webp',
       /* Credited on the poster as Composer. */
       composer: { en: 'Mark Milad Bushra', ar: 'مارك ميلاد بشري' },
       /* Track names exactly as the client named the files; he has not supplied
@@ -562,6 +607,7 @@ export const SPIRIT_WORKS = [
     /* The film's own published key frame, cropped and resized only. */
     image: 'media/stills/ghariban-wa-laila-01.webp',
     poster: 'media/stills/ghariban-wa-laila-01.webp',
+    txHero: true, /* panel layout: details (left) + film frame (right) only, no poster tile, no "From the Work" cards */
     watchImg: 'media/stills/ghariban-wa-laila-02.webp',
     watch: 'https://vimeo.com/411160692',
     embed: 'https://player.vimeo.com/video/411160692',
@@ -588,6 +634,7 @@ export const SPIRIT_WORKS = [
     /* A frame from the showreel itself (aerial, Qatar Charity HQ), cropped and resized only. */
     image: 'media/stills/qatar-charity-lead.webp', hero: 'media/stills/qatar-charity-hero.webp',
     poster: 'media/posters/qatar-charity-showreel.webp', /* frame from the showreel (aid workers at a tent) */
+    txHero: true, /* panel layout: details (left) + film frame (right) only, no poster tile */
     watch: 'https://drive.google.com/file/d/1qQOwTv4RdlW93ym4ZJfEiPAHtemr9nrB/view?usp=share_link',
     embed: 'https://drive.google.com/file/d/1qQOwTv4RdlW93ym4ZJfEiPAHtemr9nrB/preview',
     gallery: [], bts: []
@@ -650,6 +697,7 @@ export const SPIRIT_WORKS = [
     image: 'media/stills/qatar-museums-hero.webp',
     poster: 'media/stills/qatar-museums-ep3.webp',
     hero: 'media/stills/qatar-museums-hero.webp', epsImg: 'media/stills/qatar-museums-ep3.webp',
+    episodeReels: true, /* panel cards: one reel per episode, side by side (no combined Episodes/Watch card) */
     tiles: [
       'media/stills/qatar-museums-t1.webp','media/stills/qatar-museums-t2.webp',
       'media/stills/qatar-museums-t3.webp','media/stills/qatar-museums-t4.webp'
@@ -673,6 +721,7 @@ export const SPIRIT_WORKS = [
       { title: { en: 'Etel Adnan — Simone Fattal', ar: 'إيتيل عدنان — سيمون فاتال' },
         desc:  { en: 'The Arabic edition of the pair’s exhibition film.',
                  ar: 'النسخة العربية من فيلم معرض الفنانتين.' },
+        poster: 'media/stills/qatar-museums-ep4-frame.webp', /* frame grabbed from the film itself */
         watch:  'https://drive.google.com/file/d/1JSwsPCe4M1CONeb1G6B6dct-0IAOs3dc/view' }
     ],
     gallery: [], bts: []
@@ -876,23 +925,23 @@ export const SPIRIT_DIVISIONS = [
   {
     id: 'support',
     n:  '02',
-    title: { en: 'Production Support & Logistics', ar: 'المشاركة في التنفيذ والخدمات اللوجستية' },
-    lead:  { en: 'Seamless Support. Efficient Execution.', ar: 'دعم سلس وتنفيذ فعّال.' },
+    title: { en: 'PRODUCTION PARTNERSHIP', ar: 'شراكة في التنفيذ' },
+    lead:  { en: 'Production & Execution Partnership', ar: 'شراكة الإنتاج والتنفيذ' },
     desc: {
-      en: 'We provide comprehensive production support and logistics tailored to each project’s needs. From professional crews, equipment and locations to permits, transportation, coordination and on-ground services, we make sure every part of a production runs smoothly and on schedule.',
-      ar: 'نوفر دعمًا إنتاجيًا ولوجستيًا متكاملًا وفقًا لاحتياجات كل مشروع، بدءًا من توفير الطواقم والمعدات والمواقع، وصولًا إلى التصاريح والنقل والتنسيق والخدمات الميدانية، لضمان تنفيذ سلس واحترافي وفق الجدول الزمني المحدد.'
+      en: 'We collaborate as a production partner to execute specific parts or stages of the project, working closely with the client or lead production company. We provide the required crews, equipment, locations, and production services tailored to the specific needs of each project.',
+      ar:'ندخل كشريك إنتاجي لتنفيذ جزء أو أكثر من المشروع بالتعاون مع العميل أو شركة الإنتاج الرئيسية، مع توفير الطواقم، المعدات، المواقع، والخدمات الإنتاجية المطلوبة حسب احتياج كل مشروع.'
     },
-    image: 'assets/img/div/03-support-dark.webp'
+    image: 'assets/img/div/01-full.webp'
   },
   {
     id: 'post',
     n:  '03',
-    title: { en: 'Post Production & Creative Solutions', ar: 'ما بعد الإنتاج والحلول الإبداعية' },
+    title: { en: 'Post-Production & Creative Solutions', ar: 'ما بعد الإنتاج والحلول الإبداعية' },
     lead:  { en: 'From Raw Footage to Powerful Stories.', ar: 'من المادة الخام إلى قصص مؤثرة.' },
     desc: {
       en: 'The creative process doesn’t end when filming wraps. We manage every stage of post-production and creative development — editing, colour, motion graphics, visual effects, sound design and final mastering — turning raw footage into polished content ready for delivery across platforms.',
       ar: 'لا تتوقف عملية صناعة المحتوى بانتهاء التصوير. ندير جميع مراحل ما بعد الإنتاج والحلول الإبداعية — المونتاج، وتصحيح الألوان، والرسوم المتحركة، والمؤثرات البصرية، وتصميم ومزج الصوت، والمعالجة النهائية — لتحويل المادة المصورة إلى محتوى متكامل جاهز للعرض على مختلف المنصات.'
     },
-    image: 'assets/img/div/02-post.webp'
+    image: 'assets/img/div/01-full.webp'
   }
 ];

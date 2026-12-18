@@ -5,20 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import LangLink from './LangLink';
 
-const linkBase =
-  'relative py-[6px] text-[.82rem] font-medium tracking-[.06em] text-mute transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper ' +
-  'after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-300 after:ease-home ' +
-  'hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 rtl:text-[.95rem] rtl:tracking-normal rtl:after:origin-right';
-
-const linkMobileHome =
-  'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-line max-[900px]:py-[14px] max-[900px]:text-base max-[900px]:after:hidden';
-
-const linkMobileWork =
-  'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-hair-soft max-[900px]:py-[.34em] max-[900px]:font-display max-[900px]:text-[clamp(2rem,9vw,3.2rem)] max-[900px]:normal-case max-[900px]:tracking-[-.01em] max-[900px]:text-t-70 max-[900px]:after:hidden rtl:max-[900px]:font-bold rtl:max-[900px]:text-[clamp(1.8rem,8vw,2.8rem)]';
-
-const ddItem =
-  'flex items-baseline gap-[14px] px-[14px] py-3 text-[.88rem] leading-[1.35] tracking-[.02em] text-paper/[.78] transition-colors duration-200 hover:bg-red/[.14] hover:text-paper rtl:text-base';
-
 // Shared site header. `current` marks the active page, `solid` matches the
 // original per-page nav state, `sorter` shows the Our Work sort control.
 export default function Header({ lang, current = '', solid = false, sorter = false, sort = 'oldest', onSort }) {
@@ -66,33 +52,6 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
 
   const lit = solid || stuck;
 
-  const headerClass =
-    'fixed inset-x-0 top-0 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-500 ease-e2 ' +
-    (work ? 'z-[200] flex h-[76px] items-center' : 'z-50') +
-    (lit ? ' border-hair-soft bg-ink/[.86] backdrop-blur-[18px] backdrop-saturate-[1.3]' : '');
-
-  const wrapClass = work
-    ? 'mx-auto w-full max-w-[1560px] px-[clamp(20px,5vw,80px)]'
-    : 'mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]';
-
-  const navClass = work
-    ? 'flex w-full items-center gap-[clamp(16px,3vw,48px)]'
-    : 'flex h-[84px] items-center gap-8 max-[900px]:gap-[14px] max-[620px]:h-[68px]';
-
-  const menuClass =
-    'flex items-center ' +
-    (work ? 'gap-[clamp(14px,2.2vw,34px)]' : 'gap-7') +
-    (open
-      ? work
-        ? ' max-[900px]:visible max-[900px]:opacity-100 max-[900px]:translate-y-0'
-        : ' max-[900px]:translate-y-0'
-      : work
-        ? ' max-[900px]:invisible max-[900px]:opacity-0 max-[900px]:-translate-y-2.5'
-        : ' max-[900px]:-translate-y-[120%]') +
-    (work
-      ? ' max-[900px]:fixed max-[900px]:inset-x-0 max-[900px]:bottom-0 max-[900px]:top-[76px] max-[900px]:z-[190] max-[900px]:flex-col max-[900px]:items-start max-[900px]:justify-center max-[900px]:gap-0 max-[900px]:bg-ink max-[900px]:px-[clamp(20px,5vw,80px)] max-[900px]:pb-[12vh] max-[900px]:transition-all max-[900px]:duration-500'
-      : ' max-[900px]:fixed max-[900px]:inset-x-0 max-[900px]:top-[84px] max-[900px]:flex-col max-[900px]:gap-0 max-[900px]:border-b max-[900px]:border-line max-[900px]:bg-ink/[.97] max-[900px]:px-[clamp(16px,4vw,56px)] max-[900px]:pb-7 max-[900px]:pt-3 max-[900px]:transition-transform max-[900px]:duration-500 max-[620px]:top-[68px]');
-
   const items = [
     { href: '', label: ['Home', 'الرئيسية'], key: 'home' },
     { href: '/about', label: ['About', 'من نحن'], key: 'about' },
@@ -100,8 +59,17 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
   ];
 
   return (
-    <header className={headerClass} id="nav">
-      <div className={`${wrapClass} ${navClass}`}>
+    <header
+      className={
+        'fixed inset-x-0 top-0 border-b border-transparent transition-[background-color,border-color,backdrop-filter] duration-500 ease-e2 ' +
+        (work ? 'z-[200] flex h-[76px] items-center' : 'z-50') +
+        (lit ? ' border-hair-soft bg-ink/[.86] backdrop-blur-[18px] backdrop-saturate-[1.3]' : '')
+      }
+      id="nav"
+    >
+      <div
+        className={`${work ? 'mx-auto w-full max-w-[1560px] px-[clamp(20px,5vw,80px)]' : 'mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]'} ${work ? 'flex w-full items-center gap-[clamp(16px,3vw,48px)]' : 'flex h-[84px] items-center gap-8 max-[900px]:gap-[14px] max-[620px]:h-[68px]'}`}
+      >
         <Link
           className="me-auto lg:ltr:pl-22 block shrink-0 leading-none transition-opacity duration-300 hover:opacity-[.78]"
           href={`/${lang}`}
@@ -128,7 +96,19 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
         </Link>
 
         <nav
-          className={`menu ${menuClass}`}
+          className={`menu flex items-center ${
+            (work ? 'gap-[clamp(14px,2.2vw,34px)]' : 'gap-7') +
+            (open
+              ? work
+                ? ' max-[900px]:visible max-[900px]:opacity-100 max-[900px]:translate-y-0'
+                : ' max-[900px]:translate-y-0'
+              : work
+                ? ' max-[900px]:invisible max-[900px]:opacity-0 max-[900px]:-translate-y-2.5'
+                : ' max-[900px]:-translate-y-[120%]') +
+            (work
+              ? ' max-[900px]:fixed max-[900px]:inset-x-0 max-[900px]:bottom-0 max-[900px]:top-[76px] max-[900px]:z-[190] max-[900px]:flex-col max-[900px]:items-start max-[900px]:justify-center max-[900px]:gap-0 max-[900px]:bg-ink max-[900px]:px-[clamp(20px,5vw,80px)] max-[900px]:pb-[12vh] max-[900px]:transition-all max-[900px]:duration-500'
+              : ' max-[900px]:fixed max-[900px]:inset-x-0 max-[900px]:top-[84px] max-[900px]:flex-col max-[900px]:gap-0 max-[900px]:border-b max-[900px]:border-line max-[900px]:bg-ink/[.97] max-[900px]:px-[clamp(16px,4vw,56px)] max-[900px]:pb-7 max-[900px]:pt-3 max-[900px]:transition-transform max-[900px]:duration-500 max-[620px]:top-[68px]')
+          }`}
           id="menu"
           aria-label="Main"
           onClick={(e) => {
@@ -138,7 +118,7 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
           {items.map((it) => (
             <Link
               key={it.key}
-              className={`${linkBase} ${work ? linkMobileWork : linkMobileHome}`}
+              className={`relative py-[6px] text-[.82rem] font-medium tracking-[.06em] text-mute transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-300 after:ease-home hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 rtl:text-[.95rem] rtl:tracking-normal rtl:after:origin-right ${work ? 'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-hair-soft max-[900px]:py-[.34em] max-[900px]:font-display max-[900px]:text-[clamp(2rem,9vw,3.2rem)] max-[900px]:normal-case max-[900px]:tracking-[-.01em] max-[900px]:text-t-70 max-[900px]:after:hidden rtl:max-[900px]:font-bold rtl:max-[900px]:text-[clamp(1.8rem,8vw,2.8rem)]' : 'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-line max-[900px]:py-[14px] max-[900px]:text-base max-[900px]:after:hidden'}`}
               href={`/${lang}${it.href}`}
               aria-current={current === it.key ? 'page' : undefined}
             >
@@ -150,7 +130,7 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
           <div className="group/navdd relative flex items-center max-[900px]:w-full max-[900px]:flex-col max-[900px]:items-stretch">
             <Link
               href={`/${lang}/work`}
-              className={`${linkBase} ${work ? linkMobileWork : linkMobileHome} inline-flex items-center gap-1.5`}
+              className={`relative py-[6px] text-[.82rem] font-medium tracking-[.06em] text-mute transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-300 after:ease-home hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 rtl:text-[.95rem] rtl:tracking-normal rtl:after:origin-right ${work ? 'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-hair-soft max-[900px]:py-[.34em] max-[900px]:font-display max-[900px]:text-[clamp(2rem,9vw,3.2rem)] max-[900px]:normal-case max-[900px]:tracking-[-.01em] max-[900px]:text-t-70 max-[900px]:after:hidden rtl:max-[900px]:font-bold rtl:max-[900px]:text-[clamp(1.8rem,8vw,2.8rem)]' : 'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-line max-[900px]:py-[14px] max-[900px]:text-base max-[900px]:after:hidden'} inline-flex items-center gap-1.5`}
               aria-current={current === 'work' ? 'page' : undefined}
               aria-haspopup="true"
             >
@@ -168,15 +148,15 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
               className="invisible absolute top-full z-[300] mt-[10px] min-w-[340px] -translate-y-2 border border-line border-t-2 border-t-red bg-ink/[.97] p-[10px] opacity-0 shadow-[0_18px_40px_rgba(0,0,0,.5)] transition-all duration-300 before:absolute before:inset-x-0 before:bottom-full before:h-[14px] group-hover/navdd:visible group-hover/navdd:translate-y-0 group-hover/navdd:opacity-100 group-focus-within/navdd:visible group-focus-within/navdd:translate-y-0 group-focus-within/navdd:opacity-100 rtl:-start-[18px] max-[900px]:static max-[900px]:visible max-[900px]:m-0 max-[900px]:mt-0 max-[900px]:min-w-0 max-[900px]:translate-y-0 max-[900px]:border-0 max-[900px]:bg-transparent max-[900px]:p-0 max-[900px]:pb-1.5 max-[900px]:opacity-100 max-[900px]:shadow-none max-[900px]:before:hidden"
               role="menu"
             >
-              <Link className={`${ddItem} max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-full`} role="menuitem">
+              <Link className={`flex items-baseline gap-[14px] px-[14px] py-3 text-[.88rem] leading-[1.35] tracking-[.02em] text-paper/[.78] transition-colors duration-200 hover:bg-red/[.14] hover:text-paper rtl:text-base max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-full`} role="menuitem">
                 <span className="shrink-0 font-display text-[.78rem] font-bold tracking-[.1em] text-red-tx [font-stretch:125%]">01</span>
                 <span><span data-l="en">Full Production &amp; Execution</span><span data-l="ar">الإنتاج والتنفيذ الكامل</span></span>
               </Link>
-              <Link className={`${ddItem} max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-support`} role="menuitem">
+              <Link className={`flex items-baseline gap-[14px] px-[14px] py-3 text-[.88rem] leading-[1.35] tracking-[.02em] text-paper/[.78] transition-colors duration-200 hover:bg-red/[.14] hover:text-paper rtl:text-base max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-support`} role="menuitem">
                 <span className="shrink-0 font-display text-[.78rem] font-bold tracking-[.1em] text-red-tx [font-stretch:125%]">02</span>
                 <span><span data-l="en">Production Support &amp; Logistics</span><span data-l="ar">المشاركة في التنفيذ والخدمات اللوجستية</span></span>
               </Link>
-              <Link className={`${ddItem} max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-post`} role="menuitem">
+              <Link className={`flex items-baseline gap-[14px] px-[14px] py-3 text-[.88rem] leading-[1.35] tracking-[.02em] text-paper/[.78] transition-colors duration-200 hover:bg-red/[.14] hover:text-paper rtl:text-base max-[900px]:ps-[18px] max-[900px]:pe-0 rtl:max-[900px]:ps-0 rtl:max-[900px]:pe-[18px]`} href={`/${lang}/work#band-post`} role="menuitem">
                 <span className="shrink-0 font-display text-[.78rem] font-bold tracking-[.1em] text-red-tx [font-stretch:125%]">03</span>
                 <span><span data-l="en">Post Production &amp; Creative Solutions</span><span data-l="ar">ما بعد الإنتاج والحلول الإبداعية</span></span>
               </Link>
@@ -185,7 +165,7 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
 
           <Link
             href={`/${lang}/about-ceo`}
-            className={`${linkBase} ${work ? linkMobileWork : linkMobileHome}`}
+            className={`relative py-[6px] text-[.82rem] font-medium tracking-[.06em] text-mute transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-300 after:ease-home hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 rtl:text-[.95rem] rtl:tracking-normal rtl:after:origin-right ${work ? 'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-hair-soft max-[900px]:py-[.34em] max-[900px]:font-display max-[900px]:text-[clamp(2rem,9vw,3.2rem)] max-[900px]:normal-case max-[900px]:tracking-[-.01em] max-[900px]:text-t-70 max-[900px]:after:hidden rtl:max-[900px]:font-bold rtl:max-[900px]:text-[clamp(1.8rem,8vw,2.8rem)]' : 'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-line max-[900px]:py-[14px] max-[900px]:text-base max-[900px]:after:hidden'}`}
             aria-current={current === 'ceo' ? 'page' : undefined}
           >
             <span data-l="en">CEO</span>
@@ -193,7 +173,7 @@ export default function Header({ lang, current = '', solid = false, sorter = fal
           </Link>
           <Link
             href={`/${lang}/contact`}
-            className={`${linkBase} ${work ? linkMobileWork : linkMobileHome}`}
+            className={`relative py-[6px] text-[.82rem] font-medium tracking-[.06em] text-mute transition-colors duration-300 hover:text-paper aria-[current=page]:text-paper after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:scale-x-0 after:bg-red after:transition-transform after:duration-300 after:ease-home hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 rtl:text-[.95rem] rtl:tracking-normal rtl:after:origin-right ${work ? 'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-hair-soft max-[900px]:py-[.34em] max-[900px]:font-display max-[900px]:text-[clamp(2rem,9vw,3.2rem)] max-[900px]:normal-case max-[900px]:tracking-[-.01em] max-[900px]:text-t-70 max-[900px]:after:hidden rtl:max-[900px]:font-bold rtl:max-[900px]:text-[clamp(1.8rem,8vw,2.8rem)]' : 'max-[900px]:w-full max-[900px]:border-b max-[900px]:border-line max-[900px]:py-[14px] max-[900px]:text-base max-[900px]:after:hidden'}`}
             aria-current={current === 'contact' ? 'page' : undefined}
           >
             <span data-l="en">Contact</span>

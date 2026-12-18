@@ -1,9 +1,5 @@
 import Image from 'next/image';
 import ContactForm from '@/components/ContactForm';
-import { wrap, lab, disp, h2, thin, red, rv, d } from '@/components/ui';
-
-const cueLine =
-  "relative h-14 w-px overflow-hidden bg-[rgba(244,241,234,.18)] after:absolute after:inset-x-0 after:top-[-40%] after:h-[40%] after:bg-red after:content-[''] after:animate-fall";
 
 export default function ContactMain() {
   return (
@@ -11,6 +7,7 @@ export default function ContactMain() {
       <main id="top">
         <section className="relative isolate flex min-h-[min(78vh,720px)] items-end overflow-hidden pb-[calc(var(--sec)+96px)] pt-[calc(var(--sec)+60px)]">
           <Image
+            quality={90}
             fill
             priority
             sizes="100vw"
@@ -22,30 +19,30 @@ export default function ContactMain() {
             className="absolute inset-0 -z-[1] [background:linear-gradient(180deg,rgba(8,1,3,.55),transparent_30%),linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2))] rtl:scale-x-[-1]"
             aria-hidden="true"
           />
-          <div className={wrap}>
+          <div className="mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]">
             <div
               className="mb-7 flex items-center gap-[14px] text-red-tx before:h-0.5 before:w-[34px] before:shrink-0 before:bg-red before:content-['']"
               data-rv
               data-in
             >
-              <span className={lab}>
+              <span className="font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal]">
                 <span data-l="en">Contact</span>
                 <span data-l="ar">تواصل معنا</span>
               </span>
             </div>
-            <div className={`relative ps-[clamp(18px,2vw,28px)] ${rv}`} data-rv data-in>
+            <div className={`relative ps-[clamp(18px,2vw,28px)] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none`} data-rv data-in>
               <span
                 aria-hidden="true"
                 className="absolute inset-y-[.12em] start-0 w-1 bg-gradient-to-b from-red to-red-deep [clip-path:polygon(0_0,100%_6px,100%_100%,0_calc(100%-6px))]"
               />
-              <h1 className={`${disp} ${h2}`}>
+              <h1 className={`font-display font-extrabold uppercase tracking-[.005em] [font-stretch:125%] rtl:font-ar rtl:font-bold rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal] rtl:leading-[1.3] font-display font-extrabold uppercase tracking-[.005em] [font-stretch:125%] rtl:font-ar rtl:font-bold rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal] rtl:leading-[1.3] text-h2`}>
                 <span data-l="en">
-                  <span className={`${thin} block`}>Your Story</span>
-                  <span className={`${red} block`}>Deserves to Be Told</span>
+                  <span className={`font-[250] rtl:font-[300] block`}>Your Story</span>
+                  <span className={`text-red block`}>Deserves to Be Told</span>
                 </span>
                 <span data-l="ar">
-                  <span className={`${thin} block`}>قصتك</span>
-                  <span className={`${red} block`}>تستحق أن تُروى</span>
+                  <span className={`font-[250] rtl:font-[300] block`}>قصتك</span>
+                  <span className={`text-red block`}>تستحق أن تُروى</span>
                 </span>
               </h1>
               <p className="mt-[22px] max-w-[60ch] text-lead text-paper rtl:leading-[2]" data-l="en">
@@ -64,32 +61,32 @@ export default function ContactMain() {
             data-scroll="#contactForm"
             aria-label="Go to the message form"
           >
-            <span className={`${lab} animate-cue`}>
+            <span className={`font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] animate-cue`}>
               <span data-l="en">Scroll</span>
               <span data-l="ar">انزل</span>
             </span>
-            <span className={cueLine} aria-hidden="true" />
+            <span className="relative h-14 w-px overflow-hidden bg-[rgba(244,241,234,.18)] after:absolute after:inset-x-0 after:top-[-40%] after:h-[40%] after:bg-red after:content-[''] after:animate-fall" aria-hidden="true" />
           </button>
         </section>
 
         <section className="relative overflow-hidden border-t border-line py-[clamp(88px,12vw,168px)]" id="reach">
-          <div className={wrap}>
+          <div className="mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]">
             <div className="grid grid-cols-[1.35fr_1.45fr_1.2fr_1fr_1fr] border-y border-line max-[1100px]:grid-cols-2 max-[620px]:grid-cols-1">
               {[
                 { href: 'mailto:Omar@spiritmediaproduction.com', label: ['Omar Khodier', 'عمر خضير'], value: 'Omar@spiritmediaproduction.com', delay: '' },
-                { href: 'mailto:info@spiritmediaproduction.com', label: ['General', 'الاستفسارات العامة'], value: 'info@spiritmediaproduction.com', delay: d[1] },
-                { href: 'https://www.instagram.com/spirit_media_productions/', label: ['Instagram', null], value: '@spirit_media_productions', delay: d[2], ext: true },
-                { href: 'https://www.facebook.com/share/1EG768brUH/', label: ['Facebook', null], value: 'Spirit Media Production', delay: d[3], ext: true },
-                { href: 'https://www.linkedin.com/in/omar-khodier-05b22079', label: ['LinkedIn', null], value: 'Omar Khodier', delay: d[4], ext: true },
+                { href: 'mailto:info@spiritmediaproduction.com', label: ['General', 'الاستفسارات العامة'], value: 'info@spiritmediaproduction.com', delay: 'delay-[80ms]' },
+                { href: 'https://www.instagram.com/spirit_media_productions/', label: ['Instagram', null], value: '@spirit_media_productions', delay: 'delay-[160ms]', ext: true },
+                { href: 'https://www.facebook.com/share/1EG768brUH/', label: ['Facebook', null], value: 'Spirit Media Production', delay: 'delay-[240ms]', ext: true },
+                { href: 'https://www.linkedin.com/in/omar-khodier-05b22079', label: ['LinkedIn', null], value: 'Omar Khodier', delay: 'delay-[320ms]', ext: true },
               ].map((item) => (
                 <a
                   key={item.value}
-                  className={`relative flex flex-col gap-3 px-5 py-7 transition-[background] duration-400 hover:[background:linear-gradient(180deg,transparent,rgba(196,16,29,.1))] [&+&]:border-s [&+&]:border-line max-[1100px]:border-b max-[1100px]:border-line max-[1100px]:[&:nth-child(odd)]:border-s-0 max-[620px]:[&+&]:border-s-0 ${rv} ${item.delay}`}
+                  className={`relative flex flex-col gap-3 px-5 py-7 transition-[background] duration-400 hover:[background:linear-gradient(180deg,transparent,rgba(196,16,29,.1))] [&+&]:border-s [&+&]:border-line max-[1100px]:border-b max-[1100px]:border-line max-[1100px]:[&:nth-child(odd)]:border-s-0 max-[620px]:[&+&]:border-s-0 opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none ${item.delay}`}
                   href={item.href}
                   {...(item.ext ? { target: '_blank', rel: 'noopener' } : {})}
                   data-rv
                 >
-                  <span className={`${lab} text-red-tx`}>
+                  <span className={`font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] text-red-tx`}>
                     <span data-l="en">{item.label[0]}</span>
                     {item.label[1] && <span data-l="ar">{item.label[1]}</span>}
                   </span>
@@ -101,15 +98,15 @@ export default function ContactMain() {
             </div>
 
             <div className="mt-[clamp(64px,8vw,112px)] grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start gap-[clamp(40px,6vw,96px)] max-[900px]:grid-cols-1">
-              <div className={rv} data-rv>
+              <div className="opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none" data-rv>
                 <div className="mb-[clamp(28px,3vw,40px)] flex items-center gap-5 after:h-px after:flex-1 after:bg-gradient-to-r after:from-red after:to-transparent after:content-[''] rtl:after:bg-gradient-to-l">
-                  <h3 className={`${disp} whitespace-nowrap text-[clamp(1.4rem,2.4vw,2.2rem)]`}>
+                  <h3 className={`font-display font-extrabold uppercase tracking-[.005em] [font-stretch:125%] rtl:font-ar rtl:font-bold rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal] rtl:leading-[1.3] whitespace-nowrap text-[clamp(1.4rem,2.4vw,2.2rem)]`}>
                     <span data-l="en">
-                      <span className={thin}>Our </span>
-                      <span className={red}>Studio</span>
+                      <span className="font-[250] rtl:font-[300]">Our </span>
+                      <span className="text-red">Studio</span>
                     </span>
                     <span data-l="ar">
-                      <span className={red}>المقر</span>
+                      <span className="text-red">المقر</span>
                     </span>
                   </h3>
                 </div>
@@ -136,7 +133,7 @@ export default function ContactMain() {
                 </div>
               </div>
 
-              <div className={`${rv} ${d[1]}`} data-rv>
+              <div className={`opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[80ms]`} data-rv>
                 <ContactForm />
               </div>
             </div>

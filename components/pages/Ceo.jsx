@@ -1,39 +1,30 @@
 import Image from 'next/image';
 
-const wrap = 'mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]';
-const tag =
-  'mb-7 flex items-center gap-[14px] text-red-tx before:h-0.5 before:w-[34px] before:bg-red before:content-[""]';
-const lab =
-  'font-display text-lab font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal]';
-const disp = (size) =>
-  `${size} font-display font-extrabold uppercase leading-[inherit] tracking-[.005em] [font-stretch:125%] rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal]`;
-const reveal = 'opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100';
-
 export default function CeoMain({ lang }) {
   return (
     <>
       <main id="top">
         <section className="relative overflow-hidden py-[clamp(88px,12vw,168px)]">
-          <div className={wrap}>
-            <div className={`${tag} ${lab} ${reveal}`} data-rv>
+          <div className="mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]">
+            <div className={`mb-7 flex items-center gap-[14px] text-red-tx before:h-0.5 before:w-[34px] before:bg-red before:content-[""] font-display text-lab font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100`} data-rv>
               <span data-l="en">CEO &amp; Founder</span>
               <span data-l="ar">الرئيس التنفيذي والمؤسس</span>
             </div>
             <div className="mt-6 grid grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center gap-[clamp(36px,6vw,96px)] max-[900px]:grid-cols-1">
-              <div data-rv data-in className={reveal}>
+              <div data-rv data-in className="opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100">
                 <div className="relative ps-[clamp(18px,2vw,28px)] before:absolute before:inset-y-[.12em] before:start-0 before:w-1 before:bg-gradient-to-b before:from-red before:to-red-deep before:content-[''] before:[clip-path:polygon(0_0,100%_6px,100%_100%,0_calc(100%-6px))]">
-                  <h1 className={`${disp('text-h2')} m-0`}>
+                  <h1 className={`text-h2 font-display font-extrabold uppercase leading-[1.25] tracking-[.005em] [font-stretch:125%] rtl:leading-[1.4] rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal] m-0`}>
                     <span data-l="en">
-                      <span className="font-[250] rtl:font-light">Omar Ahmed</span>
-                      <span className="text-red">Khodier</span>
+                      <span className="whitespace-nowrap font-[250] rtl:font-light">Omar Ahmed</span>
+                      <span className="block text-red">Khodier</span>
                     </span>
                     <span data-l="ar">
-                      <span className="font-[250] rtl:font-light">عمر أحمد</span>
-                      <span className="text-red">خضير</span>
+                      <span className="whitespace-nowrap font-[250] rtl:font-light">عمر أحمد</span>
+                      <span className="block text-red">خضير</span>
                     </span>
                   </h1>
                 </div>
-                <p className={`${lab} my-[22px_0_26px] text-gold`}>
+                <p className={`font-display text-lab font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal] my-[22px_0_26px] text-gold`}>
                   <span data-l="en">Egyptian Producer, Director, Editor, and Filmmaker</span>
                   <span data-l="ar">منتج ومخرج ومونتير وصانع أفلام مصري</span>
                 </p>
@@ -45,7 +36,7 @@ export default function CeoMain({ lang }) {
                     He began his professional career as a film editor, contributing to a wide range of artistic and media productions, including television series, short films, documentaries, commercials, promotional videos, and digital content. Several of the productions he edited have received numerous awards and international recognition in countries including Morocco, Italy, France, and Tunisia.
                   </p>
                   <p>
-                    In 2014, he founded <a href={`/${lang}/about`}>Spirit Media Production</a>, a production company specializing in television programs, documentary and non-fiction films, commercials, live concerts, short films, and digital content creation. Through the company, he has produced and executed numerous projects in collaboration with leading local and regional institutions.
+                    In 2014, he founded <a href={`/${lang}/about`} className='text-red border-b-2 cursor-pointer'>Spirit Media Production</a>, a production company specializing in television programs, documentary and non-fiction films, commercials, live concerts, short films, and digital content creation. Through the company, he has produced and executed numerous projects in collaboration with leading local and regional institutions.
                   </p>
                   <p>
                     Spirit Media Production has collaborated with prominent organizations including Al Jazeera Documentary Channel, Al Jazeera English, Qatar Museums, Qatar Charity, Saudi Aramco, Orman Association, Otsuka, Dreamland, and many other distinguished institutions.
@@ -79,11 +70,12 @@ export default function CeoMain({ lang }) {
                 </div>
               </div>
               <figure
-                className={`relative m-0 aspect-[4/5] overflow-hidden [clip-path:polygon(0_0,100%_0,100%_90%,86%_100%,0_100%)] rtl:[clip-path:polygon(0_0,100%_0,100%_100%,14%_100%,0_90%)] max-[900px]:order-[-1] max-[900px]:max-w-[520px] ${reveal} delay-[160ms]`}
+                className={`relative m-0 aspect-[4/5] overflow-hidden [clip-path:polygon(0_0,100%_0,100%_90%,86%_100%,0_100%)] rtl:[clip-path:polygon(0_0,100%_0,100%_100%,14%_100%,0_90%)] max-[900px]:order-[-1] max-[900px]:max-w-[520px] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 delay-[160ms]`}
                 data-rv
                 data-in
               >
                 <Image
+                  quality={90}
                   fill
                   priority
                   sizes="(max-width: 900px) 92vw, 42vw"

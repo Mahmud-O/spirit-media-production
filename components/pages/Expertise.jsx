@@ -1,53 +1,4 @@
 import Image from 'next/image';
-import { wrap, sec, lab, h2, thin, red, rv, d, tag, hblock, btn, btnIcon } from '@/components/ui';
-
-const expTrack =
-  'relative mt-[clamp(56px,7vw,96px)] grid grid-cols-6 gap-[clamp(12px,1.6vw,24px)] ' +
-  'before:absolute before:inset-x-[calc(100%/12)] before:top-[27px] before:h-0.5 before:origin-left before:scale-x-100 ' +
-  'before:bg-[repeating-linear-gradient(90deg,#C4101D_0_10px,transparent_10px_18px)] before:opacity-75 ' +
-  'before:transition-transform before:duration-[1.8s] before:ease-home before:content-[""] rtl:before:origin-right ' +
-  'max-[1100px]:grid-cols-3 max-[1100px]:gap-y-14 max-[1100px]:before:hidden ' +
-  'max-[620px]:grid-cols-1 max-[620px]:gap-y-10';
-
-const stage =
-  'group relative text-center ' +
-  'max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start';
-
-const num =
-  'relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] ' +
-  'before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink ' +
-  'before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red ' +
-  'max-[620px]:m-0 max-[620px]:[grid-row:1/5]';
-
-const ico =
-  'mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] ' +
-  '[transition:transform_.5s_var(--ease-home),filter_.5s] ' +
-  'group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden';
-
-const stageH4 =
-  'mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] ' +
-  'rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] ' +
-  'max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start';
-
-const stageRule =
-  'mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0';
-
-const stageList = 'grid gap-2 px-1 text-start';
-
-const stageLi =
-  'relative ps-4 text-[.84rem] leading-[1.45] text-mute ' +
-  'before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] ' +
-  'rtl:text-[.95rem] rtl:leading-[1.7]';
-
-const ctaH2 =
-  'max-w-[16ch] font-display text-[clamp(2.4rem,6.2vw,5.6rem)] font-bold uppercase leading-[1.02] [font-stretch:85%] ' +
-  'rtl:font-ar rtl:text-[clamp(2.2rem,5vw,4.4rem)] rtl:leading-[1.35] rtl:normal-case rtl:[font-stretch:normal]';
-
-const ctaRule = 'mb-6 mt-[30px] h-0.5 w-16 bg-red';
-
-const lensRing = 'absolute rounded-full';
-const lensShadow =
-  '[box-shadow:0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]';
 
 export default function ExpertiseMain({ lang }) {
   return (
@@ -55,6 +6,7 @@ export default function ExpertiseMain({ lang }) {
       <main id="top">
         <section className="relative isolate flex min-h-[min(78vh,720px)] items-end overflow-hidden pb-[var(--sec)] pt-[calc(var(--sec)+60px)]">
           <Image
+            quality={90}
             fill
             priority
             sizes="100vw"
@@ -66,20 +18,20 @@ export default function ExpertiseMain({ lang }) {
             className="absolute inset-0 -z-[1] [background:linear-gradient(180deg,rgba(8,1,3,.55),transparent_30%),linear-gradient(90deg,rgba(8,1,3,.95),rgba(8,1,3,.75)_45%,rgba(8,1,3,.2)),linear-gradient(0deg,var(--color-ink),transparent_40%)] rtl:scale-x-[-1]"
             aria-hidden="true"
           />
-          <div className={wrap}>
-            <div className={`${tag} ${lab} ${rv} mb-7`} data-rv data-in>
+          <div className="mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]">
+            <div className={`flex items-center gap-[14px] text-red-tx before:h-0.5 before:w-[34px] before:shrink-0 before:bg-red before:content-[""] font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none mb-7`} data-rv data-in>
               <span data-l="en">What We Do</span>
               <span data-l="ar">ماذا نقدم</span>
             </div>
-            <div className={`${hblock} ${rv} ${d[1]}`} data-rv data-in>
-              <h1 className={h2}>
+            <div className={`relative ps-[clamp(18px,2vw,28px)] before:absolute before:inset-y-[.12em] before:start-0 before:w-1 before:content-[""] before:bg-gradient-to-b before:from-red before:to-red-deep before:[clip-path:polygon(0_0,100%_6px,100%_100%,0_calc(100%-6px))] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[80ms]`} data-rv data-in>
+              <h1 className="font-display font-extrabold uppercase tracking-[.005em] [font-stretch:125%] rtl:font-ar rtl:font-bold rtl:normal-case rtl:tracking-normal rtl:[font-stretch:normal] rtl:leading-[1.3] text-h2">
                 <span data-l="en">
-                  <span className={`${thin} block`}>Our</span>
-                  <span className={`${red} block`}>Expertise</span>
+                  <span className={`font-[250] rtl:font-[300] block`}>Our</span>
+                  <span className={`text-red block`}>Expertise</span>
                 </span>
                 <span data-l="ar">
-                  <span className={`${thin} block`}>خبراتنا</span>
-                  <span className={`${red} block`}>الأساسية</span>
+                  <span className={`font-[250] rtl:font-[300] block`}>خبراتنا</span>
+                  <span className={`text-red block`}>الأساسية</span>
                 </span>
               </h1>
               <p className="mt-[18px] font-display text-[clamp(1rem,1.7vw,1.4rem)] font-medium uppercase tracking-[.14em] text-red-tx [font-stretch:118%] rtl:font-ar rtl:text-[clamp(1.15rem,2vw,1.6rem)] rtl:tracking-normal">
@@ -94,175 +46,175 @@ export default function ExpertiseMain({ lang }) {
           </div>
         </section>
 
-        <section className={`${sec} border-t border-line`} id="services">
-          <div className={wrap}>
-            <div className={expTrack} id="track">
-              <div className={`${stage} ${rv}`} data-rv data-in>
-                <div className={num}>01</div>
-                <svg className={ico}>
+        <section className={`relative py-[clamp(88px,12vw,168px)] overflow-hidden border-t border-line`} id="services">
+          <div className="mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]">
+            <div className={`relative mt-[clamp(56px,7vw,96px)] grid grid-cols-6 gap-[clamp(12px,1.6vw,24px)] before:absolute before:inset-x-[calc(100%/12)] before:top-[27px] before:h-0.5 before:origin-left before:scale-x-100 before:bg-[repeating-linear-gradient(90deg,#C4101D_0_10px,transparent_10px_18px)] before:opacity-75 before:transition-transform before:duration-[1.8s] before:ease-home before:content-[""] rtl:before:origin-right max-[1100px]:grid-cols-3 max-[1100px]:gap-y-14 max-[1100px]:before:hidden max-[620px]:grid-cols-1 max-[620px]:gap-y-10`} id="track">
+              <div className={`group relative text-center max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none`} data-rv data-in>
+                <div className={`relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red max-[620px]:m-0 max-[620px]:[grid-row:1/5]`}>01</div>
+                <svg className="mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_.5s_var(--ease-home),filter_.5s] group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden">
                   <use href="#i-bulb" />
                 </svg>
-                <h4 className={stageH4}>
+                <h4 className="mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start">
                   <span data-l="en">Original Content Development</span>
                   <span data-l="ar">تطوير المحتوى الأصلي</span>
                 </h4>
-                <div className={stageRule} />
-                <ul className={stageList} data-l="en">
-                  <li className={stageLi}>Research &amp; Development</li>
-                  <li className={stageLi}>Creative Concepts</li>
-                  <li className={stageLi}>Documentary Development</li>
-                  <li className={stageLi}>Scriptwriting</li>
-                  <li className={stageLi}>Editorial Strategy</li>
-                  <li className={stageLi}>Historical &amp; Cultural Research</li>
+                <div className="mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0" />
+                <ul className="grid gap-2 px-1 text-start" data-l="en">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Research &amp; Development</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Creative Concepts</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Documentary Development</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Scriptwriting</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Editorial Strategy</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Historical &amp; Cultural Research</li>
                 </ul>
-                <ul className={stageList} data-l="ar">
-                  <li className={stageLi}>البحث والتطوير</li>
-                  <li className={stageLi}>تطوير الأفكار الإبداعية</li>
-                  <li className={stageLi}>تطوير الأفلام الوثائقية</li>
-                  <li className={stageLi}>كتابة السيناريو</li>
-                  <li className={stageLi}>الاستراتيجية التحريرية</li>
-                  <li className={stageLi}>البحث التاريخي والثقافي</li>
+                <ul className="grid gap-2 px-1 text-start" data-l="ar">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>البحث والتطوير</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>تطوير الأفكار الإبداعية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>تطوير الأفلام الوثائقية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>كتابة السيناريو</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>الاستراتيجية التحريرية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>البحث التاريخي والثقافي</li>
                 </ul>
               </div>
 
-              <div className={`${stage} ${rv} ${d[1]}`} data-rv data-in>
-                <div className={num}>02</div>
-                <svg className={ico}>
+              <div className={`group relative text-center max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[80ms]`} data-rv data-in>
+                <div className={`relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red max-[620px]:m-0 max-[620px]:[grid-row:1/5]`}>02</div>
+                <svg className="mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_.5s_var(--ease-home),filter_.5s] group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden">
                   <use href="#i-clap" />
                 </svg>
-                <h4 className={stageH4}>
+                <h4 className="mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start">
                   <span data-l="en">Production</span>
                   <span data-l="ar">الإنتاج</span>
                 </h4>
-                <div className={stageRule} />
-                <ul className={stageList} data-l="en">
-                  <li className={stageLi}>Documentary Films</li>
-                  <li className={stageLi}>Television Programs</li>
-                  <li className={stageLi}>Commercials</li>
-                  <li className={stageLi}>Corporate Films</li>
-                  <li className={stageLi}>Brand Storytelling</li>
-                  <li className={stageLi}>Concert &amp; Live Event Production</li>
-                  <li className={stageLi}>Short Films</li>
-                  <li className={stageLi}>Digital Originals</li>
-                  <li className={stageLi}>Animation &amp; Motion Graphics</li>
+                <div className="mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0" />
+                <ul className="grid gap-2 px-1 text-start" data-l="en">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Documentary Films</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Television Programs</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Commercials</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Corporate Films</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Brand Storytelling</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Concert &amp; Live Event Production</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Short Films</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Digital Originals</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Animation &amp; Motion Graphics</li>
                 </ul>
-                <ul className={stageList} data-l="ar">
-                  <li className={stageLi}>إنتاج الأفلام الوثائقية</li>
-                  <li className={stageLi}>إنتاج البرامج التلفزيونية</li>
-                  <li className={stageLi}>إنتاج الإعلانات التجارية</li>
-                  <li className={stageLi}>إنتاج الأفلام السينمائية</li>
-                  <li className={stageLi}>سرد قصص العلامات التجارية</li>
-                  <li className={stageLi}>إنتاج الحفلات والفعاليات المباشرة</li>
-                  <li className={stageLi}>إنتاج الأفلام القصيرة</li>
-                  <li className={stageLi}>إنتاج المحتوى الرقمي الأصلي</li>
-                  <li className={stageLi}>الرسوم المتحركة والموشن جرافيك</li>
+                <ul className="grid gap-2 px-1 text-start" data-l="ar">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إنتاج الأفلام الوثائقية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إنتاج البرامج التلفزيونية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إنتاج الإعلانات التجارية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إنتاج الأفلام السينمائية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>سرد قصص العلامات التجارية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إنتاج الحفلات والفعاليات المباشرة</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إنتاج الأفلام القصيرة</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إنتاج المحتوى الرقمي الأصلي</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>الرسوم المتحركة والموشن جرافيك</li>
                 </ul>
               </div>
 
-              <div className={`${stage} ${rv} ${d[2]}`} data-rv data-in>
-                <div className={num}>03</div>
-                <svg className={ico}>
+              <div className={`group relative text-center max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[160ms]`} data-rv data-in>
+                <div className={`relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red max-[620px]:m-0 max-[620px]:[grid-row:1/5]`}>03</div>
+                <svg className="mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_.5s_var(--ease-home),filter_.5s] group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden">
                   <use href="#i-gear" />
                 </svg>
-                <h4 className={stageH4}>
+                <h4 className="mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start">
                   <span data-l="en">Production Services</span>
                   <span data-l="ar">خدمات الإنتاج</span>
                 </h4>
-                <div className={stageRule} />
-                <ul className={stageList} data-l="en">
-                  <li className={stageLi}>Executive Production</li>
-                  <li className={stageLi}>Line Production</li>
-                  <li className={stageLi}>Production Management</li>
-                  <li className={stageLi}>Location Management</li>
-                  <li className={stageLi}>Casting Coordination</li>
-                  <li className={stageLi}>Equipment &amp; Crew Management</li>
+                <div className="mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0" />
+                <ul className="grid gap-2 px-1 text-start" data-l="en">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Executive Production</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Line Production</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Production Management</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Location Management</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Casting Coordination</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Equipment &amp; Crew Management</li>
                 </ul>
-                <ul className={stageList} data-l="ar">
-                  <li className={stageLi}>الإنتاج التنفيذي</li>
-                  <li className={stageLi}>إدارة مواقع التصوير (التصاريح الأمنية والموافقات)</li>
-                  <li className={stageLi}>تنسيق اختيار المواهب</li>
-                  <li className={stageLi}>إدارة المعدات وفرق العمل</li>
+                <ul className="grid gap-2 px-1 text-start" data-l="ar">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>الإنتاج التنفيذي</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إدارة مواقع التصوير (التصاريح الأمنية والموافقات)</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>تنسيق اختيار المواهب</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>إدارة المعدات وفرق العمل</li>
                 </ul>
               </div>
 
-              <div className={`${stage} ${rv} ${d[3]}`} data-rv data-in>
-                <div className={num}>04</div>
-                <svg className={ico}>
+              <div className={`group relative text-center max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[240ms]`} data-rv data-in>
+                <div className={`relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red max-[620px]:m-0 max-[620px]:[grid-row:1/5]`}>04</div>
+                <svg className="mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_.5s_var(--ease-home),filter_.5s] group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden">
                   <use href="#i-camera" />
                 </svg>
-                <h4 className={stageH4}>
+                <h4 className="mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start">
                   <span data-l="en">Cinematography</span>
                   <span data-l="ar">التصوير السينمائي</span>
                 </h4>
-                <div className={stageRule} />
-                <ul className={stageList} data-l="en">
-                  <li className={stageLi}>Multi-Camera Production</li>
-                  <li className={stageLi}>Cinema Camera Systems</li>
-                  <li className={stageLi}>Drone Cinematography</li>
-                  <li className={stageLi}>Studio &amp; Location Production</li>
-                  <li className={stageLi}>Lighting Design</li>
-                  <li className={stageLi}>Visual Direction</li>
+                <div className="mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0" />
+                <ul className="grid gap-2 px-1 text-start" data-l="en">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Multi-Camera Production</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Cinema Camera Systems</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Drone Cinematography</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Studio &amp; Location Production</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Lighting Design</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Visual Direction</li>
                 </ul>
-                <ul className={stageList} data-l="ar">
-                  <li className={stageLi}>الإنتاج متعدد الكاميرات</li>
-                  <li className={stageLi}>أنظمة كاميرات السينما الاحترافية</li>
-                  <li className={stageLi}>التصوير السينمائي بالطائرات بدون طيار</li>
-                  <li className={stageLi}>التصوير داخل الاستوديو وفي مواقع التصوير</li>
-                  <li className={stageLi}>تصميم الإضاءة</li>
-                  <li className={stageLi}>الإخراج البصري</li>
+                <ul className="grid gap-2 px-1 text-start" data-l="ar">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>الإنتاج متعدد الكاميرات</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>أنظمة كاميرات السينما الاحترافية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>التصوير السينمائي بالطائرات بدون طيار</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>التصوير داخل الاستوديو وفي مواقع التصوير</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>تصميم الإضاءة</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>الإخراج البصري</li>
                 </ul>
               </div>
 
-              <div className={`${stage} ${rv} ${d[4]}`} data-rv data-in>
-                <div className={num}>05</div>
-                <svg className={ico}>
+              <div className={`group relative text-center max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[320ms]`} data-rv data-in>
+                <div className={`relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red max-[620px]:m-0 max-[620px]:[grid-row:1/5]`}>05</div>
+                <svg className="mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_.5s_var(--ease-home),filter_.5s] group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden">
                   <use href="#i-cut" />
                 </svg>
-                <h4 className={stageH4}>
+                <h4 className="mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start">
                   <span data-l="en">Post Production</span>
                   <span data-l="ar">ما بعد الإنتاج</span>
                 </h4>
-                <div className={stageRule} />
-                <ul className={stageList} data-l="en">
-                  <li className={stageLi}>Editing</li>
-                  <li className={stageLi}>Cinematic Color Grading</li>
-                  <li className={stageLi}>Sound Design</li>
-                  <li className={stageLi}>Audio Mixing</li>
-                  <li className={stageLi}>Motion Graphics</li>
-                  <li className={stageLi}>Visual Effects</li>
-                  <li className={stageLi}>Mastering &amp; Delivery</li>
+                <div className="mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0" />
+                <ul className="grid gap-2 px-1 text-start" data-l="en">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Editing</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Cinematic Color Grading</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Sound Design</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Audio Mixing</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Motion Graphics</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Visual Effects</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Mastering &amp; Delivery</li>
                 </ul>
-                <ul className={stageList} data-l="ar">
-                  <li className={stageLi}>المونتاج</li>
-                  <li className={stageLi}>التلوين</li>
-                  <li className={stageLi}>التصميم الصوتي</li>
-                  <li className={stageLi}>المكساج الصوتي</li>
-                  <li className={stageLi}>الموشن جرافيك</li>
-                  <li className={stageLi}>المؤثرات البصرية</li>
-                  <li className={stageLi}>الماسترينج والتسليم النهائي</li>
+                <ul className="grid gap-2 px-1 text-start" data-l="ar">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>المونتاج</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>التلوين</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>التصميم الصوتي</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>المكساج الصوتي</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>الموشن جرافيك</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>المؤثرات البصرية</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>الماسترينج والتسليم النهائي</li>
                 </ul>
               </div>
 
-              <div className={`${stage} ${rv} ${d[4]}`} data-rv data-in>
-                <div className={num}>06</div>
-                <svg className={ico}>
+              <div className={`group relative text-center max-[620px]:grid max-[620px]:grid-cols-[56px_1fr] max-[620px]:gap-x-5 max-[620px]:text-start opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[320ms]`} data-rv data-in>
+                <div className={`relative z-[1] mx-auto grid h-14 w-14 place-items-center bg-ink font-display text-[.95rem] font-bold text-paper [font-stretch:125%] before:absolute before:inset-0 before:-z-[1] before:rotate-45 before:border-2 before:border-red before:bg-ink before:transition-colors before:duration-[.4s] before:content-[""] group-hover:before:bg-red max-[620px]:m-0 max-[620px]:[grid-row:1/5]`}>06</div>
+                <svg className="mx-auto mt-7 h-[58px] w-[58px] shrink-0 fill-none stroke-paper stroke-[1.6] [stroke-linecap:round] [stroke-linejoin:round] [transition:transform_.5s_var(--ease-home),filter_.5s] group-hover:translate-y-[-5px] group-hover:[filter:drop-shadow(0_6px_18px_rgba(196,16,29,.5))] max-[620px]:hidden">
                   <use href="#i-globe" />
                 </svg>
-                <h4 className={stageH4}>
+                <h4 className="mt-4 flex min-h-[2.6em] items-center justify-center font-display text-[.98rem] font-bold leading-[1.3] [font-stretch:112%] rtl:font-ar rtl:text-[1.12rem] rtl:leading-[1.5] max-[620px]:mt-[10px] max-[620px]:min-h-0 max-[620px]:justify-start">
                   <span data-l="en">Distribution</span>
                   <span data-l="ar">التوزيع</span>
                 </h4>
-                <div className={stageRule} />
-                <ul className={stageList} data-l="en">
-                  <li className={stageLi}>Broadcast Delivery</li>
-                  <li className={stageLi}>Digital Distribution</li>
-                  <li className={stageLi}>Festival Submission</li>
-                  <li className={stageLi}>Archive Management</li>
-                  <li className={stageLi}>International Content Delivery</li>
+                <div className="mx-auto mb-[14px] mt-4 h-0.5 w-7 bg-red transition-[width] duration-500 ease-home max-[620px]:mx-0" />
+                <ul className="grid gap-2 px-1 text-start" data-l="en">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Broadcast Delivery</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Digital Distribution</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Festival Submission</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>Archive Management</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>International Content Delivery</li>
                 </ul>
-                <ul className={stageList} data-l="ar">
-                  <li className={stageLi}>تسليم المحتوى للقنوات والمنصات</li>
-                  <li className={stageLi}>التوزيع الرقمي</li>
+                <ul className="grid gap-2 px-1 text-start" data-l="ar">
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>تسليم المحتوى للقنوات والمنصات</li>
+                  <li className={`relative ps-4 text-[.84rem] leading-[1.45] text-mute before:absolute before:start-0 before:top-[.55em] before:h-1.5 before:w-1.5 before:rotate-45 before:bg-red before:content-[""] rtl:text-[.95rem] rtl:leading-[1.7]`}>التوزيع الرقمي</li>
                 </ul>
               </div>
             </div>
@@ -274,6 +226,7 @@ export default function ExpertiseMain({ lang }) {
           id="cta"
         >
           <Image
+            quality={90}
             fill
             sizes="100vw"
             className="-z-[3] object-cover object-right rtl:scale-x-[-1]"
@@ -292,28 +245,28 @@ export default function ExpertiseMain({ lang }) {
             className="absolute start-0 top-1/2 -z-[1] aspect-square w-[min(78vh,720px)] animate-focus [transform:translate(-58%,-50%)] rtl:animate-focus-r rtl:[transform:translate(58%,-50%)] max-[900px]:opacity-[.45]"
             aria-hidden="true"
           >
-            <i className={`${lensRing} inset-0 border-2 [border-color:rgba(226,69,79,.55)] ${lensShadow}`} />
-            <i className={`${lensRing} inset-[8%] border [border-color:rgba(226,69,79,.35)] ${lensShadow}`} />
-            <i className={`${lensRing} inset-[17%] border-[3px] [border-color:rgba(196,16,29,.7)] ${lensShadow}`} />
-            <i className={`${lensRing} inset-[27%] border-2 [border-color:rgba(226,69,79,.25)] ${lensShadow}`} />
+            <i className={`absolute rounded-full inset-0 border-2 [border-color:rgba(226,69,79,.55)] [box-shadow:0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]`} />
+            <i className={`absolute rounded-full inset-[8%] border [border-color:rgba(226,69,79,.35)] [box-shadow:0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]`} />
+            <i className={`absolute rounded-full inset-[17%] border-[3px] [border-color:rgba(196,16,29,.7)] [box-shadow:0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]`} />
+            <i className={`absolute rounded-full inset-[27%] border-2 [border-color:rgba(226,69,79,.25)] [box-shadow:0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]`} />
             <i
-              className={`${lensRing} inset-[36%] border-2 [border-color:rgba(255,120,120,.4)] [background:radial-gradient(circle,rgba(196,16,29,.9),rgba(155,10,17,.45)_45%,rgba(0,0,0,.9)_70%)] ${lensShadow}`}
+              className={`absolute rounded-full inset-[36%] border-2 [border-color:rgba(255,120,120,.4)] [background:radial-gradient(circle,rgba(196,16,29,.9),rgba(155,10,17,.45)_45%,rgba(0,0,0,.9)_70%)] [box-shadow:0_0_30px_rgba(196,16,29,.35),inset_0_0_30px_rgba(196,16,29,.25)]`}
             />
             <i
-              className={`${lensRing} inset-[45%] border-0 [background:radial-gradient(circle_at_40%_40%,rgba(255,180,170,.6),transparent_55%)] [box-shadow:none]`}
+              className={`absolute rounded-full inset-[45%] border-0 [background:radial-gradient(circle_at_40%_40%,rgba(255,180,170,.6),transparent_55%)] [box-shadow:none]`}
             />
           </div>
           <div
             className="pointer-events-none absolute inset-[-50%] z-[1] animate-grain opacity-[.06] [background-image:var(--grain-soft)]"
             aria-hidden="true"
           />
-          <div className={wrap}>
+          <div className="mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]">
             <div className="relative py-[var(--sec)] ps-[clamp(0px,14vw,240px)] max-[900px]:ps-0">
-              <p className={`${lab} mb-[22px] text-red-tx ${rv}`} data-rv>
+              <p className={`font-display text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:font-ar rtl:normal-case rtl:tracking-normal rtl:text-[.88rem] rtl:[font-stretch:normal] mb-[22px] text-red-tx opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none`} data-rv>
                 <span data-l="en">Your Story Deserves to Be Told</span>
                 <span data-l="ar">قصتك تستحق أن تُروى</span>
               </p>
-              <h2 className={`${ctaH2} ${rv} ${d[1]}`} data-rv>
+              <h2 className={`max-w-[16ch] font-display text-[clamp(2.4rem,6.2vw,5.6rem)] font-bold uppercase leading-[1.02] [font-stretch:85%] rtl:font-ar rtl:text-[clamp(2.2rem,5vw,4.4rem)] rtl:leading-[1.35] rtl:normal-case rtl:[font-stretch:normal] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[80ms]`} data-rv>
                 <span data-l="en">
                   And it deserves to be told the way it truly deserves
                   <em className="not-italic text-red">.</em>
@@ -323,17 +276,17 @@ export default function ExpertiseMain({ lang }) {
                   <em className="not-italic text-red">.</em>
                 </span>
               </h2>
-              <div className={`${ctaRule} ${rv} ${d[2]}`} data-rv />
-              <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] ${rv} ${d[2]}`} data-l="en" data-rv>
+              <div className={`mb-6 mt-[30px] h-0.5 w-16 bg-red opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[160ms]`} data-rv />
+              <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[160ms]`} data-l="en" data-rv>
                 We tell stories through a lens that makes a difference, turning ideas into inspiring cinematic and documentary work that leaves a lasting impression on its audience.
               </p>
-              <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] ${rv} ${d[2]}`} data-l="ar" data-rv>
+              <p className={`max-w-[52ch] text-[rgba(244,241,234,.78)] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[160ms]`} data-l="ar" data-rv>
                 نحن نروي القصص من خلال عدسة تصنع الفارق؛ لنحوّل الأفكار إلى أعمال سينمائية ووثائقية ملهمة تترك أثرًا خالدًا في وجدان الجمهور.
               </p>
-              <a className={`${btn} [font-stretch:112%] ${rv} ${d[3]}`} href={`/${lang}/contact`} data-rv>
+              <a className={`group relative isolate mt-9 inline-flex items-center gap-4 overflow-hidden border-[1.5px] border-red px-[26px] py-4 font-display text-[.78rem] font-semibold uppercase tracking-[.2em] text-paper transition-colors duration-300 hover:text-paper rtl:font-ar rtl:text-base rtl:tracking-normal before:absolute before:inset-0 before:-z-10 before:origin-left before:scale-x-0 before:bg-red before:transition-transform before:duration-500 before:ease-home before:content-[""] hover:before:scale-x-100 rtl:before:origin-right [font-stretch:112%] opacity-0 translate-y-7 transition-[opacity,transform] duration-1000 ease-home data-[in]:translate-y-0 data-[in]:opacity-100 motion-reduce:translate-y-0 motion-reduce:opacity-100 motion-reduce:transition-none delay-[240ms]`} href={`/${lang}/contact`} data-rv>
                 <span data-l="en">Contact Us</span>
                 <span data-l="ar">تواصل معنا</span>
-                <svg className={btnIcon} viewBox="0 0 24 24">
+                <svg className="h-[18px] w-[18px] fill-none stroke-current stroke-[1.8] transition-transform duration-300 ease-home group-hover:translate-x-1 rtl:scale-x-[-1] rtl:group-hover:translate-x-1" viewBox="0 0 24 24">
                   <path d="M4 12h15M13 6l6 6-6 6" />
                 </svg>
               </a>

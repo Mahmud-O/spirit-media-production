@@ -136,7 +136,9 @@ export default function SiteBehavior({ scope = 'home' }) {
       const make = (auto) => {
         if (iframe) return iframe;
         let url = src;
-        if (auto && !drive) url += (url.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&playsinline=1&rel=0';
+        if (auto && !drive) {
+          url += (url.indexOf('?') < 0 ? '?' : '&') + 'autoplay=1&playsinline=1&rel=0' + (/youtube(-nocookie)?\.com\/embed\//.test(src) ? '&vq=hd1080' : '');
+        }
         iframe = document.createElement('iframe');
         iframe.src = url;
         iframe.allow = 'autoplay; fullscreen; encrypted-media; picture-in-picture';

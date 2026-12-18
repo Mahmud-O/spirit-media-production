@@ -4,20 +4,6 @@ import Image from 'next/image';
 export default function Footer({ lang, layout = 'home' }) {
   const work = layout === 'work';
 
-  const wrapClass = work
-    ? 'mx-auto w-full max-w-[1560px] px-[clamp(20px,5vw,80px)]'
-    : 'mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]';
-
-  const gridClass = work
-    ? 'grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-[clamp(28px,5vw,90px)] max-[900px]:grid-cols-2 max-[560px]:grid-cols-1'
-    : 'grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 max-[900px]:grid-cols-2 max-[620px]:grid-cols-1';
-
-  const h4Class = 'mb-[1.4em] text-dim';
-
-  const linkClass = work
-    ? 'text-[.92rem] text-t-46 transition-colors duration-300 hover:text-paper'
-    : 'text-[.92rem] text-mute transition-colors duration-300 hover:text-paper';
-
   return (
     <footer
       className={
@@ -26,8 +12,8 @@ export default function Footer({ lang, layout = 'home' }) {
           : 'border-t border-line bg-[#080809] pt-[clamp(56px,7vw,88px)] pb-8'
       }
     >
-      <div className={wrapClass}>
-        <div className={gridClass}>
+      <div className={work ? 'mx-auto w-full max-w-[1560px] px-[clamp(20px,5vw,80px)]' : 'mx-auto w-[min(1320px,100%-2*clamp(16px,4vw,56px))]'}>
+        <div className={work ? 'grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-[clamp(28px,5vw,90px)] max-[900px]:grid-cols-2 max-[560px]:grid-cols-1' : 'grid grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 max-[900px]:grid-cols-2 max-[620px]:grid-cols-1'}>
           <div>
             <a
               className={
@@ -70,18 +56,18 @@ export default function Footer({ lang, layout = 'home' }) {
           </div>
 
           <div>
-            <h4 className={`${h4Class} text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal`}>
+            <h4 className="mb-[1.4em] text-dim text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal">
               <span data-l="en">Contact</span>
               <span data-l="ar">تواصل</span>
             </h4>
             <ul className={work ? 'grid gap-[.95em]' : 'grid gap-[10px]'}>
               <li>
-                <a className={linkClass} href="mailto:Omar@spiritmediaproduction.com">
+                <a className={work ? 'text-[.92rem] text-t-46 transition-colors duration-300 hover:text-paper' : 'text-[.92rem] text-mute transition-colors duration-300 hover:text-paper'} href="mailto:Omar@spiritmediaproduction.com">
                   Omar@spiritmediaproduction.com
                 </a>
               </li>
               <li>
-                <a className={linkClass} href="mailto:info@spiritmediaproduction.com">
+                <a className={work ? 'text-[.92rem] text-t-46 transition-colors duration-300 hover:text-paper' : 'text-[.92rem] text-mute transition-colors duration-300 hover:text-paper'} href="mailto:info@spiritmediaproduction.com">
                   info@spiritmediaproduction.com
                 </a>
               </li>
@@ -89,21 +75,21 @@ export default function Footer({ lang, layout = 'home' }) {
           </div>
 
           <div>
-            <h4 className={`${h4Class} text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal`}>
+            <h4 className="mb-[1.4em] text-dim text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal">
               <span data-l="en">Navigate</span>
               <span data-l="ar">تصفح</span>
             </h4>
             <ul className={work ? 'grid gap-[.95em]' : 'grid gap-[10px]'}>
-              <li><Link className={linkClass} href={`/${lang}/about`}><span data-l="en">About</span><span data-l="ar">من نحن</span></Link></li>
-              <li><Link className={linkClass} href={`/${lang}/expertise`}><span data-l="en">Expertise</span><span data-l="ar">خبراتنا</span></Link></li>
-              <li><Link className={linkClass} href={`/${lang}/work`}><span data-l="en">Work</span><span data-l="ar">أعمالنا</span></Link></li>
-              <li><Link className={linkClass} href={`/${lang}/about-ceo`}><span data-l="en">CEO</span><span data-l="ar">الرئيس التنفيذي</span></Link></li>
-              <li><Link className={linkClass} href={`/${lang}/contact`}><span data-l="en">Contact</span><span data-l="ar">تواصل</span></Link></li>
+              <li><Link className={work ? 'text-[.92rem] text-t-46 transition-colors duration-300 hover:text-paper' : 'text-[.92rem] text-mute transition-colors duration-300 hover:text-paper'} href={`/${lang}/about`}><span data-l="en">About</span><span data-l="ar">من نحن</span></Link></li>
+              <li><Link className={work ? 'text-[.92rem] text-t-46 transition-colors duration-300 hover:text-paper' : 'text-[.92rem] text-mute transition-colors duration-300 hover:text-paper'} href={`/${lang}/expertise`}><span data-l="en">Expertise</span><span data-l="ar">خبراتنا</span></Link></li>
+              <li><Link className={work ? 'text-[.92rem] text-t-46 transition-colors duration-300 hover:text-paper' : 'text-[.92rem] text-mute transition-colors duration-300 hover:text-paper'} href={`/${lang}/work`}><span data-l="en">Work</span><span data-l="ar">أعمالنا</span></Link></li>
+              <li><Link className={work ? 'text-[.92rem] text-t-46 transition-colors duration-300 hover:text-paper' : 'text-[.92rem] text-mute transition-colors duration-300 hover:text-paper'} href={`/${lang}/about-ceo`}><span data-l="en">CEO</span><span data-l="ar">الرئيس التنفيذي</span></Link></li>
+              <li><Link className={work ? 'text-[.92rem] text-t-46 transition-colors duration-300 hover:text-paper' : 'text-[.92rem] text-mute transition-colors duration-300 hover:text-paper'} href={`/${lang}/contact`}><span data-l="en">Contact</span><span data-l="ar">تواصل</span></Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className={`${h4Class} text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal`}>
+            <h4 className="mb-[1.4em] text-dim text-[.72rem] font-semibold uppercase tracking-[.24em] [font-stretch:112%] rtl:normal-case rtl:tracking-normal">
               <span data-l="en">Studio</span>
               <span data-l="ar">المقر</span>
             </h4>
