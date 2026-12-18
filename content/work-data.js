@@ -411,7 +411,7 @@ export const SPIRIT_WORKS = [
           .`
     },
     image: 'media/stills/abd-el-wadoud/hero.jpg',
-    poster: 'media/stills/abd-el-wadoud/poster.png',
+    poster: 'media/stills/abd-el-wadoud/Poster.png',
     watch: 'https://www.youtube.com/watch?v=Tffjs7RU4fQ',
     embed: 'https://www.youtube-nocookie.com/embed/Tffjs7RU4fQ',
     promo: 'https://drive.google.com/file/d/1Ud00WXgrfKk-EWYhDHEeRD5MZRWjF0X-/view',
